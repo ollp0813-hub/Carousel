@@ -5,10 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0e0e">
-<title>Carousel Studio V2 &#183; Mobile 2.1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<title>Carousel Studio V2 &#183; Mobile 2.2</title>
 <style id="noonnu-fonts">
 @font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Paperlogy';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -84,7 +81,7 @@
 (function(){var n=document.getElementById('bootNotice'),m=document.getElementById('bootMessage'),h=document.getElementById('bootHelp'),r=document.getElementById('bootRetry');
 window.carouselBootState='loading';m.textContent='\ud3b8\uc9d1\uae30\ub97c \ubd88\ub7ec\uc624\ub294 \uc911\uc785\ub2c8\ub2e4.';h.textContent='\ube0c\ub77c\uc6b0\uc800 \uc800\uc7a5\uc18c\uc640 \ud15c\ud50c\ub9bf\uc744 \ud655\uc778\ud558\uace0 \uc788\uc2b5\ub2c8\ub2e4.';
 function fail(msg){if(window.carouselBootState==='ready')return;window.carouselBootState='failed';m.textContent='\ud3b8\uc9d1\uae30 \ucd08\uae30\ud654\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4.';h.textContent=String(msg||'\uc774 \ud654\uba74\uc5d0\uc11c\ub294 JavaScript \ub610\ub294 \uc800\uc7a5\uc18c\ub97c \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. Safari\uc758 HTTPS \ud398\uc774\uc9c0\uc5d0\uc11c \uc5f4\uc5b4 \uc8fc\uc138\uc694.');r.hidden=false;}
-window.carouselBootFail=fail;window.addEventListener('error',function(e){if(e.message)fail(e.message)});window.addEventListener('unhandledrejection',function(e){fail(e.reason&&e.reason.message||e.reason)});r.onclick=function(){location.reload()};setTimeout(function(){if(window.carouselBootState==='loading')fail('\uc2e4\ud589\uc774 \ucc28\ub2e8\ub418\uc5c8\uac70\ub098 \ucd08\uae30\ud654\uac00 \uc9c0\uc5f0\ub418\uc5c8\uc2b5\ub2c8\ub2e4. Safari \ub610\ub294 Chrome\uc5d0\uc11c \uc6f9 \uc8fc\uc18c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.')},10000);
+window.carouselBootFail=fail;window.addEventListener('error',function(e){if(e.message)fail(e.message)});window.addEventListener('unhandledrejection',function(e){fail(e.reason&&e.reason.message||e.reason)});r.onclick=function(){location.reload()};setTimeout(function(){if(window.carouselBootState==='loading')fail('Startup timed out. Reload the page. (BOOT_TIMEOUT)')},10000);
 })();
 </script>
 <main class="home-view" id="homeView">
@@ -132,4 +129,6 @@ window.carouselBootFail=fail;window.addEventListener('error',function(e){if(e.me
       <div class="section-title">&#51649;&#51217; &#51312;&#54633; &#47564;&#46308;&#44592;</div>
       <div class="field"><label>&#54364;&#51648; &#53596;&#54540;&#47551;</label><select id="comboCover"></select></div>
       <div class="field"><label>&#49549;&#51648; &#53596;&#54540;&#47551;</label><select id="comboBody"></select></div>
-      <div class="field"><label>&#4... (217KB 남음)
+      <div class="field"><label>&#47560;&#51648;&#47561; &#51109;</label><select id="comboEnd"></select></div>
+      <div class="field"><label>&#49549;&#51648; &#49688;</label><select id="comboBodyCount"><option value="1">1&#51109;</option><option value="2" selected>2&#51109;</option><option value="3">3&#51109;</option><option value="4">4&#51109;</option></select></div>
+      <button class="primary" id="buildComboBtn" style="width:100%">&#49440;&#53469;&#54620; &#46356;&#51088;&#51064;&#51004;&#47196;... (218KB 남음)
