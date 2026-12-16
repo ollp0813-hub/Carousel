@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0e0e">
-<title>Carousel Studio V2</title>
+<title>Carousel Studio V2 Â· Mobile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -47,912 +47,138 @@
 @media(max-width:1100px){:root{--sidebar:245px;--inspector:270px}.workspace{grid-template-columns:var(--sidebar) minmax(320px,1fr) var(--inspector)}.topbar .status{display:none}}
 @media(max-width:820px){body{overflow:auto}.app{height:100dvh;grid-template-rows:52px 1fr}.topbar{padding:0 9px}.brand{font-size:16px;margin-right:0}.project-name{width:105px}.top-actions{gap:4px}.top-actions button{padding:7px;font-size:10px}.workspace{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}.sidebar{display:none}.inspector{display:none}.center{grid-row:1;grid-template-rows:44px 1fr 84px}.stage-wrap{padding:14px 8px}.artboard{width:min(78vw,390px);height:auto;aspect-ratio:4/5}.artboard[data-ratio="1:1"]{height:auto;aspect-ratio:1/1}.artboard[data-ratio="9:16"]{width:min(62vw,340px);height:auto;aspect-ratio:9/16}.slide-rail{padding:6px 9px}.slide-thumb{height:66px}.add-slide{height:66px}.mobile-bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#191919;border-top:1px solid #444;z-index:50;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.mobile-bottom button{font-size:10px;background:transparent;border:0;display:flex;flex-direction:column;gap:3px;align-items:center}.mobile-drawer{position:fixed;inset:0 0 58px;background:#151515;z-index:45;display:none;overflow:auto;padding:15px}.mobile-drawer.open{display:block}.mobile-drawer .close-drawer{float:right}.stage-hint{bottom:5px}.editor-toolbar{justify-content:flex-start;overflow-x:auto}.toolbar-group{flex:none}.artboard{width:min(78vw,390px)!important;height:auto!important;aspect-ratio:4/5}.artboard[data-ratio="1:1"]{width:min(78vw,390px)!important;height:auto!important;aspect-ratio:1/1}.artboard[data-ratio="9:16"]{width:min(62vw,340px)!important;height:auto!important;aspect-ratio:9/16}}
 </style>
+<style id="mobile-redesign">
+/* Mobile-first workspace â€” the desktop editor remains available. */
+.mobile-head,.mobile-context,.mobile-sheet,.mobile-text-screen{display:none}
+.home-preview-page.actual{container-type:inline-size;max-height:none!important}.home-preview-page.actual:after{display:none}.home-preview-el{overflow:hidden}.home-preview-el img{display:block;width:100%;height:100%;pointer-events:none}.home-preview-el .preview-empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#888;font-size:3.2cqw;gap:1cqw}.home-preview-el .preview-empty[hidden]{display:none!important}.home-preview-el .preview-empty b{font-size:5cqw}.home-preview-el.preview-badge{display:flex;align-items:center;justify-content:center}.home-preview-el .preview-gradient{position:absolute;inset:0;pointer-events:none}.home-preview-page .home-preview-el strong{font-size:inherit;display:inline;position:static;line-height:inherit;letter-spacing:inherit}
+@media(max-width:820px){
+ :root{--bg:#141414;--panel:#141414;--line:#303030;--text:#fff}
+ html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#141414}
+ .home-view{height:100dvh;padding:0 20px calc(26px + env(safe-area-inset-bottom));background:#141414;overflow-x:hidden}
+ .home-header{height:74px;padding-top:env(safe-area-inset-top);background:#141414;top:0;border:0;gap:8px}
+ .home-logo{font-size:20px;line-height:1;letter-spacing:-1.1px;white-space:nowrap;font-weight:900}.home-logo span{color:#fff;font-weight:500}.home-tagline{display:none}.home-header-actions{min-width:0;gap:9px}.home-profile-copy{min-width:0}.home-profile-copy strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}.home-profile-copy small{display:none}.profile-button{flex:none;width:36px;height:36px;border:0;background:#303030;color:#aaa;font-size:20px}
+ .home-intro{display:none}.home-pills{position:sticky;top:74px;z-index:19;background:#141414;margin:0 -20px;padding:8px 20px 14px;gap:8px;border-bottom:1px solid #333;scrollbar-width:none}.home-pill{padding:10px 15px;font-size:13px;font-weight:800;border:1px solid #363636;color:#fff}.home-pill.active{background:#fff;color:#141414}
+ .home-feed-section{padding:16px 0 24px}.home-feed-section>.home-section-heading{display:none}.home-single-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.home-feed{grid-template-columns:1fr;gap:25px}.home-single-card,.home-template-card{background:none;border:0;border-radius:0;padding:0;position:relative;min-width:0;overflow:visible;cursor:pointer}.home-template-card:hover{transform:none}.home-card-preview{padding:0;gap:8px;background:none;grid-template-columns:1fr 1fr}.home-preview-page,.home-single-card .home-preview-page{border:1px solid #383838;border-radius:0;margin:0 0 8px;max-height:none}.home-card-meta{padding:0}.home-card-title-row{gap:5px}.home-card-title-row strong,.home-single-card>strong{font-size:14px;line-height:1.45;margin:0 0 5px;color:#fff}.home-card-meta p,.home-single-card>small{font-size:12px;line-height:1.5;color:#9c9c9e;min-height:0;margin:0;display:block}.home-card-title-row .tiny{font-size:11px;white-space:nowrap}.home-card-actions{position:absolute;right:8px;top:8px;margin:0!important;z-index:4}.home-start-btn{display:none}.home-fav{border:0;background:#141414d9;color:#fff;border-radius:50%;width:34px;height:34px;line-height:1;font-size:23px;padding:0}.home-fav.is-fav{color:#ff718a}.home-workflows{padding:0;margin-top:0;border-top:1px solid #303030}.home-workflows>.home-section-heading{display:none}.workflow-grid{display:block}.workflow-card{width:100%;padding:19px 0;min-height:0;gap:5px;border:0;border-bottom:1px solid #303030;border-radius:0;background:none;text-align:left;display:flex}.workflow-card strong{font-size:16px}.workflow-card small{font-size:12px;color:#999;max-width:85%}.workflow-icon{display:none}.workflow-arrow{right:0;top:22px;font-size:18px}.home-footer{padding:20px 0;align-items:flex-start;flex-direction:column;gap:10px}.home-footer button{font-size:14px;color:#fff;padding:0}
+ .app{height:100dvh;width:100%;grid-template-rows:auto minmax(0,1fr);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#141414}.topbar{display:none!important}.mobile-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 14px;min-height:66px;padding-top:calc(10px + env(safe-area-inset-top));background:#141414}.mobile-head button{border:0;padding:0;background:none;color:#fff;min-height:42px}.mobile-head .m-back{font-size:14px;font-weight:800;white-space:nowrap}.mobile-head .m-name{display:flex;flex-direction:column;align-items:center;min-width:0;gap:2px;overflow:hidden}.mobile-head .m-name b{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.mobile-head .m-name small{font-size:12px;color:#aaa;font-weight:500}.m-head-actions{display:flex;gap:8px;align-items:center}.mobile-head .m-icon{font-size:25px;width:30px;min-width:30px}.mobile-head .m-export{background:#fff;color:#111;border-radius:99px;font-size:13px;font-weight:850;padding:0 13px;white-space:nowrap}
+ .workspace{display:block;min-height:0;overflow:hidden}.center{height:100%;grid-template-rows:minmax(0,1fr) 74px 104px;grid-template-areas:'stage' 'context' 'rail';background:#141414;min-height:0}.editor-toolbar{display:none!important}.stage-wrap{grid-area:stage;padding:10px 20px;overflow:hidden;background:#141414;display:flex;align-items:center;justify-content:center;min-height:0;touch-action:pan-y}.stage-hint{display:none}.artboard-shell{filter:none;flex:none}.artboard,.artboard[data-ratio]{width:var(--m-board-w, 300px)!important;height:var(--m-board-h,375px)!important;aspect-ratio:auto!important;outline:1px solid #343434;touch-action:none}.artboard .el.selected{outline:2px solid #3180ff;outline-offset:0;z-index:auto}.artboard .el.selected:not(.image-el){z-index:8}.artboard .el.text-el{cursor:pointer}.artboard .el .handle{width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #3180ff}.artboard .el .move-grip{width:24px!important;height:24px!important;line-height:24px!important;top:0!important;right:0!important;border-radius:50%!important}.image-placeholder{background:#353535;color:#969696;font-size:12px;flex-direction:column;gap:4px;text-align:center}.image-placeholder:before{content:'â–§';font-size:24px;line-height:1}.mobile-context{grid-area:context;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:0;border-top:1px solid #303030;border-bottom:1px solid #303030;background:#141414;padding:4px 8px;min-width:0;touch-action:pan-x}.mobile-context::-webkit-scrollbar{display:none}.m-tool{flex:0 0 64px;min-width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none;border:0;border-radius:8px;color:#fff;padding:3px 2px;white-space:nowrap;font-size:11px;font-weight:750}.m-tool .m-glyph{display:flex;align-items:center;justify-content:center;height:25px;font-size:22px;font-weight:800;line-height:24px}.m-tool.active{background:#292929}.m-tool:disabled{opacity:.35}
+ .slide-rail{grid-area:rail;background:#141414;border:0;align-items:center;padding:8px 20px 12px;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}.slide-card{gap:0}.slide-card-actions{display:none!important}.slide-thumb{height:76px;aspect-ratio:4/5;border-radius:0;border:1px solid #383838;padding:0;background:#333}.slide-thumb.active{border:2px solid #fff}.slide-thumb .home-preview-page{width:100%;height:100%;aspect-ratio:auto!important;border:0;margin:0}.add-slide{height:76px;min-width:62px;font-size:31px;padding:0;border:1px solid #383838;border-radius:0;color:#fff}.mobile-bottom{display:none!important}
+ .mobile-drawer{inset:auto 8px 8px;max-height:84dvh;border:1px solid #333;border-radius:26px;background:#161616;z-index:75;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 0 0 100vmax #0009;overflow:auto}.mobile-drawer .close-drawer{float:none;display:block;margin:0 0 14px auto;border-radius:99px}.mobile-drawer .field input,.mobile-drawer .field select,.mobile-drawer textarea,.mobile-drawer .rich-prop-editor{font-size:16px}.modal-backdrop{padding:10px;align-items:flex-end}.modal-backdrop .modal{width:100%;max-height:88dvh;border-radius:26px;padding:20px 17px calc(18px + env(safe-area-inset-bottom));background:#141414}.modal input,.modal textarea,.modal select{font-size:16px}.preview-modal{height:calc(100dvh - 20px);border-radius:20px}
+ .mobile-sheet.open{display:flex;position:fixed;inset:0;z-index:110;background:#0009;align-items:flex-end;padding:8px;justify-content:center}.m-sheet-card{width:100%;max-width:540px;max-height:88dvh;overflow:auto;padding:22px 19px calc(20px + env(safe-area-inset-bottom));border-radius:27px;background:#141414;border:1px solid #262626}.m-sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}.m-sheet-head h2{font-size:20px;margin:0;letter-spacing:-.5px}.m-sheet-head button{border-radius:99px;background:transparent;font-size:13px}.m-sheet-card h3{font-size:14px;margin:17px 0 8px}.m-sheet-card .field{margin:12px 0}.m-sheet-card input,.m-sheet-card select,.m-sheet-card textarea{font-size:16px}.m-sheet-card .m-choice{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #363636;padding:14px;margin-top:8px;background:none;border-radius:0;text-align:left}.m-choice.active{border:2px solid #fff;padding:13px}.m-choice .m-dot{border:2px solid #666;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;flex:none;color:transparent}.m-choice.active .m-dot{background:#fff;color:#111;border-color:#fff}.m-choice b{font-size:15px;display:block}.m-choice small{font-size:12px;color:#999;display:block;margin-top:4px;font-weight:400}.m-segments{display:flex;padding:4px;background:#202020;border-radius:99px;gap:4px}.m-segments button{flex:1;border:0;border-radius:99px;background:none;color:white;font-size:13px;padding:10px}.m-segments button.active{background:#fff;color:#111}.m-sheet-action{width:100%;margin-top:9px;border-radius:0;padding:14px;font-size:16px;border:1px solid #fff;background:none}.m-sheet-action.primary{background:#fff;color:#111}.m-export-info{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 9px}.m-export-info strong{font-size:17px}.m-export-info small{color:#999;font-size:12px;display:block;margin-top:4px}.m-export-warning{font-size:12px;line-height:1.6;max-height:110px;overflow:auto;color:#ddd;margin-bottom:10px}.m-export-warning summary{cursor:pointer}.m-menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m-menu-grid button{text-align:left;min-height:50px;font-size:13px}
+ .mobile-text-screen.open{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:var(--m-vv-top,0px);height:var(--m-vv-height,100dvh);z-index:120;background:#141414;padding-top:env(safe-area-inset-top);overflow:hidden}.m-text-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;flex:none;gap:8px}.m-text-head button{border-radius:99px;padding:10px 18px;font-size:14px;background:transparent}.m-text-head button.primary{background:#fff;color:#111}.m-text-head small{color:#aaa;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m-text-area{background:#1d1d1d;flex:1;min-height:64px;overflow:auto;padding:17px 20px;color:#f5f5f5;outline:none;font-size:19px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;touch-action:pan-y;caret-color:#fff}.m-text-area:empty:before{content:'í…ìŠ¤íŠ¸ë¥¼ ìž…ë¥í•˜ì„¸ìš”';color:#777;pointer-events:none}.m-text-note{font-size:12px;color:#aaa;padding:10px 20px;flex:none}.m-text-tools{display:flex;overflow-x:auto;flex:none;min-height:68px;border-top:1px solid #333;padding:2px 6px calc(2px + env(safe-area-inset-bottom));scrollbar-width:none}.m-text-options{display:none;flex:none;max-height:110px;overflow:auto;padding:8px 14px;background:#202020;gap:7px;align-items:center}.m-text-options.open{display:flex;flex-wrap:wrap}.m-text-options select{width:auto;max-width:145px;font-size:16px}.m-text-options button{font-size:14px;padding:7px 10px}.m-text-options input[type=color]{width:40px;height:36px;padding:2px}.m-text-options .m-tool{min-width:46px;flex-basis:46px}.m-text-screen-active .toast{z-index:130}
+ .mobile-text-screen.open .m-tool{flex-basis:60px;min-width:60px}.toast{max-width:90vw;text-align:center;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+
+</style>
 </head>
 <body>
 <main class="home-view" id="homeView">
   <header class="home-header">
     <div class="home-brand-lockup"><div class="home-logo">CAROUSEL<span> STUDIO</span></div><div class="home-tagline">YOUR PERSONAL MAGAZINE WORKSPACE</div></div>
-    <div class="home-header-actions"><div class="home-profile-copy"><strong id="homeBrandName">나의 매거진</strong><small id="homeBrandHandle">@yourmagazine</small></div><button class="profile-button" id="homeProfileBtn" aria-label="내 프로필 및 브랜드 설정">◉</button></div>
+    <div class="home-header-actions"><div class="home-profile-copy"><strong id="homeBrandName">ë‚˜ì˜ ë§¤ê±°ì§„</strong><small id="homeBrandHandle">@yourmagazine</small></div><button class="profile-button" id="homeProfileBtn" aria-label="ë‚´ í”„ë¡œí•„ ë° ë¸Œëžœë“œ ì„¤ì•">â—‰</button></div>
   </header>
-  <section class="home-intro"><div><span class="eyebrow">CREATE YOUR STORY</span><h1>사진과 글만 넣으면<br><em>캐러셀이 완성됩니다.</em></h1><p>마음에 드는 디자인 조합을 선택하고, 나만의 매거진을 빠르게 만들어 보세요.</p></div><div class="home-intro-side"><div class="home-stat"><b>11</b><span>DESIGN SETS</span></div><div class="home-stat"><b>1080px</b><span>EXPORT READY</span></div></div></section>
+  <section class="home-intro"><div><span class="eyebrow">CREATE YOUR STORY</span><h1>ì‚¬ì§„ê³¼ ê¸€ë§Œ ë„£ìœ¼ë©´<br><em>ìºëŸ¬ì…€ì´ ì™„ì„±ë©ë‹ˆë‹¤.</em></h1><p>ë§ˆìŒì— ë“œëŠ” ë””ìžì¸ ì¡°í•©ì„ ì„íƒí•˜ê³, ë‚˜ë§Œì˜ ë§¤ê±°ì§„ì„ ë¹ë¥´ê²Œ ë§Œë“¤ì–´ ë³´ì„¸ìš”.</p></div><div class="home-intro-side"><div class="home-stat"><b>11</b><span>DESIGN SETS</span></div><div class="home-stat"><b>1080px</b><span>EXPORT READY</span></div></div></section>
   <nav class="home-pills" id="homeCategoryPills">
-    <button class="home-pill active" data-home-category="recommended">추천 조합</button><button class="home-pill" data-home-category="cover">썸네일</button><button class="home-pill" data-home-category="body">속지</button><button class="home-pill" data-home-category="end">마지막 장</button><button class="home-pill" data-home-category="reels">릴스 9:16</button>
+    <button class="home-pill active" data-home-category="recommended">ì¶”ì²œ ì¡°í•©</button><button class="home-pill" data-home-category="cover">ì¸ë„¤ì¼</button><button class="home-pill" data-home-category="body">ì†ì§€</button><button class="home-pill" data-home-category="end">ë§ˆì§€ë§‰ ìž¥</button><button class="home-pill" data-home-category="reels">ë¦´ìŠ¤ 9:16</button><button class="home-pill" data-home-category="favorites">ì¦ê²¨ì°¾ê¸°</button>
   </nav>
-  <section class="home-feed-section"><div class="home-section-heading"><div><h2 id="homeFeedTitle">추천 조합</h2><p id="homeFeedDescription">표지부터 속지까지 완성된 디자인 세트를 골라 시작하세요.</p></div><span class="home-count" id="homeFeedCount">11 DESIGNS</span></div><div class="home-feed" id="homeFeed"></div></section>
-  <section class="home-workflows"><div class="home-section-heading"><div><h2>나만의 제작 워크플로우</h2><p>자주 사용하는 설정과 작업을 한곳에서 관리하세요.</p></div></div><div class="workflow-grid">
-    <button class="workflow-card" id="homeStylesBtn"><span class="workflow-icon">✳</span><strong>내 매거진 스타일</strong><small>저장한 폰트·컬러·로고 프리셋으로 시작</small><span class="workflow-arrow">↗</span></button>
-    <button class="workflow-card" id="homeSeriesBtn"><span class="workflow-icon">▤</span><strong>연재 관리</strong><small>시리즈별 Vol. 확인 및 이전 회차 복제</small><span class="workflow-arrow">↗</span></button>
-    <button class="workflow-card" id="homeDictionaryBtn"><span class="workflow-icon">Aa</span><strong>내 표기 사전</strong><small>자주 쓰는 문구와 맞춤법 규칙 관리</small><span class="workflow-arrow">↗</span></button>
-    <button class="workflow-card" id="homeComboBtn"><span class="workflow-icon">▧</span><strong>직접 조합 만들기</strong><small>표지·속지·마지막 장을 원하는 대로 조립</small><span class="workflow-arrow">↗</span></button>
+  <section class="home-feed-section"><div class="home-section-heading"><div><h2 id="homeFeedTitle">ì¶”ì²œ ì¡°í•©</h2><p id="homeFeedDescription">í‘œì§€ë¶€í„° ì†ì§€ê¹Œì§€ ì™„ì„±ëœ ë””ìžì¸ ì„¸íŠ¸ë¥¼ ê³¨ë¼ ì‹œìž‘í•˜ì„¸ìš”.</p></div><span class="home-count" id="homeFeedCount">11 DESIGNS</span></div><div class="home-feed" id="homeFeed"></div></section>
+  <section class="home-workflows"><div class="home-section-heading"><div><h2>ë‚˜ë§Œì˜ ìœìž‘ ì›Œí¬í”Œë¡œìš°</h2><p>ìžì£¼ ì‚¬ìš©í•˜ëŠ” ì„¤ì•ê³¼ ìž‘ì—…ì„ í•œê³³ì—ì„œ ê´€ë¦¬í•˜ì„¸ìš”.</p></div></div><div class="workflow-grid">
+    <button class="workflow-card" id="homeStylesBtn"><span class="workflow-icon">âœ³</span><strong>ë‚´ ë§¤ê±°ì§„ ìŠ¤íƒ€ì¼</strong><small>ì€ìž¥í•œ í°íŠ¸Â·ì»¬ëŸ¬Â·ë¡œê³ í”„ë¦¬ì…‹ìœ¼ë¡œ ì‹œìž‘</small><span class="workflow-arrow">â†—</span></button>
+    <button class="workflow-card" id="homeSeriesBtn"><span class="workflow-icon">â–¤</span><strong>ì—°ìž¬ ê´€ë¦¬</strong><small>ì‹œë¦¬ì¦ˆë³„ Vol. í™•ì¸ ë° ì´ì„ íšŒì°¨ ë³µìœ</small><span class="workflow-arrow">â†—</span></button>
+    <button class="workflow-card" id="homeDictionaryBtn"><span class="workflow-icon">Aa</span><strong>ë‚´ í‘œê¸° ì‚¬ì„</strong><small>ìžì£¼ ì“°ëŠ” ë¬¸êµ¬ì™€ ë§žì¶¤ë²• ê·œì¹™ ê´€ë¦¬</small><span class="workflow-arrow">â†—</span></button>
+    <button class="workflow-card" id="homeComboBtn"><span class="workflow-icon">â–§</span><strong>ì§ì‘ ì¡°í•© ë§Œë“¤ê¸°</strong><small>í‘œì§€Â·ì†ì§€Â·ë§ˆì§€ë§‰ ìž¥ì„ ì›í•˜ëŠ” ëŒ€ë¡œ ì¡°ë¦½</small><span class="workflow-arrow">â†—</span></button>
   </div></section>
-  <footer class="home-footer"><span>CAROUSEL STUDIO · PERSONAL EDITION</span><button id="homeProjectsBtn">저장된 프로젝트 보기 ↗</button></footer>
+  <footer class="home-footer"><span>CAROUSEL STUDIO Â· PERSONAL EDITION</span><button id="homeProjectsBtn">ì€ìž¥ëœ í”„ë¡œìíŠ¸ ë³´ê¸° â†—</button></footer>
 </main>
-<div class="app hidden" id="editorApp">
+<div class="app hidden" id="editorApp"><header class="mobile-head"><button id="mBack" class="m-back">â€¹ ë’¤ë¡œ</button><button id="mProjectLabelBtn" class="m-name"><b id="mProjectLabel">ìƒˆë¡œìš´ ë§¤ê±°ì§„</b><small id="mPageLabel">1 / 1</small></button><div class="m-head-actions"><button class="m-icon" id="mUndo" aria-label="ì‹¤í–‰ ì·¨ì†Œ">â†¶</button><button class="m-icon" id="mRedo" aria-label="ë‹¤ì‹œ ì‹¤í–‰">â†·</button><button class="m-export" id="mExport">ë‚´ë³´ë‚´ê¸°</button></div></header>
 <header class="topbar">
-  <button class="brand brand-home" id="editorHomeBtn" title="홈으로">CAROUSEL<span> STUDIO</span></button><div class="top-sep"></div>
-  <input id="projectName" class="project-name" value="새로운 매거진" aria-label="프로젝트 이름">
-  <span class="status" id="saveStatus">로컬 저장 대기</span>
+  <button class="brand brand-home" id="editorHomeBtn" title="í™ˆìœ¼ë¡œ">CAROUSEL<span> STUDIO</span></button><div class="top-sep"></div>
+  <input id="projectName" class="project-name" value="ìƒˆë¡œìš´ ë§¤ê±°ì§„" aria-label="í”„ë¡œìíŠ¸ ì´ë¦„">
+  <span class="status" id="saveStatus">ë¡œì»¬ ì€ìž¥ ëŒ€ê¸°</span>
   <div class="top-actions">
-    <button class="ghost small" id="editorHomeBtnAlt">← 홈으로</button><button class="ghost small" id="newProjectBtn">새 작업</button>
-    <button class="ghost small" id="openProjectBtn">불러오기</button>
-    <button class="ghost small" id="undoBtn" title="Ctrl+Z">↶</button>
-    <button class="ghost small" id="redoBtn" title="Ctrl+Y">↷</button>
-    <button class="ghost small" id="previewAllBtn">전체 미리보기</button><button class="small" id="exportCurrentBtn">현재 장 PNG</button>
-    <button class="primary small" id="exportAllBtn">전체 ZIP 저장</button>
+    <button class="ghost small" id="editorHomeBtnAlt">â† í™ˆìœ¼ë¡œ</button><button class="ghost small" id="newProjectBtn">ìƒˆ ìž‘ì—…</button>
+    <button class="ghost small" id="openProjectBtn">ë¶ˆëŸ¬ì˜¤ê¸°</button>
+    <button class="ghost small" id="undoBtn" title="Ctrl+Z">â†¶</button>
+    <button class="ghost small" id="redoBtn" title="Ctrl+Y">â†·</button>
+    <button class="ghost small" id="previewAllBtn">ì„ì²´ ë¯¸ë¦¬ë³´ê¸°</button><button class="small" id="exportCurrentBtn">í˜„ìž¬ ìž¥ PNG</button>
+    <button class="primary small" id="exportAllBtn">ì„ì²´ ZIP ì€ìž¥</button>
   </div>
 </header>
 <div class="workspace">
   <aside class="sidebar">
-    <div class="panel-head"><h2>제작 워크스페이스</h2><p>템플릿을 고르고 사진과 글만 교체하세요.</p></div>
+    <div class="panel-head"><h2>ìœìž‘ ì›Œí¬ìŠ¤íŽ˜ì´ìŠ¤</h2><p>í…œí”Œë¦¿ì„ ê³ë¥´ê³ ì‚¬ì§„ê³¼ ê¸€ë§Œ êµì²´í•˜ì„¸ìš”.</p></div>
     <div class="tabs" id="leftTabs">
-      <button class="tab active" data-tab="templates">템플릿</button><button class="tab" data-tab="writing">빠른 글쓰기</button><button class="tab" data-tab="brand">브랜드</button><button class="tab" data-tab="tools">도구</button>
+      <button class="tab active" data-tab="templates">í…œí”Œë¦¿</button><button class="tab" data-tab="writing">ë¹ë¥¸ ê¸€ì“°ê¸°</button><button class="tab" data-tab="brand">ë¸Œëžœë“œ</button><button class="tab" data-tab="tools">ë„êµ¬</button>
     </div>
     <div class="tab-panel" id="tab-templates">
-      <div class="section-title">추천 조합 <span class="tiny">11 DESIGNS</span></div>
+      <div class="section-title">ì¶”ì²œ ì¡°í•© <span class="tiny">11 DESIGNS</span></div>
       <div class="template-grid" id="templateGrid"></div>
       <div class="divider"></div>
-      <div class="section-title">직접 조합 만들기</div>
-      <div class="field"><label>표지 템플릿</label><select id="comboCover"></select></div>
-      <div class="field"><label>속지 템플릿</label><select id="comboBody"></select></div>
-      <div class="field"><label>마지막 장</label><select id="comboEnd"></select></div>
-      <div class="field"><label>속지 수</label><select id="comboBodyCount"><option value="1">1장</option><option value="2" selected>2장</option><option value="3">3장</option><option value="4">4장</option></select></div>
-      <button class="primary" id="buildComboBtn" style="width:100%">선택한 디자인으로 조합 만들기</button>
+      <div class="section-title">ì§ì‘ ì¡°í•© ë§Œë“¤ê¸°</div>
+      <div class="field"><label>í‘œì§€ í…œí”Œë¦¿</label><select id="comboCover"></select></div>
+      <div class="field"><label>ì†ì§€ í…œí”Œë¦¿</label><select id="comboBody"></select></div>
+      <div class="field"><label>ë§ˆì§€ë§‰ ìž¥</label><select id="comboEnd"></select></div>
+      <div class="field"><label>ì†ì§€ ìˆ˜</label><select id="comboBodyCount"><option value="1">1ìž¥</option><option value="2" selected>2ìž¥</option><option value="3">3ìž¥</option><option value="4">4ìž¥</option></select></div>
+      <button class="primary" id="buildComboBtn" style="width:100%">ì„íƒí•œ ë””ìžì¸ìœ¼ë¡œ ì¡°í•© ë§Œë“¤ê¸°</button>
     </div>
     <div class="tab-panel hidden" id="tab-writing">
-      <div class="section-title">빠른 글쓰기 <span class="tiny">BULK INPUT</span></div>
-      <p class="help">긴 원고를 붙여넣고 <b>---</b> 로 구분하면 각 페이지에 자동 배분합니다. 구분선이 없으면 문단을 기준으로 나눕니다.</p>
-      <div class="field"><label>전체 원고</label><textarea id="bulkText" rows="13" placeholder="첫 페이지 제목과 본문을 입력하세요.\n\n---\n\n두 번째 페이지 내용을 입력하세요.\n\n---\n\n세 번째 페이지 내용을 입력하세요."></textarea></div>
-      <div class="field"><label>페이지당 최대 줄 수</label><input id="maxLines" type="number" min="5" max="40" value="19"></div>
-      <button class="primary" id="applyBulkBtn" style="width:100%">원고를 슬라이드로 분배</button>
+      <div class="section-title">ë¹ë¥¸ ê¸€ì“°ê¸° <span class="tiny">BULK INPUT</span></div>
+      <p class="help">ê¸´ ì›ê³ë¥¼ ë¶™ì—¬ë„£ê³ <b>---</b> ë¡œ êµ¬ë¶„í•˜ë©´ ê° íŽ˜ì´ì§€ì— ìžë™ ë°°ë¶„í•©ë‹ˆë‹¤. êµ¬ë¶„ì„ì´ ì—†ìœ¼ë©´ ë¬¸ë‹¨ì„ ê¸°ì¤€ìœ¼ë¡œ ë‚˜ëˆ•ë‹ˆë‹¤.</p>
+      <div class="field"><label>ì„ì²´ ì›ê³</label><textarea id="bulkText" rows="13" placeholder="ì²« íŽ˜ì´ì§€ ìœëª©ê³¼ ë³¸ë¬¸ì„ ìž…ë¥í•˜ì„¸ìš”.\n\n---\n\në‘ ë²ˆì§¸ íŽ˜ì´ì§€ ë‚´ìš©ì„ ìž…ë¥í•˜ì„¸ìš”.\n\n---\n\nì„¸ ë²ˆì§¸ íŽ˜ì´ì§€ ë‚´ìš©ì„ ìž…ë¥í•˜ì„¸ìš”."></textarea></div>
+      <div class="field"><label>íŽ˜ì´ì§€ë‹¹ ìµœëŒ€ ì¤„ ìˆ˜</label><input id="maxLines" type="number" min="5" max="40" value="19"></div>
+      <button class="primary" id="applyBulkBtn" style="width:100%">ì›ê³ë¥¼ ìŠ¬ë¼ì´ë“œë¡œ ë¶„ë°°</button>
       <div class="divider"></div>
-      <div class="section-title">본문 넘기기</div>
-      <p class="help">현재 선택한 본문에서 지정한 줄 수를 초과한 텍스트를 다음 속지로 넘깁니다.</p>
-      <button id="carryNextBtn" style="width:100%">초과 본문 다음 장으로 넘기기</button>
+      <div class="section-title">ë³¸ë¬¸ ë„˜ê¸°ê¸°</div>
+      <p class="help">í˜„ìž¬ ì„íƒí•œ ë³¸ë¬¸ì—ì„œ ì§€ì•í•œ ì¤„ ìˆ˜ë¥¼ ì´ˆê³¼í•œ í…ìŠ¤íŠ¸ë¥¼ ë‹¤ìŒ ì†ì§€ë¡œ ë„˜ê¹ë‹ˆë‹¤.</p>
+      <button id="carryNextBtn" style="width:100%">ì´ˆê³¼ ë³¸ë¬¸ ë‹¤ìŒ ìž¥ìœ¼ë¡œ ë„˜ê¸°ê¸°</button>
       <div class="help" id="bulkStatus"></div>
     </div>
     <div class="tab-panel hidden" id="tab-brand">
-      <div class="section-title">브랜드 프로필</div>
-      <div class="field"><label>매거진 이름</label><input id="brandName" placeholder="예: 오늘의 발견"></div>
-      <div class="field"><label>인스타그램 핸들</label><input id="brandHandle" placeholder="@yourmagazine"></div>
-      <div class="field"><label>로고 이미지</label><div class="brand-row"><div class="logo-preview" id="logoPreview">LOGO</div><button id="logoUploadBtn">로고 첨부</button><button class="ghost small" id="removeLogoBtn">삭제</button><input type="file" id="logoFile" accept="image/*" class="hidden"></div></div>
+      <div class="section-title">ë¸Œëžœë“œ í”„ë¡œí•„</div>
+      <div class="field"><label>ë§¤ê±°ì§„ ì´ë¦„</label><input id="brandName" placeholder="ì˜ˆ: ì˜¤ëŠ˜ì˜ ë°œê²¬"></div>
+      <div class="field"><label>ì¸ìŠ¤íƒ€ê·¸ëž¨ í•¸ë“¤</label><input id="brandHandle" placeholder="@yourmagazine"></div>
+      <div class="field"><label>ë¡œê³ ì´ë¯¸ì§€</label><div class="brand-row"><div class="logo-preview" id="logoPreview">LOGO</div><button id="logoUploadBtn">ë¡œê³ ì²¨ë¶€</button><button class="ghost small" id="removeLogoBtn">ì‚ìœ</button><input type="file" id="logoFile" accept="image/*" class="hidden"></div></div>
       <div class="divider"></div>
-      <div class="section-title">내 매거진 스타일</div>
-      <div class="field"><label>기본 글꼴</label><select id="brandFont"><option value="Pretendard">Pretendard</option><option value="Paperlogy">Paperlogy</option><option value="Gowun Batang">Gowun Batang</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Noto Serif KR">Noto Serif KR</option><option value="Arial">Arial</option></select></div>
-      <div class="field-row"><div class="field"><label>포인트 컬러</label><input id="brandColor" type="color" class="color-input" value="#ffcf55"></div><div class="field"><label>기본 배경</label><input id="brandBg" type="color" class="color-input" value="#151515"></div></div>
-      <div class="field"><label>프리셋 이름</label><input id="presetName" placeholder="예: 다크 매거진"></div>
-      <div class="quick-actions"><button id="savePresetBtn">스타일 저장</button><select id="presetSelect" style="flex:1"></select><button id="loadPresetBtn">불러오기</button></div>
-      <div class="help">폰트·색상·로고 설정을 저장해 다음 작업에도 재사용합니다.</div>
+      <div class="section-title">ë‚´ ë§¤ê±°ì§„ ìŠ¤íƒ€ì¼</div>
+      <div class="field"><label>ê¸°ë³¸ ê¸€ê¼´</label><select id="brandFont"><option value="Pretendard">Pretendard</option><option value="Paperlogy">Paperlogy</option><option value="Gowun Batang">Gowun Batang</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Noto Serif KR">Noto Serif KR</option><option value="Arial">Arial</option></select></div>
+      <div class="field-row"><div class="field"><label>í¬ì¸íŠ¸ ì»¬ëŸ¬</label><input id="brandColor" type="color" class="color-input" value="#ffcf55"></div><div class="field"><label>ê¸°ë³¸ ë°°ê²½</label><input id="brandBg" type="color" class="color-input" value="#151515"></div></div>
+      <div class="field"><label>í”„ë¦¬ì…‹ ì´ë¦„</label><input id="presetName" placeholder="ì˜ˆ: ë‹¤í¬ ë§¤ê±°ì§„"></div>
+      <div class="quick-actions"><button id="savePresetBtn">ìŠ¤íƒ€ì¼ ì€ìž¥</button><select id="presetSelect" style="flex:1"></select><button id="loadPresetBtn">ë¶ˆëŸ¬ì˜¤ê¸°</button></div>
+      <div class="help">í°íŠ¸Â·ìƒ‰ìƒÂ·ë¡œê³ ì„¤ì•ì„ ì€ìž¥í•´ ë‹¤ìŒ ìž‘ì—…ì—ë„ ìž¬ì‚¬ìš©í•©ë‹ˆë‹¤.</div>
       <div class="divider"></div>
-      <div class="section-title">연재 관리</div>
-      <div class="field"><label>시리즈명</label><input id="seriesName" placeholder="예: 이번 주 트렌드"></div>
-      <div class="field"><label>현재 회차</label><input id="seriesVolume" value="01"></div>
-      <div class="quick-actions"><button id="duplicateSeriesBtn">이전 회차 복제</button><button id="nextVolumeBtn">다음 Vol. 자동 생성</button></div>
+      <div class="section-title">ì—°ìž¬ ê´€ë¦¬</div>
+      <div class="field"><label>ì‹œë¦¬ì¦ˆëª…</label><input id="seriesName" placeholder="ì˜ˆ: ì´ë²ˆ ì£¼ íŠ¸ëŒë“œ"></div>
+      <div class="field"><label>í˜„ìž¬ íšŒì°¨</label><input id="seriesVolume" value="01"></div>
+      <div class="quick-actions"><button id="duplicateSeriesBtn">ì´ì„ íšŒì°¨ ë³µìœ</button><button id="nextVolumeBtn">ë‹¤ìŒ Vol. ìžë™ ìƒì„±</button></div>
     </div>
     <div class="tab-panel hidden" id="tab-tools">
-      <div class="section-title">내 표기 사전</div>
-      <p class="help">자주 틀리는 표현을 등록하면 원고에서 패턴을 찾아 경고합니다.</p>
-      <div class="field"><label>찾을 표현 (정규식 가능)</label><input id="dictPattern" placeholder="예: 되\s요"></div>
-      <div class="field"><label>바꿀 표현</label><input id="dictReplacement" placeholder="예: 돼요"></div>
-      <button id="addDictBtn" style="width:100%">표기 사전 등록</button>
+      <div class="section-title">ë‚´ í‘œê¸° ì‚¬ì„</div>
+      <p class="help">ìžì£¼ í‹€ë¦¬ëŠ” í‘œí˜„ì„ ë“±ë¡í•˜ë©´ ì›ê³ì—ì„œ íŒ¨í„´ì„ ì°¾ì•„ ê²½ê³í•©ë‹ˆë‹¤.</p>
+      <div class="field"><label>ì°¾ì„ í‘œí˜„ (ì•ê·œì‹ ê°€ëŠ¥)</label><input id="dictPattern" placeholder="ì˜ˆ: ë˜\sìš”"></div>
+      <div class="field"><label>ë°”ê¿€ í‘œí˜„</label><input id="dictReplacement" placeholder="ì˜ˆ: ë¼ìš”"></div>
+      <button id="addDictBtn" style="width:100%">í‘œê¸° ì‚¬ì„ ë“±ë¡</button>
       <div id="dictList" class="warning-list"></div>
       <div class="divider"></div>
-      <div class="section-title">고정 문구</div>
-      <div class="field"><label>계정명 / 해시태그 세트</label><textarea id="snippetsText" rows="4" placeholder="@myaccount\n#오늘의이슈 #트렌드"></textarea></div>
-      <button id="saveSnippetsBtn" style="width:100%">고정 문구 저장</button>
-      <div class="quick-actions" style="margin-top:8px"><button id="insertHandleBtn">@계정명 삽입</button><button id="insertTagsBtn">해시태그 삽입</button></div>
+      <div class="section-title">ê³ì• ë¬¸êµ¬</div>
+      <div class="field"><label>ê³„ì•ëª… / í•´ì‹œíƒœê·¸ ì„¸íŠ¸</label><textarea id="snippetsText" rows="4" placeholder="@myaccount\n#ì˜¤ëŠ˜ì˜ì´ìŠˆ #íŠ¸ëŒë“œ"></textarea></div>
+      <button id="saveSnippetsBtn" style="width:100%">ê³ì• ë¬¸êµ¬ ì€ìž¥</button>
+      <div class="quick-actions" style="margin-top:8px"><button id="insertHandleBtn">@ê³„ì•ëª… ì‚½ìž…</button><button id="insertTagsBtn">í•´ì‹œíƒœê·¸ ì‚½ìž…</button></div>
       <div class="divider"></div>
-      <div class="section-title">요소 추가</div>
-      <div class="quick-actions"><button id="addTextBtn">＋ 텍스트</button><button id="addImageBtn">＋ 사진 프레임</button><button id="addBadgeBtn">＋ 라벨</button><button id="addDividerBtn">＋ 구분선</button></div>
+      <div class="section-title">ìš”ì†Œ ì¶”ê°€</div>
+      <div class="quick-actions"><button id="addTextBtn">ï¼‹ í…ìŠ¤íŠ¸</button><button id="addImageBtn">ï¼‹ ì‚¬ì§„ í”„ëˆìž„</button><button id="addBadgeBtn">ï¼‹ ë¼ë²¨</button><button id="addDividerBtn">ï¼‹ êµ¬ë¶„ì„</button></div>
       <div class="divider"></div>
-      <button id="exportProjectBtn" style="width:100%">프로젝트 JSON 백업</button>
-      <button id="importProjectBtn" style="width:100%;margin-top:7px">프로젝트 JSON 복원</button>
+      <button id="exportProjectBtn" style="width:100%">í”„ë¡œìíŠ¸ JSON ë°±ì—…</button>
+      <button id="importProjectBtn" style="width:100%;margin-top:7px">í”„ë¡œìíŠ¸ JSON ë³µì›</button>
       <input type="file" id="projectFile" accept="application/json" class="hidden">
-      <div class="divider"></div><div class="section-title">내 템플릿 / 전체 장 적용</div>
-      <button id="saveCustomTemplateBtn" style="width:100%">현재 레이아웃을 내 템플릿으로 저장</button>
-      <button id="bulkApplyBtn" style="width:100%;margin-top:7px">전체 장 일괄 적용</button>
-      <div class="divider"></div><div class="section-title">게시물 문구</div>
-      <div class="field"><label>캡션</label><textarea id="projectCaption" rows="4" placeholder="인스타그램 게시물 캡션을 작성하세요."></textarea></div>
-      <button id="copyCaptionBtn" style="width:100%">캡션 복사</button>
-      <div class="field" style="margin-top:10px"><label>해시태그</label><textarea id="projectHashtags" rows="3" placeholder="#오늘의기록 #매거진"></textarea></div>
-      <button id="copyHashtagsBtn" style="width:100%">해시태그 복사</button>
+      <div class="divider"></div><div class="section-title">ë‚´ í…œí”Œë¦¿ / ì„ì²´ ìž¥ ììš©</div>
+      <button id="saveCustomTemplateBtn" style="width:100%">í˜„ìž¬ ëˆì´ì•„ì›ƒì„ ë‚´ í…œí”Œë¦¿ìœ¼ë¡œ ì€ìž¥</button>
+      <button id="bulkApplyBtn" style="width:100%;margin-top:7px">ì„ì²´ ìž¥ ì¼ê´„ ììš©</button>
+      <div class="divider"></div><div class="section-title">ê²Œì‹œë¬¼ ë¬¸êµ¬</div>
+      <div class="field"><label>ìº¡ì…˜</label><textarea id="projectCaption" rows="4" placeholder="ì¸ìŠ¤íƒ€ê·¸ëž¨ ê²Œì‹œë¬¼ ìº¡ì…˜ì„ ìž‘ì„±í•˜ì„¸ìš”."></textarea></div>
+      <button id="copyCaptionBtn" style="width:100%">ìº¡ì…˜ ë³µì‚¬</button>
+      <div class="field" style="margin-top:10px"><label>í•´ì‹œíƒœê·¸</label><textarea id="projectHashtags" rows="3" placeholder="#ì˜¤ëŠ˜ì˜ê¸°ë¡ #ë§¤ê±°ì§„"></textarea></div>
+      <button id="copyHashtagsBtn" style="width:100%">í•´ì‹œíƒœê·¸ ë³µì‚¬</button>
     </div>
   </aside>
   <main class="center">
     <div class="editor-toolbar">
-      <div class="toolbar-group"><select id="ratioSelect" class="toolbar-select"><option value="4:5">4:5 세로형</option><option value="1:1">1:1 정사각형</option><option value="9:16">9:16 릴스형</option></select><button class="tool-btn" id="safeGridToggle" title="프로필 그리드 3:4 안전선">3:4 안전선</button></div>
-      <div class="top-sep"></div>
-      <div class="toolbar-group"><button class="tool-btn" id="addTextTop">T 텍스트</button><button class="tool-btn" id="addImageTop">▧ 사진</button><button class="tool-btn" id="richBold" title="선택한 글자 굵게">B</button><button class="tool-btn" id="richColor" title="선택한 글자 포인트 컬러">A̲</button><button class="tool-btn" id="richHighlight" title="형광펜">▰</button></div>
-      <div class="top-sep"></div>
-      <div class="toolbar-group"><button class="tool-btn" id="deleteElementBtn">삭제</button><button class="tool-btn" id="duplicateElementBtn">복제</button></div>
-    </div>
-    <div class="stage-wrap" id="stageWrap">
-      <div class="artboard-shell"><div class="artboard" id="artboard" data-ratio="4:5"></div><div class="guides" id="guides"></div><div class="safe-grid-overlay" id="safeGridOverlay"><div class="safe-grid-frame"></div></div></div>
-      <div class="stage-hint">요소 선택 · 드래그 이동 · 모서리 조절 · 텍스트 직접 편집 · 사진 더블클릭으로 크롭</div>
-    </div>
-    <div class="slide-rail" id="slideRail"></div>
-  </main>
-  <aside class="inspector">
-    <div class="panel-head"><h2>속성 편집</h2><p>선택한 요소의 내용과 디자인을 조정합니다.</p></div>
-    <div class="inspector-body" id="inspectorBody"><div class="empty-state">캔버스에서 텍스트나 사진을 선택하면<br>여기에서 세부 설정을 편집할 수 있어요.</div></div>
-  </aside>
-</div>
-</div>
-<div class="mobile-bottom"><button data-mobile="templates">▦<span>템플릿</span></button><button data-mobile="writing">✎<span>원고</span></button><button data-mobile="brand">◉<span>브랜드</span></button><button data-mobile="tools">＋<span>도구</span></button><button id="mobileInspectorBtn">⚙<span>속성</span></button></div>
-<div class="mobile-drawer" id="mobileDrawer"><button class="close-drawer" id="closeDrawerBtn">닫기 ✕</button><div id="mobileDrawerContent"></div></div>
-<div class="modal-backdrop" id="homeModal"><div class="modal home-modal"><div class="modal-head"><h2 id="homeModalTitle">설정</h2><button id="closeHomeModal">닫기</button></div><div id="homeModalBody"></div></div></div>
-<div class="modal-backdrop" id="projectModal"><div class="modal"><div class="modal-head"><h2>저장된 프로젝트</h2><button id="closeProjectModal">닫기</button></div><div id="projectList"></div></div></div>
-<div class="modal-backdrop" id="preflightModal"><div class="modal"><div class="modal-head"><h2>내보내기 전 검사</h2><button id="preflightCancelTop">닫기</button></div><div id="preflightIssues"></div><div class="modal-actions" style="display:flex;gap:8px;margin-top:16px"><button id="preflightCancel" style="flex:1">취소</button><button id="preflightIgnore" class="primary" style="flex:1">무시하고 내보내기</button></div></div></div>
-<div class="modal-backdrop" id="previewModal"><div class="preview-modal"><div class="preview-head"><strong id="previewCounter">01 / 01</strong><button id="closePreviewBtn">닫기 ✕</button></div><div class="preview-body" id="previewBody"><button id="previewPrev" class="preview-nav">‹</button><img id="previewImage" alt="슬라이드 미리보기"><button id="previewNext" class="preview-nav">›</button></div><div class="preview-foot">좌우 버튼 또는 스와이프로 넘겨보세요</div></div></div>
-<div class="toast" id="toast"></div><div class="drop-overlay" id="dropOverlay">사진을 놓아 추가하세요</div>
-<input type="file" id="imageFileInput" accept="image/*" multiple class="hidden">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script>
-'use strict';
-// ============================================================
-// Carousel Studio V2 — home dashboard + data-driven vanilla JS editor
-// ============================================================
-const $ = (s,root=document)=>root.querySelector(s);
-const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s));
-const uid = (p='id')=>p+'_'+Math.random().toString(36).slice(2,9);
-const clone = o=>JSON.parse(JSON.stringify(o));
-const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const plain = html=>{const d=document.createElement('div');d.innerHTML=html||'';d.querySelectorAll('br').forEach(n=>n.replaceWith(document.createTextNode('\n')));d.querySelectorAll('div,p').forEach(n=>{if(n!==d&&n.previousSibling)n.before(document.createTextNode('\n'))});return d.textContent||d.innerText||''};
-const DEFAULT_STYLE={fontFamily:'Pretendard',fontSize:48,letterSpacing:-1,lineHeight:1.28,color:'#171717',bgColor:'transparent',fontWeight:700,textAlign:'left',padding:0,borderRadius:0,opacity:1,filter:{brightness:100,contrast:100,saturate:100,grayscale:0},gradientOpacity:0,objectFit:'cover',zoom:1,panX:0,panY:0};
-function E(id,type,x,y,width,height,content='',style={}){return {id,type,slot:id,x,y,width,height,content,style:{...clone(DEFAULT_STYLE),...style}}}
-function S(name,role,bg,elements,templateId){return {id:uid('slide'),name,role,background:bg,elements,templateId}}
-const dark={color:'#111111'},light={color:'#f4f1eb'},white={color:'#ffffff'},photo={color:'#353535',gradient:'linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.82))'};
-const titleStyle={fontSize:76,fontWeight:900,color:'#fff',lineHeight:1.12,letterSpacing:-3};
-const bodyStyle={fontSize:30,fontWeight:500,color:'#222',lineHeight:1.55,letterSpacing:-.6};
-const labelStyle={fontSize:22,fontWeight:800,color:'#fff',bgColor:'#202020',padding:10,borderRadius:4};
-function coverSlide(templateId,title,sub='',bg=dark,opts={}){return S('표지','cover',bg,[E('coverTitle','text',opts.x??80,opts.y??820,opts.w??920,opts.h??360,title,{...titleStyle,...(opts.style||{})}),...(sub?[E('coverSub','text',80,760,900,55,sub,{fontSize:24,fontWeight:600,color:'#fff',letterSpacing:0})]:[]),E('coverPhoto','image',opts.photoX??0,opts.photoY??0,opts.photoW??1080,opts.photoH??1350,'',{...DEFAULT_STYLE,gradientOpacity:opts.gradient??45}),E('brandMark','text',75,70,500,42,'@yourmagazine',{fontSize:23,fontWeight:700,color:'#fff',letterSpacing:0})],templateId)}
-function bodySlide(templateId,name='본문',bg=light,kind='essay'){let els=[];if(kind==='photoEssay'){els=[E('bodyPhoto','image',70,75,940,500,''),E('bodyQuote','text',75,630,930,100,'“이 자리에 한 줄 평을 입력하세요.”',{fontSize:38,fontWeight:800,color:'#171717',lineHeight:1.25}),E('bodyText','text',75,770,930,470,'본문 내용을 입력하세요. 문단을 나누어 읽기 편하게 작성합니다.',bodyStyle)];}
-else if(kind==='number'){els=[E('bodyNum','text',70,75,250,120,'01.',{fontSize:100,fontWeight:900,color:'#ef5b36'}),E('bodyTitle','text',70,220,940,120,'번호와 소제목을 입력하세요',{fontSize:48,fontWeight:900,color:'#171717'}),E('bodyText','text',70,390,940,770,'핵심 문장과 설명을 입력하세요. 중요한 문장은 굵게 강조할 수 있습니다.',{...bodyStyle,fontSize:31})];}
-else if(kind==='info'){els=[E('bodyKicker','badge',70,65,360,55,'핵심 요약',{...labelStyle,bgColor:'#e9b84e',color:'#171717'}),E('bodyTitle','text',70,150,940,130,'한눈에 정리하는 핵심 정보',{fontSize:54,fontWeight:900,color:'#171717'}),E('bodyText','text',70,310,940,260,'핵심 내용을 짧고 명확하게 정리하세요.',bodyStyle),E('infoBox','badge',70,620,940,520,'✓ 핵심 포인트를 입력하세요',{fontSize:30,fontWeight:700,color:'#171717',bgColor:'#e9e6df',padding:26,borderRadius:12})];}
-else if(kind==='interview'){els=[E('bodyQuote','text',90,170,900,220,'“인터뷰의 핵심 한마디를 입력하세요.”',{fontSize:48,fontWeight:900,color:'#171717',textAlign:'center',lineHeight:1.35}),E('bodyName','text',100,440,880,60,'인터뷰이 이름 · 직함',{fontSize:25,fontWeight:700,color:'#777',textAlign:'center'}),E('bodyText','text',85,610,910,580,'질문과 답변을 입력하세요. 인터뷰이의 답변은 굵게 강조할 수 있습니다.',{...bodyStyle,fontSize:29})];}
-else if(kind==='blog'){els=[E('bodyPhoto','image',70,70,940,480,''),E('bodyTitle','text',75,590,930,80,'오늘의 기록',{fontSize:43,fontWeight:800,color:'#292929'}),E('bodyText','text',75,700,930,560,'일기 본문을 입력하세요. 여백을 충분히 두고 문장이 자연스럽게 이어지도록 구성합니다.',{...bodyStyle,fontFamily:'Noto Serif KR',fontSize:28,lineHeight:1.65})];}
-else{els=[E('bodyHeader','text',75,75,930,95,'이야기의 핵심을 입력하세요',{fontSize:46,fontWeight:900,color:'#171717'}),E('bodyPhoto','image',75,205,930,430,''),E('bodyText','text',75,680,930,520,'본문 내용을 입력하세요. 핵심 정보는 짧은 문단으로 나누어 전달합니다.',bodyStyle)];}
-return S(name,'body',bg,els,templateId)}
-function endSlide(templateId,title='기억해야 할 한 가지',bg=dark){return S('마지막 장','end',bg,[E('endTitle','text',95,370,890,330,title,{fontSize:65,fontWeight:900,color:bg.color==='#ffffff'?'#111':'#fff',textAlign:'center',lineHeight:1.25}),E('endSub','text',130,780,820,120,'저장하고 다음 콘텐츠도 확인해 보세요.',{fontSize:27,fontWeight:600,color:bg.color==='#ffffff'?'#555':'#ccc',textAlign:'center'}),E('endHandle','text',180,1190,720,60,'@yourmagazine',{fontSize:24,fontWeight:800,color:bg.color==='#ffffff'?'#111':'#fff',textAlign:'center'})],templateId)}
-const TEMPLATES_DB=[
-{id:'intro',name:'소개글',category:'매거진',desc:'사진 표지 + 대표 사진·소개 본문',slides:[
- S('사진 표지','cover',photo,[E('coverPhoto','image',0,0,1080,1350,''),E('coverTitle','text',70,930,940,290,'아래쪽 작은 제목 두 줄\n소개할 이야기를 입력하세요',{fontSize:57,fontWeight:900,color:'#fff',lineHeight:1.18}),E('brandMark','text',70,65,500,50,'@yourmagazine',{fontSize:23,color:'#fff',fontWeight:800})],'intro'),
- bodySlide('intro','소개 본문',white,'photoEssay'),endSlide('intro','다음 이야기도 기대해 주세요',dark)]},
-{id:'music',name:'음악·도서 소개',category:'문화',desc:'감성 사진 + 앨범·책 표지 + 인용구',slides:[
- S('감성 표지','cover',photo,[E('coverPhoto','image',0,0,1080,1350,''),E('coverTitle','text',75,930,930,260,'오늘 소개할 음악과 책',{fontSize:70,fontWeight:900,color:'#fff'}),E('coverSub','text',80,850,900,55,'MUSIC · BOOK',{fontSize:23,fontWeight:800,color:'#fff'})],'music'),
- S('작품 소개','body',white,[E('bodyTitle','text',80,65,920,100,'오늘의 한 곡 / 한 권',{fontSize:48,fontWeight:900,color:'#111',textAlign:'center'}),E('albumCover','image',310,205,460,460,''),E('bodyQuote','text',90,735,900,115,'“마음을 움직인 한 줄을 입력하세요.”',{fontSize:37,fontWeight:800,color:'#111',textAlign:'center'}),E('bodyText','text',100,900,880,330,'감상평이나 책 소개를 입력하세요. 인상 깊었던 가사와 문장을 소개해 보세요.',{...bodyStyle,textAlign:'center',fontSize:28}),E('brandMark','text',100,1260,880,35,'@yourmagazine',{fontSize:20,color:'#888',textAlign:'center'})],'music') ]},
-{id:'compare',name:'비교 리뷰',category:'리뷰',desc:'2분할 표지 + A/B 사진 비교 + 결론',slides:[
- S('비교 표지','cover',dark,[E('photoA','image',0,0,540,1350,''),E('photoB','image',540,0,540,1350,''),E('coverShade','badge',0,0,1080,1350,'',{bgColor:'rgba(0,0,0,.32)'}),E('coverTitle','text',70,900,940,300,'A와 B, 무엇이 다를까?',{...titleStyle,fontSize:75,textAlign:'center'}),E('coverSub','text',100,830,880,50,'DIRECT COMPARISON',{fontSize:22,fontWeight:800,color:'#fff',textAlign:'center'})],'compare'),
- S('비교 기준','body',white,[E('bodyHeader','badge',70,70,940,65,'비교 기준',{...labelStyle,bgColor:'#222'}),E('bodyTitle','text',70,180,940,130,'무엇을 기준으로 비교할까요?',{fontSize:52,fontWeight:900,color:'#111'}),E('photoA','image',70,360,440,380,''),E('photoB','image',570,360,440,380,''),E('labelA','badge',70,760,440,55,'A 제품',{...labelStyle,bgColor:'#222'}),E('labelB','badge',570,760,440,55,'B 제품',{...labelStyle,bgColor:'#e3b54c',color:'#111'}),E('bodyText','text',70,850,940,360,'두 대상의 특징과 차이점을 설명하세요.',{...bodyStyle,fontSize:27})],'compare'),
- bodySlide('compare','비교 요약',light,'info'),endSlide('compare','결론은 무엇일까요?',dark)]},
-{id:'product',name:'제품 리뷰',category:'리뷰',desc:'대형 제목 + 제품 사진 + 한 줄 평',slides:[
- S('제품 표지','cover',photo,[E('coverPhoto','image',0,0,1080,1350,''),E('brandMark','text',70,70,500,45,'@yourmagazine',{fontSize:22,fontWeight:800,color:'#fff'}),E('coverTitle','text',80,850,920,360,'제목이 두 줄인\n제품 리뷰 예시입니다',{fontSize:73,fontWeight:900,color:'#fff',lineHeight:1.12})],'product'),
- S('제품 특징 01','body',white,[E('num','text',70,65,250,130,'01.',{fontSize:100,fontWeight:900,color:'#111'}),E('bodyTitle','text',70,200,940,100,'제품 이름과 첫인상',{fontSize:48,fontWeight:900,color:'#111'}),E('productPhoto','image',70,340,940,500,''),E('bodyQuote','text',75,880,930,100,'“첫인상을 한 줄로 정리하세요.”',{fontSize:36,fontWeight:800,color:'#111'}),E('bodyText','text',75,1010,930,270,'제품의 핵심 특징과 사용 경험을 입력하세요.',{...bodyStyle,fontSize:27})],'product'),
- bodySlide('product','제품 특징 02',light,'essay'),bodySlide('product','장단점',white,'info'),endSlide('product','구매 전 확인할 포인트',dark)]},
-{id:'place',name:'장소 소개',category:'라이프',desc:'사진 표지 + 장소명·위치·추천 포인트',slides:[
- S('장소 표지','cover',photo,[E('coverPhoto','image',0,0,1080,1350,''),E('coverTitle','text',70,850,940,380,'가보고 싶은 장소\n세 줄 제목을 입력하세요',{fontSize:72,fontWeight:900,color:'#fff',lineHeight:1.12})],'place'),
- S('장소 정보','body',white,[E('placePhoto','image',70,70,940,480,''),E('dash','text',75,600,900,55,'—',{fontSize:35,fontWeight:700,color:'#888'}),E('placeName','text',75,675,930,95,'장소 이름을 입력하세요',{fontSize:49,fontWeight:900,color:'#111'}),E('placeLocation','text',75,780,930,60,'지역 · 주소 · 찾아가는 방법',{fontSize:25,fontWeight:600,color:'#777'}),E('bodyText','text',75,890,930,340,'이 장소를 추천하는 이유와 방문 팁을 입력하세요.',{...bodyStyle,fontSize:28})],'place'),
- bodySlide('place','공간 소개',light,'photoEssay'),bodySlide('place','방문 팁',white,'info'),endSlide('place','다음에 가볼 장소도 소개할게요',dark)]},
-{id:'strip',name:'소제목 띠 카드뉴스',category:'정보',desc:'컬러 띠 + 중앙 사진 + 문단 본문',slides:[
- S('소제목 표지','cover',photo,[E('coverPhoto','image',0,0,1080,1350,''),E('coverTitle','text',70,900,940,330,'이 템플릿은 세 줄 제목의\n카드뉴스 표지입니다',{fontSize:67,fontWeight:900,color:'#fff'})],'strip'),
- S('소제목 본문','body',white,[E('strip','badge',0,0,1080,105,'01  ·  소제목을 입력하세요',{fontSize:32,fontWeight:900,color:'#111',bgColor:'#f0cb63',padding:20}),E('bodyPhoto','image',70,165,940,440,''),E('bodyText','text',75,655,930,440,'문단을 구분해 본문을 입력하세요. 각 페이지에서 소제목과 사진을 바꾸면 됩니다.',{...bodyStyle,fontSize:29}),E('bodyConclusion','text',75,1120,930,130,'핵심 결론을 굵게 강조하세요.',{fontSize:32,fontWeight:900,color:'#111'})],'strip'),
- bodySlide('strip','두 번째 포인트',light,'essay'),bodySlide('strip','세 번째 포인트',white,'photoEssay'),endSlide('strip','핵심만 기억하세요',dark)]},
-{id:'biglabel',name:'큰 제목 + 띠 라벨',category:'정보',desc:'큰 제목 + 컬러 라벨 + 사진·소개',slides:[
- S('큰 제목 표지','cover',photo,[E('coverPhoto','image',0,0,1080,1350,''),E('coverTitle','text',75,900,930,300,'큰 제목 두 줄을\n입력해 주세요',{fontSize:82,fontWeight:900,color:'#fff'})],'biglabel'),
- S('라벨 본문','body',white,[E('bodyTitle','text',70,80,940,190,'이야기의 핵심 제목을 입력하세요',{fontSize:59,fontWeight:900,color:'#111'}),E('tag','badge',75,290,400,58,'#해시태그 #키워드',{fontSize:22,fontWeight:800,color:'#111',bgColor:'#a8d8f0',padding:10,borderRadius:18}),E('bodyPhoto','image',75,400,420,420,''),E('bodyText','text',540,400,465,630,'사진 옆에 소개 문단을 입력하세요. 짧고 명확한 설명을 권장합니다.',{...bodyStyle,fontSize:27}),E('brandMark','text',75,1240,930,45,'@yourmagazine',{fontSize:20,color:'#888'})],'biglabel'),
- bodySlide('biglabel','추가 설명',light,'essay'),bodySlide('biglabel','핵심 정리',white,'info'),endSlide('biglabel','저장해 두고 다시 확인하세요',dark)]},
-{id:'info',name:'정보 정리',category:'정보',desc:'키워드 표지 + 요약 헤더 + 체크리스트',slides:[
- S('키워드 표지','cover',dark,[E('coverKicker','text',80,330,920,65,'TODAY’S GUIDE',{fontSize:24,fontWeight:900,color:'#e7bd54',letterSpacing:3}),E('coverTitle','text',80,450,920,500,'한눈에 정리하는\n핵심 정보',{fontSize:88,fontWeight:900,color:'#fff',lineHeight:1.13}),E('coverSub','text',85,1020,900,70,'꼭 알아야 할 내용을 모았습니다.',{fontSize:27,color:'#bbb'})],'info'),
- bodySlide('info','핵심 요약',white,'info'),bodySlide('info','세부 내용',light,'essay'),S('체크리스트','body',white,[E('bodyTitle','text',70,90,940,130,'확인해야 할 항목',{fontSize:57,fontWeight:900,color:'#111'}),E('checklist','badge',70,280,940,780,'✓ 첫 번째 항목\n\n✓ 두 번째 항목\n\n✓ 세 번째 항목\n\n✓ 네 번째 항목',{fontSize:34,fontWeight:700,color:'#222',bgColor:'#f0eee9',padding:32,borderRadius:14}),E('bodyConclusion','text',75,1110,930,120,'마지막으로 기억할 핵심 문장',{fontSize:31,fontWeight:900,color:'#111'})],'info'),endSlide('info','필요할 때 다시 꺼내 보세요',dark)]},
-{id:'number',name:'넘버링 꿀팁',category:'정보',desc:'번호·소제목 + 핵심 문장 중심 에세이',slides:[
- S('타이포 표지','cover',dark,[E('coverKicker','text',80,360,900,60,'QUICK TIPS  /  05',{fontSize:24,fontWeight:900,color:'#e65b39',letterSpacing:2}),E('coverTitle','text',80,490,930,440,'알아두면 유용한\n다섯 가지 꿀팁',{fontSize:83,fontWeight:900,color:'#fff'})],'number'),
- bodySlide('number','첫 번째 팁',white,'number'),bodySlide('number','두 번째 팁',light,'number'),bodySlide('number','세 번째 팁',white,'number'),endSlide('number','도움이 됐다면 저장해 주세요',dark)]},
-{id:'interview',name:'인터뷰',category:'매거진',desc:'매거진 커버 + 핵심 한마디 + 답변 본문',slides:[
- S('인터뷰 커버','cover',photo,[E('coverPhoto','image',0,0,1080,1350,''),E('coverKicker','text',75,180,900,60,'PEOPLE  /  INTERVIEW',{fontSize:25,fontWeight:900,color:'#fff',letterSpacing:2}),E('coverTitle','text',75,850,930,330,'한 사람의 이야기,\n인터뷰',{fontSize:83,fontWeight:900,color:'#fff'})],'interview'),
- bodySlide('interview','핵심 한마디',white,'interview'),bodySlide('interview','인터뷰 답변',light,'essay'),S('인터뷰 마무리','end',dark,[E('endQuote','text',90,360,900,420,'“기억에 남는 마지막 한마디를 입력하세요.”',{fontSize:57,fontWeight:900,color:'#fff',textAlign:'center',lineHeight:1.35}),E('endName','text',100,850,880,70,'인터뷰이 이름',{fontSize:27,fontWeight:700,color:'#aaa',textAlign:'center'})],'interview')]},
-{id:'blog',name:'블로그 일기',category:'라이프',desc:'날짜·제목 + 화이트 여백 + 19줄 본문',slides:[
- S('일기 표지','cover',light,[E('date','text',75,90,930,50,'2026. 12. 16  ·  DAILY LOG',{fontSize:22,fontWeight:700,color:'#777',letterSpacing:1}),E('coverTitle','text',75,300,930,330,'오늘의 기록,\n작은 순간의 의미',{fontSize:76,fontWeight:900,color:'#242424',lineHeight:1.25}),E('coverPhoto','image',75,730,930,510,''),E('brandMark','text',75,1280,930,35,'@yourmagazine',{fontSize:19,color:'#777'})],'blog'),
- bodySlide('blog','일기 본문 01',white,'blog'),bodySlide('blog','일기 본문 02',light,'blog'),endSlide('blog','오늘의 기록을 마칩니다',white)]}
-];
-// Normalize all cover photo frames to a readable dark gradient by default.
-TEMPLATES_DB.forEach(t=>t.slides.forEach(slide=>{if(slide.role==='cover')slide.elements.forEach(el=>{if(el.type==='image'&&(el.id==='coverPhoto'||el.slot==='coverPhoto'))el.style.gradientOpacity=el.style.gradientOpacity??45;});}));
-// All template elements are plain structured JSON objects; no HTML template strings are stored in the DB.
-const AppState={view:'home',projectId:uid('project'),projectName:'새로운 매거진',aspectRatio:'4:5',slides:[],selectedSlideId:null,selectedElementId:null,selectedElementIds:[],caption:'',hashtags:'',brandProfile:{name:'',handle:'@yourmagazine',logoKey:null,fontFamily:'Pretendard',accent:'#ffcf55',background:'#151515'},historyStack:[],futureStack:[],series:{name:'',volume:1},updatedAt:Date.now()};
-let activeTemplate='intro', imageURLCache=new Map(), cropMode=false, dragInfo=null, saveTimer=null, lastFocusedText=null, savedTextRange=null, isRestoring=false, pendingImageTargetId=null, homeCategory='recommended';
-let safeGridVisible=false, mobileMovedNode=null, pendingExportMode=null, previewImages=[], previewIndex=0, previewTouchStart=0, textEditHistoryRecorded=false;
-const FAVORITES_KEY='carouselStudio.favorites.v2';
-const STORAGE={presets:'carouselStudio.presets.v1',dictionary:'carouselStudio.dictionary.v1',snippets:'carouselStudio.snippets.v1',settings:'carouselStudio.settings.v1',customTemplates:'carouselStudio.customTemplates.v1'};
-const getLS=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}};
-const setLS=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-// IndexedDB: large image blobs and project JSON are stored separately from LocalStorage settings.
-const DB_NAME='CarouselStudioDB',DB_VERSION=1;let dbPromise;
-function openDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('projects'))db.createObjectStore('projects',{keyPath:'id'});if(!db.objectStoreNames.contains('images'))db.createObjectStore('images',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
-async function dbPut(store,value){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).put(value);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)})}
-async function dbGet(store,key){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(store,'readonly'),r=tx.objectStore(store).get(key);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error)})}
-async function dbAll(store){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(store,'readonly'),r=tx.objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
-async function dbDelete(store,key){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(store,'readwrite');tx.objectStore(store).delete(key);tx.oncomplete=()=>res(true);tx.onerror=()=>rej(tx.error)})}
-function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
-function safeHTML(html){const doc=new DOMParser().parseFromString(String(html||''),'text/html');const allowed=new Set(['B','STRONG','I','EM','U','BR','SPAN','MARK','DIV','P']);const walk=node=>{Array.from(node.childNodes).forEach(ch=>{if(ch.nodeType===1){if(!allowed.has(ch.tagName)){const literal=ch.outerHTML||`<${ch.tagName.toLowerCase()}>`;ch.replaceWith(doc.createTextNode(literal));}else{Array.from(ch.attributes).forEach(a=>{const keepStyle=ch.tagName==='SPAN'&&a.name==='style'&&/^(?:color|background-color)\s*:/i.test(a.value.trim());if(!keepStyle)ch.removeAttribute(a.name)});walk(ch)}}})};walk(doc.body);return doc.body.innerHTML}
-function snapshot(){const s=clone(AppState);delete s.historyStack;delete s.futureStack;return s}
-function historyComparable(){const s=snapshot();s.selectedElementId=null;s.selectedElementIds=[];return JSON.stringify(s)}
-let lastHistorySnapshot='',historyGroupKey=null,historyGroupAt=0;
-function pushHistory(groupKey=null){
- if(isRestoring)return;
- if(groupKey&&historyGroupKey===groupKey&&(groupKey.startsWith('canvas-text:')||groupKey.startsWith('prop-text:')||groupKey.startsWith('prop-range:')||groupKey.startsWith('image-range:')||groupKey==='caption'||groupKey==='hashtags'||Date.now()-historyGroupAt<1800)){historyGroupAt=Date.now();return}
- if(historyGroupKey&&(!groupKey||historyGroupKey!==groupKey))endHistoryGroup();
- // Callers check for a real value change before recording. A grouped slider/wheel
- // operation stores only its first pre-change snapshot until the group ends.
- AppState.historyStack.push(snapshot());if(AppState.historyStack.length>30)AppState.historyStack.shift();
- AppState.futureStack=[];historyGroupKey=groupKey||null;historyGroupAt=Date.now();updateUndoButtons()
-}
-function endHistoryGroup(){historyGroupKey=null;historyGroupAt=0}
-function normalizeAppState(){
- AppState.selectedElementIds=Array.isArray(AppState.selectedElementIds)?AppState.selectedElementIds:(AppState.selectedElementId?[AppState.selectedElementId]:[]);
- AppState.caption=AppState.caption||'';AppState.hashtags=AppState.hashtags||'';
- AppState.brandProfile=AppState.brandProfile||{name:'',handle:'@yourmagazine',logoKey:null,fontFamily:'Pretendard',accent:'#ffcf55',background:'#151515'};
- AppState.series=AppState.series||{name:'',volume:1};AppState.slides=Array.isArray(AppState.slides)?AppState.slides:[];
- AppState.slides.forEach(slide=>(slide.elements||[]).forEach(el=>{el.style=el.style||clone(DEFAULT_STYLE);el.locked=!!el.locked;}));
- if(!AppState.selectedSlideId&&AppState.slides[0])AppState.selectedSlideId=AppState.slides[0].id;
-}
-function restoreSnapshot(s){isRestoring=true;const hist=AppState.historyStack, fut=AppState.futureStack;Object.keys(AppState).forEach(k=>delete AppState[k]);Object.assign(AppState,clone(s));AppState.historyStack=hist;AppState.futureStack=fut;normalizeAppState();isRestoring=false;lastHistorySnapshot=historyComparable();endHistoryGroup();renderAll();scheduleSave()}
-function undo(){if(!AppState.historyStack.length)return;AppState.futureStack.push(snapshot());const s=AppState.historyStack.pop();restoreSnapshot(s);updateUndoButtons()}
-function redo(){if(!AppState.futureStack.length)return;AppState.historyStack.push(snapshot());const s=AppState.futureStack.pop();restoreSnapshot(s);updateUndoButtons()}
-function updateUndoButtons(){$('#undoBtn').disabled=!AppState.historyStack.length;$('#redoBtn').disabled=!AppState.futureStack.length}
-function cloneSlide(slide){const s=clone(slide);s.id=uid('slide');s.name+=' 복사';s.elements.forEach(e=>e.id=uid(e.type));return s}
-function getCurrentSlide(){return AppState.slides.find(s=>s.id===AppState.selectedSlideId)||AppState.slides[0]}
-function getSelectedElement(){const s=getCurrentSlide();return s?.elements.find(e=>e.id===AppState.selectedElementId)||null}
-function getSelectedElements(){const s=getCurrentSlide();if(!s)return[];const ids=AppState.selectedElementIds?.length?AppState.selectedElementIds:[AppState.selectedElementId];return s.elements.filter(e=>ids.includes(e.id))}
-function syncSelectionDOM(){const board=$('#artboard');if(!board)return;$$('.el',board).forEach(node=>{const id=node.dataset.elementId,el=getCurrentSlide()?.elements.find(x=>x.id===id),selected=AppState.selectedElementIds?.includes(id)||id===AppState.selectedElementId;node.classList.toggle('selected',!!selected);node.classList.toggle('locked',!!el?.locked);node.querySelectorAll('.handle,.move-grip').forEach(x=>x.remove());if(selected&&id===AppState.selectedElementId&&!el?.locked&&(AppState.selectedElementIds?.length||0)<=1){['nw','n','ne','e','se','s','sw','w'].forEach(pos=>{const h=document.createElement('i');h.className='handle '+pos;h.dataset.handle=pos;node.appendChild(h)});const grip=document.createElement('i');grip.className='move-grip';grip.dataset.move='true';grip.textContent='✥';grip.style.cssText='position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:4px;background:#1677df;color:#fff;font:12px/18px sans-serif;text-align:center;z-index:21;cursor:move;font-style:normal';node.appendChild(grip)}})}
-function selectWithoutRender(id){AppState.selectedElementId=id;AppState.selectedElementIds=[id];syncSelectionDOM();renderInspector();updateUndoButtons()}
-function alignSelected(mode){
- const els=getSelectedElements();if(els.length<2)return;
- const minX=Math.min(...els.map(e=>e.x)),maxX=Math.max(...els.map(e=>e.x+e.width)),minY=Math.min(...els.map(e=>e.y)),maxY=Math.max(...els.map(e=>e.y+e.height));
- const next=els.map(e=>({x:mode==='left'?minX:mode==='center'?(minX+maxX-e.width)/2:mode==='right'?maxX-e.width:e.x,y:mode==='top'?minY:mode==='middle'?(minY+maxY-e.height)/2:mode==='bottom'?maxY-e.height:e.y}));
- if(!next.some((p,i)=>p.x!==els[i].x||p.y!==els[i].y))return;
- pushHistory();els.forEach((e,i)=>{e.x=next[i].x;e.y=next[i].y});renderAll();scheduleSave()
-}
-function makeFreshProjectName(label='새로운 매거진'){
- const d=new Date(),stamp=[String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('.')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
- return `${label} · ${stamp}`;
-}
-function beginFreshProject(label='새로운 매거진'){
- // Flush the current project's latest snapshot before changing its ID.
- if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
- if(AppState.projectId&&AppState.slides?.length){const previous=snapshot();previous.id=AppState.projectId;previous.projectName=$('#projectName')?.value||AppState.projectName;previous.updatedAt=Date.now();dbPut('projects',previous).catch(err=>console.warn('이전 프로젝트 저장 실패',err));}
- AppState.projectId=uid('project');AppState.projectName=makeFreshProjectName(label);AppState.aspectRatio='4:5';
- AppState.slides=[];AppState.selectedSlideId=null;AppState.selectedElementId=null;AppState.selectedElementIds=[];AppState.caption='';AppState.hashtags='';AppState.series={name:'',volume:1};
- AppState.historyStack=[];AppState.futureStack=[];lastHistorySnapshot=historyComparable();endHistoryGroup();
- $('#projectName').value=AppState.projectName;$('#ratioSelect').value='4:5';
-}
-function hexRgb(hex){const m=String(hex||'').match(/^#?([0-9a-f]{6})$/i);if(!m)return null;return [parseInt(m[1].slice(0,2),16),parseInt(m[1].slice(2,4),16),parseInt(m[1].slice(4,6),16)]}
-function luminance(hex){const rgb=hexRgb(hex);if(!rgb)return .5;const c=rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
-function contrastRatio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
-function readableTextColor(bg){return contrastRatio('#111111',bg)>=contrastRatio('#ffffff',bg)?'#111111':'#ffffff'}
-function applyBrandToSlides(slides){
- const bp=AppState.brandProfile||{},font=bp.fontFamily||'Pretendard',brandBg=bp.background||'#151515',accent=bp.accent||'#ffcf55',handle=bp.handle||'@yourmagazine';
- (slides||[]).forEach(slide=>{
-  if(!slide.background)slide.background={color:brandBg};
-  const fullPhoto=(slide.elements||[]).some(el=>el.type==='image'&&el.x<=5&&el.y<=5&&el.width>=1070&&el.height>=ratioDims().h-20);
-  if(!slide.background.gradient&&!fullPhoto)slide.background={...slide.background,color:brandBg};
-  const bg=slide.background.color||brandBg;
-  (slide.elements||[]).forEach(el=>{
-   el.style=el.style||clone(DEFAULT_STYLE);
-   if(el.type==='text'||el.type==='badge')el.style.fontFamily=font;
-   if(el.slot==='brandMark'||el.slot==='endHandle'||el.id==='brandMark'||el.id==='endHandle'){el.content=esc(handle)}
-   const ownBg=el.style.bgColor&&el.style.bgColor!=='transparent'?el.style.bgColor:bg;
-   if((el.type==='text'||el.type==='badge')&&contrastRatio(el.style.color||'#111111',ownBg)<4.5){
-    el.style.color=readableTextColor(ownBg);
-   }
-   if(el.type==='badge'&&el.style.bgColor===accent&&contrastRatio(el.style.color||'#111',accent)<3.2)el.style.color=readableTextColor(accent);
-  });
-  const hasHandle=(slide.elements||[]).some(el=>el.slot==='brandMark'||el.slot==='endHandle'||el.id==='brandMark'||el.id==='endHandle');
-  if(!hasHandle){
-   const isCover=slide.role==='cover',y=isCover?55:1280;
-   const mark=E(uid('brandMark'),'text',70,y,600,42,esc(handle),{fontFamily:font,fontSize:21,fontWeight:800,color:readableTextColor(fullPhoto?'#222222':bg),letterSpacing:0});
-   mark.slot='brandMark';slide.elements.push(mark);
-  }
- });
-}
-function setTemplate(templateId,record=true){const t=TEMPLATES_DB.find(x=>x.id===templateId);if(!t)return;if(record)pushHistory();const targetRatio=AppState.aspectRatio||'4:5',targetH=targetRatio==='1:1'?1080:targetRatio==='9:16'?1920:1350;activeTemplate=templateId;AppState.aspectRatio='4:5';AppState.slides=clone(t.slides);AppState.slides.forEach(s=>{s.id=uid('slide');s.elements.forEach(e=>e.id=uid(e.type));});applyBrandToSlides(AppState.slides);if(targetH!==1350){const factor=targetH/1350;AppState.slides.forEach(slide=>slide.elements.forEach(el=>{el.y=Math.round(el.y*factor);el.height=Math.max(1,Math.round(el.height*factor));el.y=Math.max(0,Math.min(targetH-el.height,el.y));}));AppState.aspectRatio=targetRatio;}AppState.selectedSlideId=AppState.slides[0].id;AppState.selectedElementId=null;AppState.selectedElementIds=[];renderAll();scheduleSave();toast(t.name+' 템플릿을 적용했습니다.')}
-function applyBrandToNewElements(){return {fontFamily:AppState.brandProfile.fontFamily||'Pretendard'}}
-function addElement(type){const slide=getCurrentSlide();if(!slide)return;pushHistory();let el;if(type==='text')el=E(uid('text'), 'text',100,500,880,180,'새 텍스트를 입력하세요',{...applyBrandToNewElements(),fontSize:52,fontWeight:800,color:slide.background?.color==='#ffffff'?'#111':'#fff'});else if(type==='image')el=E(uid('image'),'image',120,250,840,600,'',{objectFit:'cover'});else if(type==='badge')el=E(uid('badge'),'badge',100,300,450,70,'NEW',{fontSize:24,fontWeight:800,color:'#111',bgColor:AppState.brandProfile.accent,padding:12,borderRadius:18});else el=E(uid('divider'),'divider',100,600,880,2,'',{bgColor:'#888'});slide.elements.push(el);AppState.selectedElementId=el.id;renderAll();scheduleSave()}
-function removeSelected(){const s=getCurrentSlide(),ids=AppState.selectedElementIds?.length?AppState.selectedElementIds:[AppState.selectedElementId];if(!s)return;const valid=ids.filter(id=>id&&s.elements.some(e=>e.id===id));if(!valid.length)return;pushHistory();s.elements=s.elements.filter(e=>!valid.includes(e.id));AppState.selectedElementId=null;AppState.selectedElementIds=[];renderAll();scheduleSave()}
-function duplicateSelected(){const s=getCurrentSlide(),selected=getSelectedElements();if(!s||!selected.length)return;pushHistory();const copies=selected.map(e=>{const c=clone(e);c.id=uid(e.type);c.x=Math.min(1080-c.width,c.x+24);c.y=Math.min(ratioDims().h-c.height,c.y+24);return c});s.elements.push(...copies);AppState.selectedElementId=copies[0].id;AppState.selectedElementIds=copies.map(e=>e.id);renderAll();scheduleSave()}
-function selectElement(id){AppState.selectedElementId=id;AppState.selectedElementIds=[id];renderAll();}
-function updateElement(id,patch,record=true){const s=getCurrentSlide(),e=s?.elements.find(x=>x.id===id);if(!e)return;const changed=Object.keys(patch||{}).some(k=>JSON.stringify(e[k])!==JSON.stringify(patch[k]));if(!changed)return;if(record)pushHistory();Object.assign(e,patch);renderAll();scheduleSave()}
-function addGuides(lines){const g=$('#guides');g.innerHTML='';lines.forEach(l=>{const d=document.createElement('div');d.className='guide '+l.axis+(l.other?' other':'');if(l.axis==='v')d.style.left=l.pos+'px';else d.style.top=l.pos+'px';g.appendChild(d)})}
-function clearGuides(){$('#guides').innerHTML=''}
-function ratioDims(){if(AppState.aspectRatio==='1:1')return {w:1080,h:1080};if(AppState.aspectRatio==='9:16')return {w:1080,h:1920};return {w:1080,h:1350}}
-function stageDims(){const w=AppState.aspectRatio==='9:16'?360:432;const h=AppState.aspectRatio==='1:1'?432:AppState.aspectRatio==='9:16'?640:540;return {w,h}}
-function getImageURL(key){return imageURLCache.get(key)||''}
-async function ensureImageURL(key){if(!key)return '';if(imageURLCache.has(key))return imageURLCache.get(key);const record=await dbGet('images',key);if(!record)return '';const url=URL.createObjectURL(record.blob);imageURLCache.set(key,url);return url}
-function autoFitText(node,el,sc){if(!node||!el||el.type!=='text')return;const base=(el.style?.fontSize||32)*sc;let size=base;node.style.fontSize=size+'px';let guard=0;while(node.scrollHeight>node.clientHeight+1&&size>Math.max(7,base*.55)&&guard++<80){size-=.5;node.style.fontSize=size+'px'}}
-function renderSlide(){const slide=getCurrentSlide(),board=$('#artboard');if(!slide){board.innerHTML='';return}const dims=stageDims();board.style.width=dims.w+'px';board.style.height=dims.h+'px';board.dataset.ratio=AppState.aspectRatio;board.style.background=slide.background?.gradient||slide.background?.color||'#fff';board.innerHTML='';const sc=board.clientWidth/1080,logicalH=board.clientHeight/sc;
- slide.elements.forEach(el=>{const node=document.createElement('div');node.className='el '+(el.type==='text'?'text-el':el.type==='image'?'image-el':el.type==='badge'?'badge-el':'divider-el')+((AppState.selectedElementIds?.includes(el.id)||el.id===AppState.selectedElementId)?' selected':'')+(el.locked?' locked':'');node.dataset.elementId=el.id;node.style.left=(el.x/1080*100)+'%';node.style.top=(el.y/logicalH*100)+'%';node.style.width=(el.width/1080*100)+'%';node.style.height=(el.height/logicalH*100)+'%';const st=el.style||{};
- if(el.type==='text'){node.contentEditable=el.locked?'false':'true';node.spellcheck=false;node.innerHTML=safeHTML(el.content);node.style.fontFamily=st.fontFamily||'Pretendard';node.style.fontSize=(st.fontSize*sc)+'px';node.style.letterSpacing=(st.letterSpacing||0)*sc+'px';node.style.lineHeight=st.lineHeight||1.3;node.style.color=st.color||'#111';node.style.fontWeight=st.fontWeight||500;node.style.textAlign=st.textAlign||'left';node.style.padding=(st.padding||0)*sc+'px';node.style.background=st.bgColor||'transparent';node.style.borderRadius=(st.borderRadius||0)*sc+'px';node.style.opacity=st.opacity??1;node.style.whiteSpace='pre-wrap';node.style.overflow='hidden';if((el.slot==='brandMark'||el.slot==='endHandle'||el.id==='brandMark'||el.id==='endHandle')&&AppState.brandProfile.logoKey){node.contentEditable='false';node.innerHTML='';node.style.display='flex';node.style.alignItems='center';node.style.gap=(10*sc)+'px';const logo=document.createElement('img');logo.style.width=(34*sc)+'px';logo.style.height=(34*sc)+'px';logo.style.objectFit='contain';ensureImageURL(AppState.brandProfile.logoKey).then(url=>{if(url&&logo.isConnected)logo.src=url});const handle=document.createElement('span');handle.textContent=AppState.brandProfile.handle||'@yourmagazine';handle.style.fontSize=(st.fontSize*sc)+'px';handle.style.fontWeight=String(st.fontWeight||700);handle.style.color=st.color||'#fff';node.append(logo,handle)}node.addEventListener('focus',()=>{lastFocusedText=node;textEditHistoryRecorded=false});node.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();document.execCommand('insertLineBreak')}});node.addEventListener('input',()=>{if(el.content!==node.innerHTML&&!textEditHistoryRecorded){pushHistory('canvas-text:'+el.id);textEditHistoryRecorded=true}el.content=node.innerHTML;scheduleSave();checkDictionary(plain(el.content))});node.addEventListener('blur',()=>{el.content=node.innerHTML;scheduleSave();textEditHistoryRecorded=false;endHistoryGroup();renderInspector()});}
- else if(el.type==='image'){node.style.borderRadius=(st.borderRadius||0)*sc+'px';node.style.opacity=st.opacity??1;node.dataset.imageKey=el.srcKey||'';const img=document.createElement('img');img.alt='';img.style.objectFit=st.objectFit||'cover';img.style.filter=`brightness(${st.filter?.brightness??100}%) contrast(${st.filter?.contrast??100}%) saturate(${st.filter?.saturate??100}%) grayscale(${st.filter?.grayscale??0}%)`;img.style.transform=`translate(${(st.panX||0)*sc}px,${(st.panY||0)*sc}px) scaleX(${st.spanScaleX||st.zoom||1}) scaleY(${st.spanScaleY||st.zoom||1})`;if(el.srcKey)ensureImageURL(el.srcKey).then(url=>{if(url&&node.isConnected)img.src=url});node.appendChild(img);if(!el.srcKey){const ph=document.createElement('div');ph.className='image-placeholder';ph.textContent='＋ 사진을 첨부하세요';node.appendChild(ph)}if((st.gradientOpacity||0)>0){const overlay=document.createElement('div');overlay.className='image-gradient';overlay.style.position='absolute';overlay.style.inset='0';overlay.style.pointerEvents='none';overlay.style.background=`linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,${st.gradientOpacity/100}))`;node.appendChild(overlay)}if(el.sourceEnabled&&el.sourceText){const src=document.createElement('div');src.className='photo-source';src.textContent=el.sourceText;const pos=el.sourcePosition||'bottom-right';src.style[pos.includes('top')?'top':'bottom']='6px';src.style[pos.includes('left')?'left':'right']='6px';node.appendChild(src)}if(cropMode&&el.id===AppState.selectedElementId){const lab=document.createElement('div');lab.className='crop-label';lab.textContent='크롭 조정 · 휠 줌';node.appendChild(lab)}}
- else if(el.type==='badge'){node.textContent=plain(el.content);node.style.fontFamily=st.fontFamily||'Pretendard';node.style.fontSize=(st.fontSize*sc)+'px';node.style.fontWeight=st.fontWeight||700;node.style.color=st.color||'#111';node.style.background=st.bgColor||'#eee';node.style.padding=(st.padding||8)*sc+'px';node.style.borderRadius=(st.borderRadius||0)*sc+'px';node.style.textAlign=st.textAlign||'center';node.style.whiteSpace='pre-line'}
- else{node.style.background=st.bgColor||'#888';node.style.height=Math.max(1,(el.height*sc))+'px'}
- if(el.id===AppState.selectedElementId&&!el.locked&&(AppState.selectedElementIds?.length||0)<=1){['nw','n','ne','e','se','s','sw','w'].forEach(pos=>{const h=document.createElement('i');h.className='handle '+pos;h.dataset.handle=pos;node.appendChild(h)});const grip=document.createElement('i');grip.className='move-grip';grip.dataset.move='true';grip.textContent='✥';grip.style.cssText='position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:4px;background:#1677df;color:#fff;font:12px/18px sans-serif;text-align:center;z-index:21;cursor:move;font-style:normal';node.appendChild(grip)}
- board.appendChild(node);if(el.type==='text')autoFitText(node,el,sc);
- });
- if(slide.showPageNumber){const pn=document.createElement('div');pn.className='page-number';pn.textContent=String(AppState.slides.indexOf(slide)+1).padStart(2,'0')+' / '+String(AppState.slides.length).padStart(2,'0');pn.style.right=(60*sc)+'px';pn.style.bottom=(38*sc)+'px';pn.style.fontSize=(20*sc)+'px';pn.style.color=readableTextColor(slide.background?.color||'#151515');board.appendChild(pn)}
- if(safeGridVisible){const guide=document.createElement('div');guide.className='safe-grid-overlay show';const frame=document.createElement('div');frame.className='safe-grid-frame';if(AppState.aspectRatio==='1:1'){frame.style.width='75%';frame.style.height='100%'}else if(AppState.aspectRatio==='9:16'){frame.style.width='100%';frame.style.height='75%'}else{frame.style.width='93.75%';frame.style.height='100%'}const label=document.createElement('span');label.className='safe-grid-label';label.textContent='3:4 안전 영역';frame.appendChild(label);guide.appendChild(frame);board.appendChild(guide)}
- renderRail();renderInspector();updateUndoButtons();
-}
-function renderRail(){
- const rail=$('#slideRail');rail.innerHTML='';
- AppState.slides.forEach((s,i)=>{
-  const wrap=document.createElement('div');wrap.className='slide-card'+(s.id===AppState.selectedSlideId?' active':'');
-  const actions=document.createElement('div');actions.className='slide-card-actions';
-  const action=(label,title,fn,disabled=false)=>{const b=document.createElement('button');b.className='small';b.textContent=label;b.title=title;b.disabled=disabled;b.addEventListener('click',ev=>{ev.stopPropagation();fn()});actions.appendChild(b)};
-  action('복제','슬라이드 복제',()=>{pushHistory();const c=cloneSlide(s);AppState.slides.splice(i+1,0,c);AppState.selectedSlideId=c.id;AppState.selectedElementId=null;AppState.selectedElementIds=[];renderAll();scheduleSave()});
-  action('삭제','슬라이드 삭제 (최소 1장 유지)',()=>{if(AppState.slides.length<=1){toast('슬라이드는 최소 1장을 유지해야 합니다.');return}pushHistory();AppState.slides.splice(i,1);const next=AppState.slides[Math.max(0,i-1)];AppState.selectedSlideId=next.id;AppState.selectedElementId=null;renderAll();scheduleSave()},AppState.slides.length<=1);
-  action('◀','이전 순서로 이동',()=>moveSlide(i,-1),i===0);action('▶','다음 순서로 이동',()=>moveSlide(i,1),i===AppState.slides.length-1);
-  const b=document.createElement('button');b.className='slide-thumb'+(s.id===AppState.selectedSlideId?' active':'');b.title=s.name;
-  b.innerHTML=`<div class="mini-bg" style="background:${esc(s.background?.gradient||s.background?.color||'#444')}"></div><div class="mini-title">${esc(plain(s.elements.find(e=>e.type==='text')?.content||s.name).slice(0,50))}</div><div class="mini-num">${String(i+1).padStart(2,'0')}</div>`;
-  b.addEventListener('click',()=>{AppState.selectedSlideId=s.id;AppState.selectedElementId=null;cropMode=false;renderAll()});wrap.append(actions,b);rail.appendChild(wrap);
- });
- const add=document.createElement('button');add.className='add-slide';add.textContent='+ 장 추가';add.addEventListener('click',()=>{pushHistory();const base=AppState.slides.find(s=>s.role==='body')||getCurrentSlide();const c=cloneSlide(base);c.name='새 속지';const idx=AppState.slides.findIndex(s=>s.id===getCurrentSlide().id);AppState.slides.splice(idx+1,0,c);AppState.selectedSlideId=c.id;AppState.selectedElementId=null;renderAll();scheduleSave()});rail.appendChild(add)
-}
-function moveSlide(index,delta){const to=index+delta;if(to<0||to>=AppState.slides.length)return;pushHistory();const [slide]=AppState.slides.splice(index,1);AppState.slides.splice(to,0,slide);AppState.selectedSlideId=slide.id;renderAll();scheduleSave()}
-function renderAll(){renderSlide();$('#projectName').value=AppState.projectName;$('#ratioSelect').value=AppState.aspectRatio;renderBrandFields();if(!$('#editorApp').classList.contains('hidden'))AppState.view='editor'}
-function updateImageVisual(el){const node=$(`[data-element-id="${el.id}"]`);if(!node)return;const img=$('img',node),st=el.style||{},sc=$('#artboard').clientWidth/1080;if(img){img.style.objectFit=st.objectFit||'cover';img.style.filter=`brightness(${st.filter?.brightness??100}%) contrast(${st.filter?.contrast??100}%) saturate(${st.filter?.saturate??100}%) grayscale(${st.filter?.grayscale??0}%)`;img.style.transform=`translate(${(st.panX||0)*sc}px,${(st.panY||0)*sc}px) scaleX(${st.spanScaleX||st.zoom||1}) scaleY(${st.spanScaleY||st.zoom||1})`}let overlay=node.querySelector('.image-gradient');if((st.gradientOpacity||0)>0){if(!overlay){overlay=document.createElement('div');overlay.className='image-gradient';overlay.style.cssText='position:absolute;inset:0;pointer-events:none';node.appendChild(overlay)}overlay.style.background=`linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,${st.gradientOpacity/100}))`}else if(overlay)overlay.remove()}
-function renderInspector(){
- const root=$('#inspectorBody'),e=getSelectedElement(),slide=getCurrentSlide(),selected=getSelectedElements();
- if(selected.length>1){
-  root.innerHTML=`<h3>여러 요소 선택 · ${selected.length}개</h3><p class="help">선택한 요소를 기준선에 맞춰 정렬합니다.</p><div class="field-row"><button data-align="left">왼쪽</button><button data-align="center">가로 가운데</button></div><div class="field-row"><button data-align="right">오른쪽</button><button data-align="top">위쪽</button></div><div class="field-row"><button data-align="middle">세로 가운데</button><button data-align="bottom">아래쪽</button></div><div class="divider"></div><div class="quick-actions"><button id="propDuplicate">복제</button><button id="propDelete" class="danger">삭제</button></div><div class="help">Shift 키를 누른 채 요소를 클릭하면 선택을 추가하거나 해제할 수 있습니다.</div>`;
-  $$('[data-align]',root).forEach(btn=>btn.addEventListener('click',()=>alignSelected(btn.dataset.align)));
-  $('#propDuplicate',root).addEventListener('click',duplicateSelected);$('#propDelete',root).addEventListener('click',removeSelected);
-  return;
- }
- if(!e){
-  if(!slide){root.innerHTML='<div class="empty-state">슬라이드를 먼저 선택하세요.</div>';return}
-  const bg=slide.background?.color||'#ffffff';
-  root.innerHTML=`<h3>슬라이드 배경</h3><div class="field"><label>현재 슬라이드 배경색</label><input id="slideBgColor" class="color-input" type="color" value="${/^#[0-9a-f]{6}$/i.test(bg)?bg:'#ffffff'}"></div><div class="field"><label>배경 프리셋</label><div class="inspector-bg-actions"><button data-slide-bg="#111111">다크</button><button data-slide-bg="#ffffff">라이트</button><button data-slide-bg="#f4f1eb">베이지</button></div></div><div class="divider"></div><div class="field"><label><input id="pageNumberToggle" type="checkbox" style="width:auto;vertical-align:middle;margin-right:7px" ${slide.showPageNumber?'checked':''}>페이지 번호 자동 표시 (01 / ${String(AppState.slides.length).padStart(2,'0')})</label><div class="help">PNG와 ZIP 내보내기에도 페이지 번호가 포함됩니다.</div></div><div class="empty-state">요소를 선택하지 않은 상태입니다.<br>배경을 설정하거나 캔버스에서 요소를 선택하세요.</div>`;
-  $('#slideBgColor',root)?.addEventListener('change',ev=>{if(slide.background?.color===ev.target.value&&!slide.background?.gradient)return;pushHistory();slide.background={...(slide.background||{}),color:ev.target.value,gradient:null};renderSlide();scheduleSave()});
-  $$('[data-slide-bg]',root).forEach(btn=>btn.addEventListener('click',()=>{if(slide.background?.color===btn.dataset.slideBg&&!slide.background?.gradient)return;pushHistory();slide.background={...(slide.background||{}),color:btn.dataset.slideBg,gradient:null};renderSlide();scheduleSave()}));
-  $('#pageNumberToggle',root)?.addEventListener('change',ev=>{if(!!slide.showPageNumber===ev.target.checked)return;pushHistory();slide.showPageNumber=ev.target.checked;renderSlide();scheduleSave()});
-  return;
- }
- const st=e.style||{};
- let html=`<h3>${e.type==='text'?'텍스트 요소':e.type==='image'?'사진 프레임':e.type==='badge'?'라벨':'구분선'}</h3><div class="field-row"><div class="field"><label>X 위치</label><input id="propX" type="number" value="${Math.round(e.x)}"></div><div class="field"><label>Y 위치</label><input id="propY" type="number" value="${Math.round(e.y)}"></div></div><div class="field-row"><div class="field"><label>너비</label><input id="propW" type="number" value="${Math.round(e.width)}"></div><div class="field"><label>높이</label><input id="propH" type="number" value="${Math.round(e.height)}"></div></div>`;
- if(e.type==='text'||e.type==='badge'){
-  html+=`<div class="field"><label>텍스트 내용 · 서식 유지</label><div id="propContent" class="rich-prop-editor" contenteditable="true" spellcheck="false" data-element-id="${esc(e.id)}">${safeHTML(e.content)}</div><div class="help">이 입력창에서도 굵게·색상·형광펜 서식과 &lt; &gt; 문자를 유지합니다.</div></div><div class="field"><label>글꼴</label><select id="propFont"><option value="Pretendard">Pretendard</option><option value="Paperlogy">Paperlogy</option><option value="Gowun Batang">Gowun Batang</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Noto Serif KR">Noto Serif KR</option><option value="Arial">Arial</option></select></div><div class="field-row"><div class="field"><label>글자 크기</label><input id="propFontSize" type="number" min="8" max="220" value="${st.fontSize||32}"></div><div class="field"><label>굵기</label><select id="propWeight"><option value="400">보통</option><option value="600">중간</option><option value="700">굵게</option><option value="900">매우 굵게</option></select></div></div><div class="field-row"><div class="field"><label>글자색</label><input id="propColor" class="color-input" type="color" value="${st.color||'#111111'}"></div><div class="field"><label>배경색</label><input id="propBg" class="color-input" type="color" value="${/^#[0-9a-f]{6}$/i.test(st.bgColor||'')?st.bgColor:'#ffffff'}"></div></div><div class="field"><label>정렬</label><select id="propAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></div><div class="field"><label>줄 간격</label><div class="range-row"><input id="propLine" type="range" min="0.9" max="2" step="0.05" value="${st.lineHeight||1.3}"><output>${st.lineHeight||1.3}</output></div></div>`;
-  if(e.type==='text')html+=`<div class="field"><label>자간 (Letter-spacing)</label><div class="range-row"><input id="propLetterSpacing" type="range" min="-3" max="5" step="0.1" value="${st.letterSpacing??0}"><output>${st.letterSpacing??0}px</output></div></div><div class="field"><label>모서리 둥글기</label><div class="range-row"><input id="propRadius" type="range" min="0" max="80" step="1" value="${st.borderRadius||0}"><output>${st.borderRadius||0}px</output></div></div><div class="field"><label>투명도</label><div class="range-row"><input id="propOpacity" type="range" min="0.1" max="1" step="0.05" value="${st.opacity??1}"><output>${Math.round((st.opacity??1)*100)}%</output></div></div>`;
- }
- if(e.type==='image'){
-  html+=`<div class="field"><label>사진</label><button id="replaceImageBtn" style="width:100%">사진 첨부 / 교체</button></div><div class="field"><label>이미지 맞춤</label><select id="propFit"><option value="cover">프레임 채우기</option><option value="contain">전체 보기</option></select></div><div class="field"><label>밝기</label><div class="range-row"><input id="filterBrightness" type="range" min="30" max="170" value="${st.filter?.brightness??100}"><output>${st.filter?.brightness??100}%</output></div></div><div class="field"><label>대비</label><div class="range-row"><input id="filterContrast" type="range" min="30" max="170" value="${st.filter?.contrast??100}"><output>${st.filter?.contrast??100}%</output></div></div><div class="field"><label>채도</label><div class="range-row"><input id="filterSaturate" type="range" min="0" max="200" value="${st.filter?.saturate??100}"><output>${st.filter?.saturate??100}%</output></div></div><div class="field"><label>흑백</label><div class="range-row"><input id="filterGray" type="range" min="0" max="100" value="${st.filter?.grayscale??0}"><output>${st.filter?.grayscale??0}%</output></div></div><div class="field"><label>다크 그라데이션</label><div class="range-row"><input id="gradientOpacity" type="range" min="0" max="90" value="${st.gradientOpacity??0}"><output>${st.gradientOpacity??0}%</output></div></div><div class="field"><label>크롭 확대</label><div class="range-row"><input id="imageZoom" type="range" min="1" max="3" step="0.05" value="${st.zoom??1}"><output>${st.zoom??1}×</output></div></div><button id="resetCropBtn" style="width:100%">크롭 초기화</button><div class="divider"></div><h3>사진 출처 표시</h3><div class="field"><label>출처 문구</label><input id="propSource" value="${esc(e.sourceText||'')}" placeholder="예: 사진 제공 · 홍길동"></div><div class="field"><label><input id="propSourceEnabled" type="checkbox" style="width:auto;vertical-align:middle" ${e.sourceEnabled?'checked':''}> 사진 위에 출처 표시</label></div><div class="field"><label>표시 위치</label><select id="propSourcePos"><option value="bottom-right">오른쪽 아래</option><option value="bottom-left">왼쪽 아래</option><option value="top-right">오른쪽 위</option><option value="top-left">왼쪽 위</option></select></div><div class="divider"></div><h3>여러 장에 이어 배치</h3><div class="field-row"><button id="spanPhoto2">2장에 이어 배치</button><button id="spanPhoto3">3장에 이어 배치</button></div>`;
- }
- html+=`<div class="divider"></div><div class="quick-actions"><button id="propDuplicate">복제</button><button id="propDelete" class="danger">삭제</button><button id="propLock">${e.locked?'잠금 해제':'레이어 잠금'}</button></div><div class="divider"></div><h3>레이어 순서</h3><div class="layer-actions"><button id="bringFrontBtn">맨 앞으로 가져오기</button><button id="sendBackBtn">맨 뒤로 보내기</button></div>`;
- root.innerHTML=html;
- const bind=(id,fn,event='change')=>{const node=$('#'+id,root);if(node)node.addEventListener(event,fn)};
- const bindStyle=(id,key,convert=v=>v)=>bind(id,ev=>{const v=convert(ev.target.value);if(e.style[key]===v)return;pushHistory();e.style[key]=v;renderSlide();scheduleSave()});
- ['propX','propY','propW','propH'].forEach((id,i)=>bind(id,ev=>{const key=['x','y','width','height'][i],v=Math.max(1,Number(ev.target.value)||0);if(e[key]===v)return;pushHistory();e[key]=v;renderSlide();scheduleSave()}));
- const propEditor=$('#propContent',root);
- if(propEditor){let propTextRecorded=false;propEditor.addEventListener('focus',()=>{propTextRecorded=false});propEditor.addEventListener('input',ev=>{const html=safeHTML(ev.currentTarget.innerHTML);if(e.content===html)return;if(!propTextRecorded){pushHistory('prop-text:'+e.id);propTextRecorded=true}e.content=html;const node=$(`[data-element-id="${e.id}"]`);if(node&&node!==ev.currentTarget)node.innerHTML=html;scheduleSave();checkDictionary(plain(html))});propEditor.addEventListener('blur',()=>{propTextRecorded=false;endHistoryGroup()})}
- bindStyle('propFont','fontFamily');if($('#propFont',root))$('#propFont').value=st.fontFamily||'Pretendard';
- bindStyle('propFontSize','fontSize',Number);bindStyle('propWeight','fontWeight',Number);
- bindStyle('propColor','color');bind('propBg',ev=>{const v=ev.target.value;if(e.style.bgColor===v)return;pushHistory();e.style.bgColor=v;renderSlide();scheduleSave()});
- bindStyle('propAlign','textAlign');if($('#propAlign',root))$('#propAlign').value=st.textAlign||'left';
- const rangeBind=(id,key,unit='')=>{const slider=$('#'+id,root);if(!slider)return;const group='prop-range:'+e.id+':'+key;slider.addEventListener('input',ev=>{const v=Number(ev.target.value),old=Number(e.style[key]??(key==='opacity'?1:0));if(old===v)return;pushHistory(group);e.style[key]=v;const out=ev.target.nextElementSibling;if(out)out.value=(key==='opacity'?Math.round(v*100):v)+(unit||'');const node=$(`[data-element-id="${e.id}"]`);if(node){if(key==='letterSpacing')node.style.letterSpacing=v*(node.clientWidth/Math.max(1,e.width))+'px';if(key==='borderRadius')node.style.borderRadius=v*(node.clientWidth/Math.max(1,e.width))+'px';if(key==='opacity')node.style.opacity=v;}scheduleSave()});slider.addEventListener('pointerup',endHistoryGroup);slider.addEventListener('change',endHistoryGroup)};
- rangeBind('propLetterSpacing','letterSpacing','px');rangeBind('propRadius','borderRadius','px');rangeBind('propOpacity','opacity','%');
- const line=$('#propLine',root);if(line){line.addEventListener('input',ev=>{const v=Number(ev.target.value);if(Number(e.style.lineHeight||1.3)===v)return;pushHistory('prop-range:'+e.id+':lineHeight');e.style.lineHeight=v;ev.target.nextElementSibling.value=ev.target.value;const node=$(`[data-element-id="${e.id}"]`);if(node)node.style.lineHeight=ev.target.value;scheduleSave()});line.addEventListener('pointerup',endHistoryGroup);line.addEventListener('change',endHistoryGroup)}
- if(e.type==='image'){
-  bind('replaceImageBtn',()=>{pendingImageTargetId=e.id;$('#imageFileInput').click()},'click');
-  bind('propFit',ev=>{if(e.style.objectFit===ev.target.value)return;pushHistory();e.style.objectFit=ev.target.value;renderSlide();scheduleSave()});if($('#propFit',root))$('#propFit').value=st.objectFit||'cover';
-  [['filterBrightness','brightness'],['filterContrast','contrast'],['filterSaturate','saturate'],['filterGray','grayscale'],['gradientOpacity','gradientOpacity'],['imageZoom','zoom']].forEach(([id,key])=>{const slider=$('#'+id,root);if(!slider)return;const group='image-range:'+e.id+':'+key;slider.addEventListener('input',ev=>{const v=Number(ev.target.value),old=key==='gradientOpacity'||key==='zoom'?Number(e.style[key]??0):Number(e.style.filter?.[key]??100);if(old===v)return;pushHistory(group);if(key==='gradientOpacity')e.style[key]=v;else if(key==='zoom'){const factor=v/Math.max(.01,old);if(e.spanGroupId){e.style.spanScaleX=(Number(e.style.spanScaleX)||Number(e.spanCount)||1)*factor;e.style.spanScaleY=(Number(e.style.spanScaleY)||1)*factor}e.style.zoom=v}else{e.style.filter=e.style.filter||clone(DEFAULT_STYLE.filter);e.style.filter[key]=v}ev.target.nextElementSibling.value=ev.target.value+(key==='zoom'?'×':'%');updateImageVisual(e);scheduleSave()});slider.addEventListener('pointerup',endHistoryGroup);slider.addEventListener('change',endHistoryGroup)});
-  bind('resetCropBtn',()=>{const span=Number(e.spanCount)||1,idx=Number(e.spanIndex)||0,nextX=e.spanGroupId?((span-1)/2-idx)*1080:0,nextScaleX=e.spanGroupId?span:1;if((e.style.zoom||1)===1&&(e.style.panX||0)===nextX&&(e.style.panY||0)===0&&(e.style.spanScaleX||1)===nextScaleX&&(e.style.spanScaleY||1)===1)return;pushHistory();e.style.zoom=1;e.style.panX=nextX;e.style.panY=0;e.style.spanScaleX=nextScaleX;e.style.spanScaleY=1;renderSlide();scheduleSave()},'click');
-  bind('propSource',ev=>{const v=ev.target.value;if((e.sourceText||'')===v)return;pushHistory();e.sourceText=v;renderSlide();scheduleSave()},'input');
-  bind('propSourceEnabled',ev=>{if(!!e.sourceEnabled===ev.target.checked)return;pushHistory();e.sourceEnabled=ev.target.checked;renderSlide();scheduleSave()});
-  bind('propSourcePos',ev=>{if((e.sourcePosition||'bottom-right')===ev.target.value)return;pushHistory();e.sourcePosition=ev.target.value;renderSlide();scheduleSave()});if($('#propSourcePos',root))$('#propSourcePos').value=e.sourcePosition||'bottom-right';
-  bind('spanPhoto2',()=>spanPhotoAcrossSlides(e.id,2),'click');bind('spanPhoto3',()=>spanPhotoAcrossSlides(e.id,3),'click');
- }
- bind('propDuplicate',duplicateSelected,'click');bind('propDelete',removeSelected,'click');
- bind('propLock',()=>{pushHistory();e.locked=!e.locked;renderSlide();scheduleSave();renderInspector()},'click');
- bind('bringFrontBtn',()=>changeLayerOrder(e.id,'front'),'click');bind('sendBackBtn',()=>changeLayerOrder(e.id,'back'),'click');
-}
-function spanPhotoAcrossSlides(elementId,count){
- const slide=getCurrentSlide(),el=slide?.elements.find(x=>x.id===elementId);if(!slide||!el||el.type!=='image'||!el.srcKey){toast('먼저 사진이 들어 있는 프레임을 선택하세요.');return}
- const start=AppState.slides.findIndex(s=>s.id===slide.id);if(start<0)return;count=Math.max(2,Math.min(3,Number(count)||2));
- pushHistory();const h=ratioDims().h,generatedSlideIds=new Set();
- while(AppState.slides.length<start+count){
-  const copy=cloneSlide(slide);copy.name=`${slide.name} · 연속 ${AppState.slides.length-start+1}`;generatedSlideIds.add(copy.id);AppState.slides.splice(start+1+(AppState.slides.length-start-1),0,copy)
- }
- const group=uid('span');
- for(let i=0;i<count;i++){
-  const target=AppState.slides[start+i];let frame;
-  if(i===0)frame=el;
-  else{
-   if(generatedSlideIds.has(target.id)){
-    // Newly cloned pages already contain a copy of the selected image frame; replace it
-    // rather than leaving a second, unscaled duplicate underneath the panoramic frame.
-    const oldIndex=target.elements.findIndex(x=>x.type==='image'&&x.srcKey===el.srcKey&&x.slot===el.slot&&x.x===el.x&&x.y===el.y&&x.width===el.width&&x.height===el.height);
-    if(oldIndex>=0)target.elements.splice(oldIndex,1);
-    frame=clone(el);frame.id=uid('image');target.elements.unshift(frame)
-   }else{
-    // Reuse an empty frame on an existing next page when possible.
-    const empty=target.elements.find(x=>x.type==='image'&&!x.srcKey);
-    if(empty){const keepId=empty.id;Object.assign(empty,clone(el));empty.id=keepId;frame=empty}
-    else{frame=clone(el);frame.id=uid('image');target.elements.unshift(frame)}
-   }
-  }
-  frame.x=0;frame.y=0;frame.width=1080;frame.height=h;frame.style=frame.style||clone(DEFAULT_STYLE);
-  frame.style.objectFit='cover';frame.style.zoom=1;frame.style.spanScaleX=count;frame.style.spanScaleY=1;
-  frame.style.panX=((count-1)/2-i)*1080;frame.style.panY=0;frame.style.borderRadius=0;
-  frame.spanGroupId=group;frame.spanIndex=i;frame.spanCount=count;
-  if(i===0){const idx=target.elements.indexOf(frame);if(idx>0){target.elements.splice(idx,1);target.elements.unshift(frame)}}
- }
- AppState.selectedSlideId=AppState.slides[start].id;AppState.selectedElementId=el.id;AppState.selectedElementIds=[el.id];
- renderAll();scheduleSave();toast(`사진 한 장을 ${count}장에 이어 배치했습니다.`)
-}
-function changeLayerOrder(id,where){const slide=getCurrentSlide();if(!slide)return;const i=slide.elements.findIndex(x=>x.id===id);if(i<0||(where==='front'&&i===slide.elements.length-1)||(where==='back'&&i===0))return;pushHistory();const [el]=slide.elements.splice(i,1);if(where==='front')slide.elements.push(el);else slide.elements.unshift(el);renderSlide();scheduleSave()}
-function favoriteIds(){return getLS(FAVORITES_KEY,[])}
-function toggleFavorite(id){const f=favoriteIds(),i=f.indexOf(id);if(i>=0)f.splice(i,1);else f.push(id);setLS(FAVORITES_KEY,f);renderHome()}
-function customTemplates(){return getLS(STORAGE.customTemplates,[])}
-function saveCustomTemplate(){
- if(!AppState.slides.length){toast('저장할 슬라이드가 없습니다.');return}
- const name=prompt('내 템플릿 이름을 입력하세요.',(AppState.projectName||'내 템플릿')+' 레이아웃');if(!name?.trim())return;
- const list=customTemplates(),item={id:uid('customtpl'),name:name.trim(),description:'직접 편집한 나만의 레이아웃',aspectRatio:AppState.aspectRatio,slides:clone(AppState.slides),createdAt:Date.now()};
- list.unshift(item);setLS(STORAGE.customTemplates,list.slice(0,40));renderHome();toast('내 템플릿으로 저장했습니다.')
-}
-function startCustomTemplateFromHome(id){
- const item=customTemplates().find(x=>x.id===id);if(!item)return;
- beginFreshProject(item.name);AppState.aspectRatio=['4:5','1:1','9:16'].includes(item.aspectRatio)?item.aspectRatio:'4:5';
- AppState.slides=clone(item.slides||[]);AppState.slides.forEach(slide=>{slide.id=uid('slide');(slide.elements||[]).forEach(el=>el.id=uid(el.type||'el'))});
- applyBrandToSlides(AppState.slides);AppState.selectedSlideId=AppState.slides[0]?.id||null;AppState.selectedElementId=null;AppState.selectedElementIds=[];
- lastHistorySnapshot=historyComparable();renderAll();openEditor();scheduleSave();toast('내 템플릿을 불러왔습니다.')
-}
-function previewPage(slide,templateName,kind='cover',ratio='4:5'){
- const aspect=ratio||slide?.aspectRatio||'4:5',bg=slide?.background?.gradient||slide?.background?.color||'#333',dims={h:aspect==='1:1'?1080:aspect==='9:16'?1920:1350};
- const els=(slide?.elements||[]).map(el=>{
-  const st=el.style||{},x=(el.x/1080*100),y=(el.y/dims.h*100),w=(el.width/1080*100),h=(el.height/dims.h*100);
-  const css=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;font-size:${Math.max(3,(st.fontSize||28)*.12)}px;font-weight:${st.fontWeight||600};color:${esc(st.color||'#111')};font-family:${esc(st.fontFamily||'Pretendard')};text-align:${esc(st.textAlign||'left')};line-height:${st.lineHeight||1.2};background:${esc(st.bgColor||'transparent')};padding:${Math.max(0,(st.padding||0)*.12)}px;border-radius:${Math.max(0,(st.borderRadius||0)*.12)}px;`;
-  if(el.type==='image'){const filter=st.filter||{};const extra=`background-color:${el.srcKey?'#222':'#777'};background-size:${st.objectFit==='contain'?'contain':`${Math.max(100,(st.zoom||1)*100)}% auto`};background-position:calc(50% + ${(st.panX||0)*.12}px) calc(50% + ${(st.panY||0)*.12}px);filter:brightness(${filter.brightness??100}%) contrast(${filter.contrast??100}%) saturate(${filter.saturate??100}%) grayscale(${filter.grayscale??0}%);`;return `<div class="home-preview-el preview-image" data-image-key="${esc(el.srcKey||'')}" style="${css}${extra}"></div>`}
-  if(el.type==='divider')return `<div class="home-preview-el" style="${css}background:${esc(st.bgColor||'#888')};height:1px"></div>`;
-  return `<div class="home-preview-el ${el.type==='badge'?'preview-badge':''}" style="${css}">${esc(plain(el.content||'').slice(0,120))}</div>`;
- }).join('');
- return `<div class="home-preview-page actual" style="background:${esc(bg)};aspect-ratio:${aspect==='1:1'?'1/1':aspect==='9:16'?'9/16':'4/5'}">${els}</div>`;
-}
-async function hydrateHomePreviews(){const nodes=$$('.home-preview-el.preview-image[data-image-key]');await Promise.all(nodes.map(async node=>{const key=node.dataset.imageKey;if(!key)return;const url=await ensureImageURL(key);if(url&&node.isConnected){node.style.backgroundImage=`url(\"${url}\")`;node.style.backgroundRepeat='no-repeat';}}))}
-function renderHome(){
- const bp=AppState.brandProfile||{};$('#homeBrandName').textContent=bp.name||'나의 매거진';$('#homeBrandHandle').textContent=bp.handle||'@yourmagazine';
- const titleMap={recommended:['추천 조합','표지부터 속지까지 완성된 디자인 세트를 골라 시작하세요.'],cover:['썸네일','첫 장을 바꿔 매거진의 첫인상을 만들어 보세요.'],body:['속지','본문에 어울리는 레이아웃을 골라 보세요.'],end:['마지막 장','저장·팔로우·다음 행동을 유도하는 마무리 디자인입니다.'],reels:['릴스 9:16','세로형 릴스 화면에 맞춰 템플릿을 시작합니다.']};
- const [t,d]=titleMap[homeCategory]||titleMap.recommended;$('#homeFeedTitle').textContent=t;$('#homeFeedDescription').textContent=d;
- $$('#homeCategoryPills [data-home-category]').forEach(b=>b.classList.toggle('active',b.dataset.homeCategory===homeCategory));
- const feed=$('#homeFeed'),favs=favoriteIds();feed.className=homeCategory==='recommended'?'home-feed':'home-single-feed';feed.innerHTML='';
- if(homeCategory==='recommended'||homeCategory==='reels'){
-  TEMPLATES_DB.forEach(tpl=>{const cover=tpl.slides.find(s=>s.role==='cover')||tpl.slides[0],body=tpl.slides.find(s=>s.role==='body')||tpl.slides[1]||cover;const card=document.createElement('article');card.className='home-template-card';card.innerHTML=`<div class="home-card-preview">${previewPage(cover,tpl.name,'cover',homeCategory==='reels'?'9:16':'4:5')}${previewPage(body,tpl.name,'body',homeCategory==='reels'?'9:16':'4:5')}</div><div class="home-card-meta"><div class="home-card-title-row"><strong>${esc(tpl.name)}</strong><span class="tiny">${tpl.slides.length}장 구성</span></div><p>${esc(tpl.desc)}${homeCategory==='reels'?' · 9:16 세로형':''}</p><div class="home-card-actions"><button class="home-start-btn" data-start-template="${tpl.id}">${homeCategory==='reels'?'9:16으로 시작':' '+tpl.slides.length+'장으로 시작'}</button><button class="home-fav ${favs.includes(tpl.id)?'is-fav':''}" data-fav="${tpl.id}" title="즐겨찾기">${favs.includes(tpl.id)?'♥':'♡'}</button></div></div>`;feed.appendChild(card)});
- }else{
-  TEMPLATES_DB.forEach(tpl=>tpl.slides.forEach((slide,index)=>{if(slide.role!==homeCategory)return;const key=tpl.id+':'+index,card=document.createElement('article');card.className='home-single-card';card.innerHTML=`${previewPage(slide,tpl.name,homeCategory)}<strong>${esc(tpl.name)} · ${esc(slide.name)}</strong><small>${homeCategory==='cover'?'표지 디자인':homeCategory==='body'?'속지 디자인':'마지막 장 디자인'}</small><div class="home-card-actions"><button class="home-start-btn" data-start-single="${tpl.id}:${index}">이 디자인으로 시작</button><button class="home-fav ${favs.includes(key)?'is-fav':''}" data-fav="${key}" title="즐겨찾기">${favs.includes(key)?'♥':'♡'}</button></div>`;feed.appendChild(card)}));
-  if(!feed.children.length)feed.innerHTML='<div class="home-empty">해당 역할의 템플릿이 없습니다.</div>';
- }
- if(homeCategory==='recommended'||homeCategory==='reels'){
-  customTemplates().forEach(item=>{const first=item.slides?.[0],second=item.slides?.[1]||first;if(!first)return;const card=document.createElement('article');card.className='home-template-card';card.innerHTML=`<div class="home-card-preview">${previewPage(first,item.name,'cover',item.aspectRatio||'4:5')}${previewPage(second,item.name,'body',item.aspectRatio||'4:5')}</div><div class="home-card-meta"><div class="home-card-title-row"><strong>${esc(item.name)}</strong><span class="tiny">내 템플릿</span></div><p>${esc(item.description||'직접 저장한 레이아웃')}</p><div class="home-card-actions"><button class="home-start-btn" data-start-custom="${esc(item.id)}">이 템플릿으로 시작</button><button class="home-fav" data-delete-custom="${esc(item.id)}" title="삭제">×</button></div></div>`;feed.appendChild(card)});
- }
- $('#homeFeedCount').textContent=(homeCategory==='recommended'||homeCategory==='reels'?TEMPLATES_DB.length+customTemplates().length:feed.children.length)+' DESIGNS';
- hydrateHomePreviews();
-}
-function showView(view){AppState.view=view;const home=$('#homeView'),editor=$('#editorApp');home.classList.toggle('hidden',view!=='home');editor.classList.toggle('hidden',view!=='editor');if(view==='home')renderHome();else renderAll()}
-function openEditor(){showView('editor')}
-async function goHome(){try{await saveProject()}catch{}cropMode=false;showView('home')}
-function startTemplateFromHome(id,ratio='4:5'){
- const tpl=TEMPLATES_DB.find(t=>t.id===id);if(!tpl)return;
- beginFreshProject(tpl.name);setTemplate(id,false);
- if(ratio!=='4:5')changeAspectRatio(ratio,false);
- lastHistorySnapshot=historyComparable();openEditor();scheduleSave();
-}
-function startSingleFromHome(id,index){
- const tpl=TEMPLATES_DB.find(t=>t.id===id),slide=tpl?.slides[index];if(!slide)return;
- beginFreshProject(tpl.name+' · '+slide.name);activeTemplate=id;AppState.slides=[clone(slide)];
- AppState.slides[0].id=uid('slide');AppState.slides[0].elements.forEach(e=>e.id=uid(e.type));
- applyBrandToSlides(AppState.slides);AppState.selectedSlideId=AppState.slides[0].id;AppState.selectedElementId=null;AppState.selectedElementIds=[];
- AppState.aspectRatio='4:5';lastHistorySnapshot=historyComparable();openEditor();scheduleSave()
-}
-function changeAspectRatio(next,record=true){if(!['4:5','1:1','9:16'].includes(next)||next===AppState.aspectRatio)return;const prevH=ratioDims().h,newH=next==='1:1'?1080:next==='9:16'?1920:1350;if(record)pushHistory();const factor=newH/prevH;AppState.slides.forEach(slide=>slide.elements.forEach(el=>{el.y=Math.round(el.y*factor);el.height=Math.max(1,Math.round(el.height*factor));el.y=Math.max(0,Math.min(newH-el.height,el.y));}));AppState.aspectRatio=next;setLS(STORAGE.settings,{aspectRatio:next});renderAll();scheduleSave()}
-function buildComboFromIds(coverId,bodyId,endId,count,fresh=false){
- const coverT=TEMPLATES_DB.find(t=>t.id===coverId),bodyT=TEMPLATES_DB.find(t=>t.id===bodyId),endT=TEMPLATES_DB.find(t=>t.id===endId);
- if(!coverT||!bodyT||!endT)return false;
- if(fresh)beginFreshProject('직접 조합');else pushHistory();
- AppState.aspectRatio='4:5';
- const c=clone(coverT.slides.find(s=>s.role==='cover')||coverT.slides[0]),b=clone(bodyT.slides.find(s=>s.role==='body')||bodyT.slides[1]||bodyT.slides[0]),en=clone(endT.slides.find(s=>s.role==='end')||endSlide(endT.id));
- AppState.slides=[c,...Array.from({length:Math.max(1,Math.min(4,Number(count)||2))},(_,i)=>{const x=clone(b);x.name=`속지 ${i+1}`;return x}),en];
- AppState.slides.forEach(slide=>{slide.id=uid('slide');slide.elements.forEach(el=>el.id=uid(el.type))});
- applyBrandToSlides(AppState.slides);AppState.selectedSlideId=AppState.slides[0].id;AppState.selectedElementId=null;AppState.selectedElementIds=[];
- activeTemplate=coverId;lastHistorySnapshot=historyComparable();renderAll();scheduleSave();return true
-}
-function openHomeModal(type){const title=$('#homeModalTitle'),body=$('#homeModalBody');
- if(type==='styles'){title.textContent='내 매거진 스타일';const presets=getLS(STORAGE.presets,[]);body.innerHTML=presets.length?presets.map(p=>`<div class="preset-row"><div><strong>${esc(p.name)}</strong><div class="tiny">${esc(p.brand?.fontFamily||'Pretendard')} · ${esc(p.brand?.accent||'#ffcf55')}</div></div><button class="small primary" data-use-preset="${p.id}">이 스타일로 시작</button></div>`).join(''):'<p class="modal-note">저장된 스타일이 없습니다. 에디터에서 브랜드 설정을 저장하면 여기에 표시됩니다.</p><button id="createPresetFromHome" class="primary" style="width:100%">브랜드 설정 열기</button>';$('#createPresetFromHome',body)?.addEventListener('click',()=>{closeHomeModal();openEditor();activateEditorTab('brand')});$$('[data-use-preset]',body).forEach(b=>b.addEventListener('click',()=>{const p=getLS(STORAGE.presets,[]).find(x=>x.id===b.dataset.usePreset);if(p){AppState.brandProfile=clone(p.brand);renderBrandFields();scheduleSave();closeHomeModal();openEditor();toast('매거진 스타일을 적용했습니다.')}}));
- }else if(type==='series'){title.textContent='연재 관리';body.innerHTML=`<p class="modal-note">시리즈 이름을 입력하면 저장된 이전 회차를 찾아 다음 호수로 복제합니다.</p><div class="field"><label>시리즈명</label><input id="homeSeriesName" value="${esc(AppState.series.name||'')}" placeholder="예: 이번 주 트렌드"></div><div class="field"><label>현재 회차</label><input id="homeSeriesVolume" type="number" min="1" value="${Number(AppState.series.volume)||1}"></div><div class="modal-actions"><button id="homeSeriesDuplicate">이전 회차 복제</button><button id="homeSeriesNext" class="primary">현재 작업으로 다음 Vol. 시작</button></div>`;
-  $('#homeSeriesDuplicate',body).addEventListener('click',()=>startSeriesFromHome(true));$('#homeSeriesNext',body).addEventListener('click',()=>startSeriesFromHome(false));
- }else if(type==='dictionary'){title.textContent='내 표기 사전';renderHomeDictionary();
- }else if(type==='combo'){title.textContent='직접 조합 만들기';const opts=TEMPLATES_DB.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');body.innerHTML=`<p class="modal-note">표지·속지·마지막 장 디자인을 각각 선택해 나만의 조합을 만듭니다.</p><div class="two-col"><div class="field"><label>표지</label><select id="homeComboCover">${opts}</select></div><div class="field"><label>속지</label><select id="homeComboBody">${opts}</select></div><div class="field"><label>마지막 장</label><select id="homeComboEnd">${opts}</select></div><div class="field"><label>속지 수</label><select id="homeComboCount"><option value="1">1장</option><option value="2" selected>2장</option><option value="3">3장</option><option value="4">4장</option></select></div></div><button id="homeBuildCombo" class="primary" style="width:100%">선택한 조합으로 시작</button>`;$('#homeComboCover').value='intro';$('#homeComboBody').value='info';$('#homeComboEnd').value='info';$('#homeBuildCombo').addEventListener('click',()=>{if(buildComboFromIds($('#homeComboCover').value,$('#homeComboBody').value,$('#homeComboEnd').value,$('#homeComboCount').value,true)){closeHomeModal();openEditor();toast('직접 조합을 만들었습니다.')}});
- }
- $('#homeModal').classList.add('open');
-}
-function closeHomeModal(){$('#homeModal').classList.remove('open')}
-function renderHomeDictionary(){const body=$('#homeModalBody'),list=getLS(STORAGE.dictionary,[]);body.innerHTML=`<p class="modal-note">금지어·오타 패턴을 정규표현식으로 등록하고, 자주 쓰는 계정명과 해시태그도 저장합니다.</p><div class="field"><label>찾을 표현 / 정규식</label><input id="homeDictPattern" placeholder="예: 되\\s요"></div><div class="field"><label>바꿀 표현</label><input id="homeDictReplacement" placeholder="예: 돼요"></div><button id="homeDictAdd" class="primary" style="width:100%">표기 규칙 추가</button><div class="divider"></div><div id="homeDictRows">${list.map((d,i)=>`<div class="dict-row"><span>${esc(d.pattern)} → ${esc(d.replacement)}</span><button class="small danger" data-home-dict-remove="${i}">삭제</button></div>`).join('')||'<div class="tiny">등록된 규칙이 없습니다.</div>'}</div><div class="divider"></div><div class="field"><label>고정 문구 / 해시태그</label><textarea id="homeSnippets" rows="4">${esc(getLS(STORAGE.snippets,''))}</textarea></div><button id="homeSaveSnippets" style="width:100%">고정 문구 저장</button>`;
- $('#homeDictAdd').addEventListener('click',()=>{const pattern=$('#homeDictPattern').value.trim(),replacement=$('#homeDictReplacement').value;if(!pattern){toast('찾을 표현을 입력하세요.');return}try{new RegExp(pattern,'gi')}catch{toast('정규표현식이 올바르지 않습니다.');return}const d=getLS(STORAGE.dictionary,[]);d.push({id:uid('dict'),pattern,replacement});setLS(STORAGE.dictionary,d);renderHomeDictionary();renderDictionary();toast('표기 규칙을 추가했습니다.')});
- $$('[data-home-dict-remove]').forEach(b=>b.addEventListener('click',()=>{const d=getLS(STORAGE.dictionary,[]);d.splice(Number(b.dataset.homeDictRemove),1);setLS(STORAGE.dictionary,d);renderHomeDictionary();renderDictionary()}));
- $('#homeSaveSnippets').addEventListener('click',()=>{setLS(STORAGE.snippets,$('#homeSnippets').value);$('#snippetsText').value=$('#homeSnippets').value;toast('고정 문구를 저장했습니다.')});
-}
-async function startSeriesFromHome(usePrevious){const name=$('#homeSeriesName').value.trim()||'새 시리즈';const requested=Number($('#homeSeriesVolume').value)||1;let base=null;if(usePrevious){const projects=await dbAll('projects');base=projects.filter(p=>p.series?.name===name).sort((a,b)=>(b.series?.volume||0)-(a.series?.volume||0))[0]||null;if(!base){toast('이 시리즈의 저장된 이전 회차가 없습니다.');return}}else{if(AppState.slides.length)base=snapshot()}
- if(base){const hist=AppState.historyStack,fut=AppState.futureStack;Object.keys(AppState).forEach(k=>delete AppState[k]);Object.assign(AppState,clone(base));AppState.historyStack=hist;AppState.futureStack=fut;}else{AppState.slides=[];}
- AppState.projectId=uid('project');AppState.series={name,volume:Math.max(requested,(Number(AppState.series?.volume)||0)+ (usePrevious?1:0))};if(usePrevious)AppState.series.volume=(Number(base.series?.volume)||0)+1;AppState.projectName=name+' Vol.'+String(AppState.series.volume).padStart(2,'0');AppState.selectedSlideId=AppState.slides[0]?.id||null;AppState.selectedElementId=null;closeHomeModal();if(!AppState.slides.length)setTemplate('intro');else{renderAll();scheduleSave()}openEditor();toast('다음 연재 회차를 준비했습니다.')}
-function activateEditorTab(key){const b=$(`#leftTabs [data-tab="${key}"]`);b?.click()}
-function openProfileModal(){const bp=AppState.brandProfile||{};$('#homeModalTitle').textContent='내 프로필 / 브랜드 설정';$('#homeModalBody').innerHTML=`<div class="field"><label>매거진 이름</label><input id="homeProfileName" value="${esc(bp.name||'')}" placeholder="예: 오늘의 발견"></div><div class="field"><label>인스타그램 핸들</label><input id="homeProfileHandle" value="${esc(bp.handle||'@yourmagazine')}" placeholder="@yourmagazine"></div><div class="field"><label>워터마크 로고</label><div class="logo-line"><div id="homeLogoPreview" class="logo-preview">LOGO</div><button id="homeLogoUpload">로고 첨부</button><button id="homeLogoRemove" class="ghost small">삭제</button><input id="homeLogoFile" type="file" accept="image/*" class="hidden"></div></div><button id="homeProfileSave" class="primary" style="width:100%">브랜드 설정 저장</button>`;
- if(bp.logoKey)ensureImageURL(bp.logoKey).then(url=>{if(url&&$('#homeLogoPreview'))$('#homeLogoPreview').innerHTML=`<img src="${url}">`});
- $('#homeLogoUpload').addEventListener('click',()=>$('#homeLogoFile').click());$('#homeLogoFile').addEventListener('change',async ev=>{const file=ev.target.files[0];if(!file)return;pushHistory();AppState.brandProfile.logoKey=await addBlobImage(file);const url=await ensureImageURL(AppState.brandProfile.logoKey);$('#homeLogoPreview').innerHTML=`<img src="${url}">`;scheduleSave()});$('#homeLogoRemove').addEventListener('click',()=>{if(!AppState.brandProfile.logoKey)return;pushHistory();AppState.brandProfile.logoKey=null;$('#homeLogoPreview').textContent='LOGO';scheduleSave()});
- $('#homeProfileSave').addEventListener('click',()=>{const name=$('#homeProfileName').value.trim(),handle=$('#homeProfileHandle').value.trim()||'@yourmagazine';if((AppState.brandProfile.name||'')===name&&(AppState.brandProfile.handle||'@yourmagazine')===handle){closeHomeModal();return}pushHistory();AppState.brandProfile.name=name;AppState.brandProfile.handle=handle;AppState.slides.forEach(slide=>slide.elements.forEach(el=>{if(el.slot==='brandMark'||el.slot==='endHandle'||el.id==='brandMark'||el.id==='endHandle')el.content=esc(AppState.brandProfile.handle)}));renderBrandFields();renderHome();scheduleSave();closeHomeModal();toast('브랜드 프로필을 저장했습니다.')});$('#homeModal').classList.add('open')}
-function renderTemplateGrid(){const grid=$('#templateGrid');grid.innerHTML='';TEMPLATES_DB.forEach(t=>{const b=document.createElement('button');b.className='template-card'+(activeTemplate===t.id?' selected':'');const first=t.slides[0],title=plain(first.elements.find(e=>e.type==='text')?.content||t.name).slice(0,38);const bg=first.background?.gradient||first.background?.color||'#333';b.innerHTML=`<div class="template-thumb" style="background:${esc(bg)}"><div class="thumb-line"></div><div class="thumb-title">${esc(title)}</div></div><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small>`;b.addEventListener('click',()=>{setTemplate(t.id);renderTemplateGrid()});grid.appendChild(b)});}
-function initComboSelects(){const opts=TEMPLATES_DB.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$('#comboCover').innerHTML=opts;$('#comboBody').innerHTML=opts;$('#comboEnd').innerHTML=opts;$('#comboCover').value='intro';$('#comboBody').value='info';$('#comboEnd').value='info';}
-function buildCombo(){if(buildComboFromIds($('#comboCover').value,$('#comboBody').value,$('#comboEnd').value,$('#comboBodyCount').value)){toast('직접 조합을 만들었습니다.')}}
-function applyBulkWrite(){const raw=$('#bulkText').value.trim();if(!raw){toast('먼저 원고를 입력해 주세요.');return}const maxLines=Math.max(5,Number($('#maxLines').value)||19);let chunks=raw.split(/\n\s*---\s*\n/g).map(s=>s.trim()).filter(Boolean);if(chunks.length===1){const paras=raw.split(/\n\s*\n/g).map(s=>s.trim()).filter(Boolean);if(paras.length>1)chunks=paras;else chunks=splitByLines(raw,maxLines)}else chunks=chunks.flatMap(c=>splitByLines(c,maxLines));
- pushHistory();const current=getCurrentSlide();const cover=AppState.slides.find(s=>s.role==='cover');const end=AppState.slides.find(s=>s.role==='end');const bodyBase=AppState.slides.find(s=>s.role==='body')||bodySlide(activeTemplate,'본문',white,'essay');const newSlides=[];if(cover)newSlides.push(cover);chunks.forEach((chunk,i)=>{let s;if(i===0){s=clone(bodyBase);s.id=bodyBase.id;s.name='본문 01'}else{s=cloneSlide(bodyBase);s.name=`본문 ${String(i+1).padStart(2,'0')}`}const textEl=s.elements.find(e=>e.slot==='bodyText')||s.elements.find(e=>e.slot==='bodyQuote')||s.elements.find(e=>e.slot==='bodyTitle')||s.elements.find(e=>e.type==='text');if(textEl){textEl.content=chunk;textEl.style=textEl.style||{};}else s.elements.push(E(uid('text'),'text',70,400,940,700,chunk,bodyStyle));newSlides.push(s)});if(end)newSlides.push(end);AppState.slides=newSlides;AppState.selectedSlideId=newSlides[Math.min(1,newSlides.length-1)].id;AppState.selectedElementId=null;renderAll();scheduleSave();$('#bulkStatus').textContent=`원고 ${chunks.length}개 블록을 ${chunks.length}개 속지로 분배했습니다.`;toast('원고를 슬라이드로 분배했습니다.')}
-function splitByLines(text,max){const lines=String(text).split('\n');const chunks=[];for(let i=0;i<lines.length;i+=max)chunks.push(lines.slice(i,i+max).join('\n').trim());return chunks.filter(Boolean)}
-function carryNextPage(){const e=getSelectedElement();if(!e||e.type!=='text'){toast('먼저 본문 텍스트 요소를 선택하세요.');return}const max=Math.max(5,Number($('#maxLines').value)||19),lines=plain(e.content).split('\n');if(lines.length<=max){toast('지정한 줄 수를 초과하지 않았습니다.');return}pushHistory();const keep=lines.slice(0,max).join('\n'),rest=lines.slice(max).join('\n');e.content=esc(keep).replace(/\n/g,'<br>');const base=clone(getCurrentSlide());base.id=uid('slide');base.name='이월 본문';base.elements.forEach(x=>x.id=uid(x.type));const target=base.elements.find(x=>x.type==='text'&&(x.slot==='bodyText'||x.slot==='bodyTitle')) || base.elements.find(x=>x.type==='text');if(target)target.content=esc(rest).replace(/\n/g,'<br>');const idx=AppState.slides.findIndex(s=>s.id===getCurrentSlide().id);AppState.slides.splice(idx+1,0,base);AppState.selectedSlideId=base.id;AppState.selectedElementId=target?.id||null;renderAll();scheduleSave();toast('초과 본문을 다음 장으로 넘겼습니다.')}
-function renderBrandFields(){const b=AppState.brandProfile;$('#brandName').value=b.name||'';$('#brandHandle').value=b.handle||'';$('#brandFont').value=b.fontFamily||'Pretendard';$('#brandColor').value=b.accent||'#ffcf55';$('#brandBg').value=b.background||'#151515';if(b.logoKey){ensureImageURL(b.logoKey).then(url=>{$('#logoPreview').innerHTML=url?`<img src="${url}">`:'LOGO'})}else $('#logoPreview').textContent='LOGO';$('#seriesName').value=AppState.series.name||'';$('#seriesVolume').value=String(AppState.series.volume||1).padStart(2,'0');if($('#projectCaption'))$('#projectCaption').value=AppState.caption||'';if($('#projectHashtags'))$('#projectHashtags').value=AppState.hashtags||''}
-function saveBrand(){const next={name:$('#brandName').value,handle:$('#brandHandle').value||'@yourmagazine',fontFamily:$('#brandFont').value,accent:$('#brandColor').value,background:$('#brandBg').value};const old=AppState.brandProfile||{};if(Object.keys(next).every(k=>(old[k]||'')===next[k]))return;pushHistory();AppState.brandProfile={...old,...next};const handle=AppState.brandProfile.handle;AppState.slides.forEach(s=>s.elements.forEach(e=>{if(e.slot==='brandMark'||e.slot==='endHandle'||e.id==='brandMark'||e.id==='endHandle')e.content=esc(handle)}));scheduleSave();renderSlide()}
-async function addBlobImage(file){const id=uid('img');await dbPut('images',{id,blob:file,type:file.type,name:file.name,createdAt:Date.now()});const url=URL.createObjectURL(file);imageURLCache.set(id,url);return id}
-async function handleImageFiles(files){
- const f=Array.from(files||[]).filter(x=>x.type.startsWith('image/'));if(!f.length){pendingImageTargetId=null;return}
- const targetSlide=getCurrentSlide();if(!targetSlide)return;
- const target=pendingImageTargetId?AppState.slides.flatMap(sl=>sl.elements.map(el=>({slide:sl,el}))).find(x=>x.el.id===pendingImageTargetId)?.el:null;
- pendingImageTargetId=null;
- const ordered=[];
- if(target?.type==='image')ordered.push(target);
- AppState.slides.forEach(sl=>sl.elements.forEach(el=>{if(el.type==='image'&&!el.srcKey&&!ordered.includes(el))ordered.push(el)}));
- pushHistory();
- const assigned=[];
- for(let i=0;i<f.length;i++){
-  const key=await addBlobImage(f[i]);let el=ordered[i];
-  if(!el){el=E(uid('image'),'image',100+(i*28)%220,220+(i*24)%180,880,650,'',{objectFit:'cover'});targetSlide.elements.push(el)}
-  el.srcKey=key;assigned.push(el);AppState.selectedSlideId=AppState.slides.find(sl=>sl.elements.includes(el))?.id||AppState.selectedSlideId;
- }
- AppState.selectedElementId=assigned.at(-1)?.id||null;AppState.selectedElementIds=assigned.length===1?[assigned[0].id]:[];
- cropMode=false;renderAll();scheduleSave();
- toast(`${f.length}개 사진을 빈 프레임에 순서대로 배치했습니다.`)
-}
-async function uploadLogo(file){if(!file)return;pushHistory();const key=await addBlobImage(file);AppState.brandProfile.logoKey=key;renderBrandFields();renderSlide();scheduleSave()}
-function applyRich(type){const sel=window.getSelection();let range=sel&&sel.rangeCount?sel.getRangeAt(0):null;if((!range||range.collapsed)&&savedTextRange)range=savedTextRange;if(!range||range.collapsed){toast('먼저 캔버스의 글자를 드래그해 선택하세요.');return}const node=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentElement;const editable=node?.closest?.('[contenteditable="true"]');if(!editable){toast('캔버스의 텍스트 안에서 선택해 주세요.');return}const e=getCurrentSlide().elements.find(x=>x.id===editable.dataset.elementId);if(!e)return;pushHistory();const span=document.createElement(type==='bold'?'strong':type==='color'?'span':'mark');if(type==='color')span.style.color=AppState.brandProfile.accent||'#ffcf55';if(type==='highlight')span.style.backgroundColor='#ffe77a';try{span.appendChild(range.extractContents());range.insertNode(span);sel.removeAllRanges();e.content=editable.innerHTML;savedTextRange=null;scheduleSave()}catch(err){toast('선택한 문구의 서식을 적용하지 못했습니다.')} }
-function checkDictionary(text){const dict=getLS(STORAGE.dictionary,[]),warnings=[];dict.forEach(d=>{try{const re=new RegExp(d.pattern,'gi');if(re.test(text))warnings.push(d)}catch{}});const box=$('#dictList');if(!box)return;if(warnings.length){box.innerHTML=warnings.map((w,i)=>`<div class="warning-item">표기 확인: <b>${esc(w.pattern)}</b> → ${esc(w.replacement)} <button class="small" data-fix="${i}">교정</button></div>`).join('');$$('[data-fix]',box).forEach(btn=>btn.addEventListener('click',()=>{const w=warnings[Number(btn.dataset.fix)];const area=$('#bulkText');if(area.value){try{area.value=area.value.replace(new RegExp(w.pattern,'gi'),w.replacement)}catch{}}const e=getSelectedElement();if(e?.type==='text'){try{e.content=plain(e.content).replace(new RegExp(w.pattern,'gi'),w.replacement);renderAll();scheduleSave() }catch{}}toast('표기 교정을 적용했습니다.') }))}else box.innerHTML='<div class="tiny">등록된 표기 오류가 감지되지 않았습니다.</div>'}
-function addDictionary(){const pattern=$('#dictPattern').value.trim(),replacement=$('#dictReplacement').value;if(!pattern){toast('찾을 표현을 입력하세요.');return}try{new RegExp(pattern,'gi')}catch{toast('정규표현식이 올바르지 않습니다.');return}const list=getLS(STORAGE.dictionary,[]);list.push({id:uid('dict'),pattern,replacement});setLS(STORAGE.dictionary,list);$('#dictPattern').value='';$('#dictReplacement').value='';renderDictionary();toast('표기 사전에 등록했습니다.')}
-function renderDictionary(){const list=getLS(STORAGE.dictionary,[]),box=$('#dictList');box.innerHTML=list.map((d,i)=>`<div class="warning-item">${esc(d.pattern)} → ${esc(d.replacement)} <button class="small danger" data-remove-dict="${i}">삭제</button></div>`).join('')||'<div class="tiny">등록된 표현이 없습니다.</div>';$$('[data-remove-dict]',box).forEach(b=>b.addEventListener('click',()=>{const l=getLS(STORAGE.dictionary,[]);l.splice(Number(b.dataset.removeDict),1);setLS(STORAGE.dictionary,l);renderDictionary()}))}
-function saveSnippets(){setLS(STORAGE.snippets,$('#snippetsText').value);toast('고정 문구를 저장했습니다.')}
-function insertSnippet(which){const val=$('#snippetsText').value||getLS(STORAGE.snippets,'');const lines=val.split('\n').filter(Boolean);const insert=which==='handle'?(lines.find(x=>x.startsWith('@'))||AppState.brandProfile.handle):(lines.filter(x=>x.startsWith('#')).join(' ')||lines.join(' '));if(savedTextRange&&lastFocusedText?.isConnected){const range=savedTextRange.cloneRange();range.deleteContents();const text=document.createTextNode(insert);range.insertNode(text);range.setStartAfter(text);range.collapse(true);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);const el=getCurrentSlide().elements.find(x=>x.id===lastFocusedText.dataset.elementId);if(el)el.content=lastFocusedText.innerHTML;savedTextRange=range.cloneRange();scheduleSave();return}const target=$('#bulkText');const start=target.selectionStart,end=target.selectionEnd;target.value=target.value.slice(0,start)+insert+target.value.slice(end);target.focus();target.setSelectionRange(start+insert.length,start+insert.length)}
-function savePreset(){const name=$('#presetName').value.trim();if(!name){toast('프리셋 이름을 입력하세요.');return}const presets=getLS(STORAGE.presets,[]);presets.push({id:uid('preset'),name,brand:clone(AppState.brandProfile)});setLS(STORAGE.presets,presets);renderPresets();toast('매거진 스타일을 저장했습니다.')}
-function renderPresets(){const p=getLS(STORAGE.presets,[]);$('#presetSelect').innerHTML=p.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')||'<option value="">저장된 프리셋 없음</option>'}
-function loadPreset(){const p=getLS(STORAGE.presets,[]).find(x=>x.id===$('#presetSelect').value);if(!p||JSON.stringify(p.brand)===JSON.stringify(AppState.brandProfile))return;pushHistory();AppState.brandProfile=clone(p.brand);renderBrandFields();saveBrand();toast('스타일 프리셋을 불러왔습니다.')}
-function nextVolume(){pushHistory();AppState.series.name=$('#seriesName').value;AppState.series.volume=(Number($('#seriesVolume').value)||1)+1;AppState.projectName=(AppState.series.name||'시리즈')+' Vol.'+String(AppState.series.volume).padStart(2,'0');$('#projectName').value=AppState.projectName;renderBrandFields();scheduleSave();toast('다음 회차 번호를 생성했습니다.')}
-async function duplicateSeries(){AppState.series.name=$('#seriesName').value;const projects=await dbAll('projects');const previous=projects.filter(p=>p.series?.name===$('#seriesName').value).sort((a,b)=>(b.series?.volume||0)-(a.series?.volume||0))[0];if(previous){pushHistory();const hist=AppState.historyStack,fut=AppState.futureStack;Object.keys(AppState).forEach(k=>delete AppState[k]);Object.assign(AppState,clone(previous));AppState.historyStack=hist;AppState.futureStack=fut;AppState.projectId=uid('project');AppState.series.volume=(AppState.series.volume||1)+1;AppState.projectName=(AppState.series.name||'시리즈')+' Vol.'+String(AppState.series.volume).padStart(2,'0');renderAll();scheduleSave();toast('이전 회차를 복제했습니다.')}else{toast('이 시리즈의 저장된 이전 회차가 없습니다.')}}
-function scheduleSave(){if(isRestoring)return;$('#saveStatus').textContent='저장 중…';clearTimeout(saveTimer);saveTimer=setTimeout(saveProject,450)}
-async function saveProject(){try{AppState.projectName=$('#projectName').value||'새로운 매거진';AppState.updatedAt=Date.now();const p=snapshot();p.id=AppState.projectId;p.historyStack=[];p.futureStack=[];await dbPut('projects',p);$('#saveStatus').textContent='자동 저장됨 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});}catch(err){$('#saveStatus').textContent='저장 실패';console.error(err);toast('저장에 실패했습니다. 브라우저 저장 공간을 확인하세요.')}}
-async function loadProject(id){const p=await dbGet('projects',id);if(!p)return;const hist=AppState.historyStack,fut=AppState.futureStack;Object.keys(AppState).forEach(k=>delete AppState[k]);Object.assign(AppState,clone(p));AppState.historyStack=hist||[];AppState.futureStack=fut||[];AppState.historyStack=[];AppState.futureStack=[];normalizeAppState();lastHistorySnapshot=historyComparable();renderAll();scheduleSave();$('#projectModal').classList.remove('open');openEditor();toast('프로젝트를 불러왔습니다.')}
-async function showProjects(){const projects=(await dbAll('projects')).sort((a,b)=>b.updatedAt-a.updatedAt);const root=$('#projectList');root.innerHTML=projects.map(p=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #333"><div><b>${esc(p.projectName||'이름 없는 프로젝트')}</b><div class="tiny">${new Date(p.updatedAt||Date.now()).toLocaleString('ko-KR')} · ${p.slides?.length||0}장</div></div><div><button class="small" data-open-project="${p.id}">열기</button> <button class="small danger" data-delete-project="${p.id}">삭제</button></div></div>`).join('')||'<div class="empty-state">저장된 프로젝트가 없습니다.</div>';$$('[data-open-project]',root).forEach(b=>b.addEventListener('click',()=>loadProject(b.dataset.openProject)));$$('[data-delete-project]',root).forEach(b=>b.addEventListener('click',async()=>{if(confirm('이 프로젝트를 삭제할까요?')){await dbDelete('projects',b.dataset.deleteProject);showProjects()}}));$('#projectModal').classList.add('open')}
-async function exportProjectJSON(){
- try{
-  const data=snapshot(),keys=new Set();
-  (data.slides||[]).forEach(slide=>(slide.elements||[]).forEach(el=>{if(el.srcKey)keys.add(el.srcKey)}));
-  if(data.brandProfile?.logoKey)keys.add(data.brandProfile.logoKey);
-  const imageAssets=[];
-  for(const key of keys){
-   const rec=await dbGet('images',key);if(!rec?.blob)continue;
-   const dataUrl=await blobToDataURL(rec.blob);
-   imageAssets.push({key,type:rec.type||rec.blob.type||'image/png',name:rec.name||key,dataUrl});
-  }
-  data.projectId=AppState.projectId;data.imageAssets=imageAssets;data.backupVersion=2;
-  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
-  downloadBlob(blob,(AppState.projectName||'carousel-project')+'.json');
-  toast(`프로젝트와 이미지 ${imageAssets.length}개를 백업했습니다.`)
- }catch(err){console.error(err);toast('JSON 백업에 실패했습니다: '+err.message)}
-}
-function blobToDataURL(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('이미지 읽기 실패'));reader.readAsDataURL(blob)})}
-function dataURLToBlob(dataUrl){
- const parts=String(dataUrl).split(','),mime=(parts[0].match(/data:([^;]+)/)||[])[1]||'application/octet-stream',binary=atob(parts[1]||''),bytes=new Uint8Array(binary.length);
- for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
- return new Blob([bytes],{type:mime})
-}
-async function importProjectJSON(file){
- try{
-  const data=JSON.parse(await file.text());if(!Array.isArray(data.slides))throw new Error('invalid');
-  const keyMap=new Map();
-  for(const asset of (data.imageAssets||[])){
-   if(!asset?.key||!asset.dataUrl)continue;
-   const newKey=uid('img'),blob=dataURLToBlob(asset.dataUrl);
-   await dbPut('images',{id:newKey,blob,type:asset.type||blob.type,name:asset.name||'restored-image',createdAt:Date.now()});
-   imageURLCache.delete(asset.key);keyMap.set(asset.key,newKey);
-  }
-  (data.slides||[]).forEach(slide=>(slide.elements||[]).forEach(el=>{if(el.srcKey&&keyMap.has(el.srcKey))el.srcKey=keyMap.get(el.srcKey)}));
-  if(data.brandProfile?.logoKey&&keyMap.has(data.brandProfile.logoKey))data.brandProfile.logoKey=keyMap.get(data.brandProfile.logoKey);
-  delete data.imageAssets;delete data.backupVersion;delete data.projectId;Object.keys(AppState).forEach(k=>delete AppState[k]);Object.assign(AppState,data);
-  AppState.projectId=uid('project');AppState.projectName=(data.projectName||'복원한 프로젝트')+' · 복원';
-  AppState.historyStack=[];AppState.futureStack=[];normalizeAppState();AppState.selectedElementId=null;AppState.selectedElementIds=[];
-  lastHistorySnapshot=historyComparable();renderAll();scheduleSave();
-  toast(`프로젝트를 복원했습니다. 이미지 ${keyMap.size}개 포함`)
- }catch(err){console.error(err);toast('올바른 프로젝트 JSON 파일이 아닙니다: '+(err.message||''))}
-}
-function downloadBlob(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-async function renderExportCanvas(slide){
- await document.fonts?.ready;
- const dims=ratioDims(),canvas=document.createElement('canvas');canvas.width=dims.w;canvas.height=dims.h;
- const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas를 만들 수 없습니다.');
- drawSlideBackground(ctx,slide,dims.w,dims.h);
- for(const el of (slide.elements||[])){
-  if(el.type==='image')await drawImageElement(ctx,el);
-  else if(el.type==='text'&&(el.slot==='brandMark'||el.slot==='endHandle'||el.id==='brandMark'||el.id==='endHandle')&&AppState.brandProfile?.logoKey)await drawBrandMark(ctx,el);
-  else if(el.type==='text'||el.type==='badge')drawTextElement(ctx,el,el.type==='badge');
-  else if(el.type==='divider'){ctx.save();ctx.fillStyle=el.style?.bgColor||'#888';ctx.fillRect(el.x,el.y,el.width,Math.max(1,el.height));ctx.restore()}
- }
- if(slide.showPageNumber){
-  ctx.save();const color=readableTextColor(slide.background?.color||'#151515');ctx.fillStyle=color;ctx.globalAlpha=.72;
-  ctx.font=`600 20px "Pretendard",sans-serif`;ctx.textAlign='right';ctx.textBaseline='alphabetic';
-  ctx.fillText(String(AppState.slides.indexOf(slide)+1).padStart(2,'0')+' / '+String(AppState.slides.length).padStart(2,'0'),dims.w-60,dims.h-38);ctx.restore()
- }
- return canvas
-}
-function splitGradientParts(value){
- const inside=String(value||'').replace(/^linear-gradient\(/i,'').replace(/\)$/,'');const out=[];let depth=0,start=0;
- for(let i=0;i<inside.length;i++){if(inside[i]==='(')depth++;else if(inside[i]===')')depth--;else if(inside[i]===','&&depth===0){out.push(inside.slice(start,i).trim());start=i+1}}
- out.push(inside.slice(start).trim());return out
-}
-function drawSlideBackground(ctx,slide,w,h){
- const bg=slide.background||{},css=bg.gradient;
- if(css&&/^linear-gradient\(/i.test(css)){
-  const parts=splitGradientParts(css),direction=parts.shift()||'180deg';let angle=180;
-  const dm=direction.match(/(-?[\d.]+)deg/i);if(dm)angle=Number(dm[1]);else if(direction==='to right')angle=90;else if(direction==='to left')angle=270;else if(direction==='to bottom')angle=180;else if(direction==='to top')angle=0;
-  const rad=angle*Math.PI/180,dx=Math.sin(rad),dy=-Math.cos(rad),len=Math.abs(w*dx)+Math.abs(h*dy),cx=w/2,cy=h/2;
-  const grad=ctx.createLinearGradient(cx-dx*len/2,cy-dy*len/2,cx+dx*len/2,cy+dy*len/2);
-  parts.forEach((part,i)=>{const m=part.match(/^(.*?)(?:\s+([\d.]+)%)?$/),color=m?.[1]?.trim()||part,stop=m?.[2]!==undefined?Number(m[2])/100:(parts.length<=1?0:i/(parts.length-1));try{grad.addColorStop(Math.max(0,Math.min(1,stop)),color)}catch{}});
-  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h)
- }else{ctx.fillStyle=bg.color||'#ffffff';ctx.fillRect(0,0,w,h)}
-}
-function loadCanvasImage(url){
- return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('사진을 불러오지 못했습니다.'));img.src=url})
-}
-async function drawImageElement(ctx,el){
- const st=el.style||{},x=Number(el.x)||0,y=Number(el.y)||0,w=Number(el.width)||0,h=Number(el.height)||0;
- ctx.save();ctx.globalAlpha=Number(st.opacity??1);ctx.beginPath();const radius=Math.max(0,Number(st.borderRadius)||0);if(radius&&ctx.roundRect)ctx.roundRect(x,y,w,h,radius);else ctx.rect(x,y,w,h);ctx.clip();if(!el.srcKey){const ph=ctx.createLinearGradient(x,y,x+w,y+h);ph.addColorStop(0,'#d9d9d9');ph.addColorStop(1,'#bdbdbd');ctx.fillStyle=ph;ctx.fillRect(x,y,w,h);ctx.fillStyle='#777';ctx.font='700 30px \"Noto Sans KR\",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('＋ 사진을 첨부하세요',x+w/2,y+h/2);ctx.textBaseline='alphabetic'}else{ctx.fillStyle='#d5d5d5';ctx.fillRect(x,y,w,h)}
- if(el.srcKey){
-  const url=await ensureImageURL(el.srcKey);if(url){
-   const img=await loadCanvasImage(url),fit=st.objectFit||'cover',iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
-   ctx.translate(x+w/2+(Number(st.panX)||0),y+h/2+(Number(st.panY)||0));
-   ctx.scale(Number(st.spanScaleX)||Number(st.zoom)||1,Number(st.spanScaleY)||Number(st.zoom)||1);
-   ctx.filter=`brightness(${st.filter?.brightness??100}%) contrast(${st.filter?.contrast??100}%) saturate(${st.filter?.saturate??100}%) grayscale(${st.filter?.grayscale??0}%)`;
-   if(fit==='contain'){
-    const scale=Math.min(w/iw,h/ih),dw=iw*scale,dh=ih*scale;ctx.drawImage(img,-dw/2,-dh/2,dw,dh)
-   }else{
-    const frameRatio=w/h,imageRatio=iw/ih;let sx=0,sy=0,sw=iw,sh=ih;
-    if(imageRatio>frameRatio){sw=ih*frameRatio;sx=(iw-sw)/2}else{sh=iw/frameRatio;sy=(ih-sh)/2}
-    ctx.drawImage(img,sx,sy,sw,sh,-w/2,-h/2,w,h)
-   }
-   ctx.filter='none';
-  }
- }
- if((st.gradientOpacity||0)>0){const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${Math.max(0,Math.min(1,st.gradientOpacity/100))})`);ctx.fillStyle=g;ctx.fillRect(x,y,w,h)}
- if(el.sourceEnabled&&el.sourceText)drawPhotoSource(ctx,el);
- ctx.restore()
-}
-async function drawBrandMark(ctx,el){
- const key=AppState.brandProfile?.logoKey;if(!key){drawTextElement(ctx,el,false);return}
- const url=await ensureImageURL(key);if(!url){drawTextElement(ctx,el,false);return}
- const st=el.style||{},size=34,x=Number(el.x)||0,y=(Number(el.y)||0)+(Number(el.height||42)-size)/2;
- try{const img=await loadCanvasImage(url),scale=Math.min(size/(img.naturalWidth||img.width),size/(img.naturalHeight||img.height)),w=(img.naturalWidth||img.width)*scale,h=(img.naturalHeight||img.height)*scale;ctx.save();ctx.globalAlpha=Number(st.opacity??1);ctx.drawImage(img,x+(size-w)/2,y+(size-h)/2,w,h);ctx.restore()}catch{}
- const textEl={...el,x:x+44,width:Math.max(1,(Number(el.width)||0)-44),content:AppState.brandProfile.handle||plain(el.content||'')};drawTextElement(ctx,textEl,false)
-}
-function drawPhotoSource(ctx,el){
- const text=String(el.sourceText||'').trim();if(!text)return;ctx.save();ctx.font='600 15px "Pretendard",sans-serif';
- const maxW=Math.max(80,el.width*.86),shown=text.length>90?text.slice(0,87)+'…':text,tw=Math.min(maxW,ctx.measureText(shown).width),pad=7,bw=tw+pad*2,bh=28;
- const pos=el.sourcePosition||'bottom-right',left=pos.endsWith('left'),top=pos.startsWith('top');
- const x=left?el.x+10:el.x+el.width-bw-10,y=top?el.y+10:el.y+el.height-bh-10;
- ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(x,y,bw,bh);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(shown,x+pad,y+bh/2,maxW);ctx.restore()
-}
-function collectTextRuns(html){
- const doc=new DOMParser().parseFromString(String(html||''),'text/html'),runs=[];
- const push=(text,style)=>{if(text)runs.push({text,style:{...style}})};
- const walk=(node,style={})=>{
-  if(node.nodeType===3){push(node.nodeValue||'',style);return}
-  if(node.nodeType!==1)return;
-  const tag=node.tagName.toLowerCase();if(tag==='br'){push('\n',style);return}
-  const next={...style};
-  if(tag==='strong'||tag==='b')next.bold=true;
-  if(tag==='em'||tag==='i')next.italic=true;
-  if(tag==='mark')next.highlight='#ffe77a';
-  if(tag==='span'){const color=node.style?.color,bg=node.style?.backgroundColor;if(color)next.color=color;if(bg)next.highlight=bg}
-  if(tag==='div'||tag==='p'){if(runs.length)push('\n',style)}
-  Array.from(node.childNodes).forEach(ch=>walk(ch,next));
-  if(tag==='div'||tag==='p')push('\n',style)
- };
- Array.from(doc.body.childNodes).forEach(n=>walk(n,{}));
- while(runs.length&&runs.at(-1).text.endsWith('\n'))runs.at(-1).text=runs.at(-1).text.replace(/\n+$/,'');
- return runs
-}
-function buildCanvasTextLines(ctx,runs,fontSize,maxWidth,letterSpacing,fontFamily,baseWeight){
- const lines=[[]];let width=0;
- const fontFor=style=>`${style.italic?'italic ':''}${style.bold?Math.max(700,baseWeight):baseWeight} ${fontSize}px "${fontFamily}",sans-serif`;
- for(const run of runs){
-  for(const ch of Array.from(run.text)){
-   if(ch==='\n'){lines.push([]);width=0;continue}
-   ctx.font=fontFor(run.style);const cw=ctx.measureText(ch).width+letterSpacing;
-   if(width+cw>maxWidth&&lines.at(-1).length){lines.push([]);width=0;if(ch===' ')continue}
-   const line=lines.at(-1),prev=line.at(-1);
-   if(prev&&JSON.stringify(prev.style)===JSON.stringify(run.style))prev.text+=ch;
-   else line.push({text:ch,style:run.style});
-   width+=cw
-  }
- }
- return lines
-}
-function drawTextElement(ctx,el,isBadge=false){
- const st=el.style||{},x=Number(el.x)||0,y=Number(el.y)||0,w=Number(el.width)||0,h=Number(el.height)||0,pad=Number(st.padding)||0;
- ctx.save();ctx.globalAlpha=Number(st.opacity??1);
- const bg=st.bgColor||'transparent',radius=Math.max(0,Number(st.borderRadius)||0);
- if(bg!=='transparent'){
-  ctx.fillStyle=bg;
-  if(radius){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,radius):ctx.rect(x,y,w,h);ctx.fill()}else ctx.fillRect(x,y,w,h)
- }
- const family=st.fontFamily||'Pretendard',weight=Number(st.fontWeight)||600,spacing=Number(st.letterSpacing)||0,lineH=Number(st.lineHeight)||1.3;
- const runs=collectTextRuns(el.content||''),maxW=Math.max(1,w-pad*2),maxH=Math.max(1,h-pad*2);let fs=Number(st.fontSize)||32,lines;
- for(let guard=0;guard<60;guard++){lines=buildCanvasTextLines(ctx,runs,fs,maxW,spacing,family,weight);if(lines.length*fs*lineH<=maxH||fs<=Math.max(7,(Number(st.fontSize)||32)*.55))break;fs-=.5}
- const totalH=lines.length*fs*lineH;let yStart=y+pad;
- if(isBadge)yStart=y+Math.max(pad,(h-totalH)/2);
- ctx.textBaseline='alphabetic';
- lines.forEach((line,i)=>{
-  const widths=line.map(run=>{ctx.font=`${run.style.italic?'italic ':''}${run.style.bold?Math.max(700,weight):weight} ${fs}px "${family}",sans-serif`;return ctx.measureText(run.text).width+Array.from(run.text).length*spacing});
-  const lineWidth=widths.reduce((a,b)=>a+b,0);let cx=x+pad;
-  const align=st.textAlign||(isBadge?'center':'left');if(align==='center')cx=x+(w-lineWidth)/2;else if(align==='right')cx=x+w-pad-lineWidth;
-  const baseline=yStart+fs+i*fs*lineH;
-  line.forEach((run,j)=>{
-   ctx.font=`${run.style.italic?'italic ':''}${run.style.bold?Math.max(700,weight):weight} ${fs}px "${family}",sans-serif`;
-   const color=run.style.color||st.color||'#111';ctx.fillStyle=color;
-   let runX=cx;const runWidth=widths[j];
-   if(run.style.highlight){ctx.fillStyle=run.style.highlight;ctx.fillRect(runX,baseline-fs*.84,runWidth,fs*1.05);ctx.fillStyle=color}
-   for(const ch of Array.from(run.text)){ctx.fillText(ch,runX,baseline);runX+=ctx.measureText(ch).width+spacing}
-   cx+=runWidth
-  })
- });
- ctx.restore()
-}
-function canvasBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG 변환 실패')),'image/png'))}
-function filenameBase(){return (AppState.projectName||'carousel').replace(/[\\/:*?"<>|]/g,'_').trim()||'carousel'}
-let preflightBusy=false;
-async function collectPreflightIssues(mode='all'){
- const currentId=AppState.selectedSlideId,targets=mode==='current'?[getCurrentSlide()].filter(Boolean):AppState.slides.slice(),issues=[];
- const placeholderPattern=/(?:입력하세요|입력해\s*주세요|작성하세요|작성해\s*주세요|이\s*자리에|내용을\s*입력|한\s*줄\s*평|핵심\s*포인트|질문과\s*답변|인터뷰이\s*이름|오늘의\s*기록을\s*마칩니다|저장하고\s*다음\s*콘텐츠도\s*확인|다음\s*이야기도\s*기대해\s*주세요|이야기의\s*핵심을\s*입력하세요)/i;
- try{
-  for(let i=0;i<targets.length;i++){
-   const slide=targets[i],slideNo=AppState.slides.findIndex(x=>x.id===slide.id)+1;AppState.selectedSlideId=slide.id;renderSlide();
-   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   (slide.elements||[]).forEach(el=>{
-    const label=el.slot||el.id||el.type;
-    if(el.type==='image'&&!el.srcKey)issues.push({slideNo,slideName:slide.name,kind:'empty-image',label,message:'사진 프레임에 사진이 없습니다.'});
-    if(el.type==='text'||el.type==='badge'){
-     const text=plain(el.content||'').trim();
-     if(text&&placeholderPattern.test(text))issues.push({slideNo,slideName:slide.name,kind:'placeholder',label,message:'기본 안내 문구가 남아 있습니다.',sample:text.slice(0,65)});
-     const node=$(`[data-element-id="${el.id}"]`);
-     if(node&&(node.scrollHeight>node.clientHeight+2||node.scrollWidth>node.clientWidth+2))issues.push({slideNo,slideName:slide.name,kind:'overflow',label,message:'텍스트가 프레임을 넘치거나 잘릴 수 있습니다.',sample:text.slice(0,65)});
-    }
-   });
-  }
- }finally{AppState.selectedSlideId=currentId;renderSlide()}
- return issues;
-}
-function showPreflight(issues,mode){pendingExportMode=mode;$('#preflightIssues').innerHTML=`<p class="modal-note">내보내기 전에 아래 항목을 확인해 주세요. 계속 진행하려면 <b>무시하고 내보내기</b>를 누르면 됩니다.</p>`+issues.map(x=>`<div class="preflight-item"><b>${x.slideNo}장 · ${esc(x.slideName||'이름 없는 장')}</b><div>${esc(x.message)} <span class="muted">(${esc(x.label)})</span></div>${x.sample?`<div class="tiny">${esc(x.sample)}</div>`:''}</div>`).join('');$('#preflightModal').classList.add('open')}
-async function requestExport(mode){if(preflightBusy||!AppState.slides.length)return;preflightBusy=true;try{toast('내보내기 전 슬라이드를 검사하고 있습니다…');const issues=await collectPreflightIssues(mode);if(issues.length)showPreflight(issues,mode);else if(mode==='current')await performExportCurrent();else await performExportAll()}catch(err){console.error(err);toast('검사 중 오류가 발생했습니다: '+err.message)}finally{preflightBusy=false}}
-async function performExportCurrent(){const slide=getCurrentSlide();if(!slide)return;try{toast('고화질 PNG를 만드는 중…');const c=await renderExportCanvas(slide),blob=await canvasBlob(c);downloadBlob(blob,`${filenameBase()}_${String(AppState.slides.indexOf(slide)+1).padStart(2,'0')}.png`);renderSlide();toast('현재 장 PNG 저장 완료')}catch(e){console.error(e);toast('내보내기 실패: '+e.message)}}
-async function performExportAll(){if(!AppState.slides.length)return;try{if(!window.JSZip)throw new Error('JSZip CDN을 불러오지 못했습니다. 인터넷 연결을 확인하세요.');toast('전체 슬라이드를 렌더링하고 있습니다…');const zip=new JSZip();for(let i=0;i<AppState.slides.length;i++){const s=AppState.slides[i];$('#saveStatus').textContent=`PNG 생성 ${i+1}/${AppState.slides.length}`;const c=await renderExportCanvas(s);const b=await canvasBlob(c);zip.file(`${filenameBase()}_${String(i+1).padStart(2,'0')}.png`,b)}const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}});const date=new Date().toISOString().slice(0,10).replace(/-/g,'');downloadBlob(blob,`${filenameBase()}_${date}.zip`);AppState.selectedSlideId=AppState.slides[0].id;renderAll();$('#saveStatus').textContent='자동 저장됨';toast('전체 '+AppState.slides.length+'장 ZIP 저장 완료')}catch(e){console.error(e);renderAll();toast('ZIP 저장 실패: '+e.message)}}
-function exportCurrent(){requestExport('current')}
-function exportAll(){requestExport('all')}
-function closePreflight(){pendingExportMode=null;$('#preflightModal').classList.remove('open')}
-async function ignorePreflightAndExport(){const mode=pendingExportMode;closePreflight();if(mode==='current')await performExportCurrent();else if(mode==='all')await performExportAll()}
-
-// Instagram-like full-screen slide preview. It uses the same renderer as PNG export.
-function showPreviewAt(index){if(!previewImages.length)return;previewIndex=(index+previewImages.length)%previewImages.length;$('#previewImage').src=previewImages[previewIndex];$('#previewCounter').textContent=String(previewIndex+1).padStart(2,'0')+' / '+String(previewImages.length).padStart(2,'0');$('#previewPrev').disabled=previewImages.length<2;$('#previewNext').disabled=previewImages.length<2}
-async function openAllPreview(){if(!AppState.slides.length)return;const btn=$('#previewAllBtn');btn.disabled=true;try{toast('전체 미리보기를 준비하고 있습니다…');previewImages=[];for(const slide of AppState.slides){const canvas=await renderExportCanvas(slide);previewImages.push(canvas.toDataURL('image/png'))}showPreviewAt(0);$('#previewModal').classList.add('open')}catch(err){console.error(err);toast('미리보기를 만들지 못했습니다: '+err.message)}finally{btn.disabled=false}}
-function closeAllPreview(){$('#previewModal').classList.remove('open')}
-
-// Pointer drag, resize, smart snapping and image crop interactions.
-function pointerDown(e){
- const board=$('#artboard'),handle=e.target.closest('.handle'),grip=e.target.closest('.move-grip'),node=e.target.closest('.el');
- if(!node){if(e.target===board){AppState.selectedElementId=null;AppState.selectedElementIds=[];cropMode=false;syncSelectionDOM();renderInspector()}return}
- const id=node.dataset.elementId,el=getCurrentSlide()?.elements.find(x=>x.id===id);if(!el)return;
- if(e.shiftKey){
-  const ids=AppState.selectedElementIds?.length?[...AppState.selectedElementIds]:[AppState.selectedElementId].filter(Boolean);
-  const at=ids.indexOf(id);if(at>=0)ids.splice(at,1);else ids.push(id);
-  AppState.selectedElementIds=ids;AppState.selectedElementId=ids.at(-1)||null;syncSelectionDOM();renderInspector();e.preventDefault();return
- }
- if(AppState.selectedElementId!==id||(AppState.selectedElementIds?.length||0)!==1)selectWithoutRender(id);
- if(el.locked)return;
- if(el.type==='image'&&!el.srcKey&&!handle&&!grip){pendingImageTargetId=id;cropMode=false;$('#imageFileInput').click();e.preventDefault();return}
- if(el.type==='text'&&e.target.isContentEditable&&!handle&&!grip)return;
- if(el.type==='image'&&cropMode&&id===AppState.selectedElementId){dragInfo={mode:'crop',id,startX:e.clientX,startY:e.clientY,panX:el.style.panX||0,panY:el.style.panY||0,historyRecorded:false};e.preventDefault();return}
- if(el.type==='text'&&!handle&&!grip)return;
- dragInfo={mode:handle?'resize':'move',id,handle:handle?.dataset.handle,startX:e.clientX,startY:e.clientY,historyRecorded:false,orig:{x:el.x,y:el.y,width:el.width,height:el.height}};e.preventDefault();
-}
-function pointerMove(e){
- if(!dragInfo)return;const el=getCurrentSlide()?.elements.find(x=>x.id===dragInfo.id);if(!el)return;
- const board=$('#artboard'),scale=board.clientWidth/1080,dx=(e.clientX-dragInfo.startX)/scale,dy=(e.clientY-dragInfo.startY)/scale;
- if(Math.abs(dx)<.01&&Math.abs(dy)<.01)return;
- if(dragInfo.mode==='crop'){
-  const nextX=dragInfo.panX+dx,nextY=dragInfo.panY+dy;if(nextX===(el.style.panX||0)&&nextY===(el.style.panY||0))return;
-  if(!dragInfo.historyRecorded){pushHistory('drag:'+dragInfo.id);dragInfo.historyRecorded=true}
-  el.style.panX=nextX;el.style.panY=nextY;
-  const img=$(`[data-element-id="${el.id}"] img`);if(img)img.style.transform=`translate(${el.style.panX*scale}px,${el.style.panY*scale}px) scaleX(${el.style.spanScaleX||el.style.zoom||1}) scaleY(${el.style.spanScaleY||el.style.zoom||1})`;
-  return
- }
- let {x,y,width,height}=dragInfo.orig;
- if(dragInfo.mode==='move'){x+=dx;y+=dy;const snap=smartSnap(el,x,y,width,height);x=snap.x;y=snap.y;addGuides(snap.guides)}
- else{const h=dragInfo.handle;if(h.includes('e'))width=Math.max(30,width+dx);if(h.includes('s'))height=Math.max(20,height+dy);if(h.includes('w')){x+=dx;width=Math.max(30,width-dx)}if(h.includes('n')){y+=dy;height=Math.max(20,height-dy)}}
- const nx=Math.max(0,Math.min(1080-width,x)),ny=Math.max(0,Math.min(ratioDims().h-height,y)),nw=Math.min(1080,Math.max(20,width)),nh=Math.min(ratioDims().h,Math.max(20,height));
- if(nx===el.x&&ny===el.y&&nw===el.width&&nh===el.height)return;
- if(!dragInfo.historyRecorded){pushHistory('drag:'+dragInfo.id);dragInfo.historyRecorded=true}
- el.x=nx;el.y=ny;el.width=nw;el.height=nh;
- const n=$(`[data-element-id="${el.id}"]`);if(n){n.style.left=(el.x/1080*100)+'%';n.style.top=(el.y/ratioDims().h*100)+'%';n.style.width=(el.width/1080*100)+'%';n.style.height=(el.height/ratioDims().h*100)+'%';if(el.type==='divider')n.style.height=Math.max(1,el.height*scale)+'px'}
-}
-function smartSnap(el,x,y,w,h){const W=1080,H=ratioDims().h,threshold=14,guides=[];const candidatesX=[{v:W/2,kind:'center'},{v:0,kind:'edge'},{v:W,kind:'edge'}],candidatesY=[{v:H/2,kind:'center'},{v:0,kind:'edge'},{v:H,kind:'edge'}];getCurrentSlide().elements.filter(o=>o.id!==el.id).forEach(o=>{candidatesX.push({v:o.x,kind:'other'},{v:o.x+o.width,kind:'other'},{v:o.x+o.width/2,kind:'other'});candidatesY.push({v:o.y,kind:'other'},{v:o.y+o.height,kind:'other'},{v:o.y+o.height/2,kind:'other'})});let bestX=null,bestY=null;for(const c of candidatesX){for(const edge of [x,x+w/2,x+w]){const d=Math.abs(edge-c.v);if(d<threshold&&(!bestX||d<bestX.d))bestX={d,delta:c.v-edge,axis:c.kind}}}for(const c of candidatesY){for(const edge of [y,y+h/2,y+h]){const d=Math.abs(edge-c.v);if(d<threshold&&(!bestY||d<bestY.d))bestY={d,delta:c.v-edge,axis:c.kind}}}if(bestX){x+=bestX.delta;guides.push({axis:'v',pos:(x+w/2)*($('#artboard').clientWidth/1080),other:bestX.axis==='other'})}if(bestY){y+=bestY.delta;guides.push({axis:'h',pos:(y+h/2)*($('#artboard').clientWidth/1080),other:bestY.axis==='other'})}return{x,y,guides}}
-function pointerUp(){
- if(dragInfo){const el=getCurrentSlide()?.elements.find(x=>x.id===dragInfo.id),changed=!!dragInfo.historyRecorded;
-  if(el&&changed){renderSlide();scheduleSave()}dragInfo=null;clearGuides();endHistoryGroup()
- }else endHistoryGroup()
-}
-function wheelCrop(e){
- const node=e.target.closest('.image-el');if(!node||!cropMode)return;const el=getCurrentSlide().elements.find(x=>x.id===node.dataset.elementId);if(!el||el.locked)return;
- e.preventDefault();const next=Math.max(1,Math.min(3,(el.style.zoom||1)+(e.deltaY<0?.08:-.08)));if(next===(el.style.zoom||1))return;
- pushHistory('crop-wheel:'+el.id);const factor=next/Math.max(.01,Number(el.style.zoom)||1);if(el.spanGroupId){el.style.spanScaleX=(Number(el.style.spanScaleX)||Number(el.spanCount)||1)*factor;el.style.spanScaleY=(Number(el.style.spanScaleY)||1)*factor}el.style.zoom=next;
- const img=$('img',node);if(img)img.style.transform=`translate(${(el.style.panX||0)*($('#artboard').clientWidth/1080)}px,${(el.style.panY||0)*($('#artboard').clientWidth/1080)}px) scaleX(${el.style.spanScaleX||el.style.zoom}) scaleY(${el.style.spanScaleY||el.style.zoom})`;
- scheduleSave();renderInspector()
-}
-function openBulkApplyModal(){
- $('#homeModalTitle').textContent='전체 장 일괄 적용';
- $('#homeModalBody').innerHTML=`<p class="modal-note">선택한 항목만 현재 프로젝트의 모든 장에 적용합니다.</p><div class="field"><label><input id="bulkFontEnabled" type="checkbox" checked style="width:auto;vertical-align:middle;margin-right:7px">글꼴 일괄 적용</label><select id="bulkFont"><option value="Pretendard">Pretendard</option><option value="Paperlogy">Paperlogy</option><option value="Gowun Batang">Gowun Batang</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Noto Serif KR">Noto Serif KR</option><option value="Arial">Arial</option></select></div><div class="field"><label><input id="bulkAccentEnabled" type="checkbox" checked style="width:auto;vertical-align:middle;margin-right:7px">포인트 색상 일괄 적용</label><input id="bulkAccent" class="color-input" type="color" value="${AppState.brandProfile?.accent||'#ffcf55'}"></div><div class="field"><label>페이지 번호</label><select id="bulkPageNumbers"><option value="keep">현재 설정 유지</option><option value="show">모든 장에 표시</option><option value="hide">모든 장에서 숨김</option></select></div><button id="bulkApplyConfirm" class="primary" style="width:100%">선택한 설정을 전체 장에 적용</button>`;
- $('#bulkFont').value=AppState.brandProfile?.fontFamily||'Pretendard';
- $('#bulkApplyConfirm').addEventListener('click',()=>{
-  const useFont=$('#bulkFontEnabled').checked,useAccent=$('#bulkAccentEnabled').checked,font=$('#bulkFont').value,accent=$('#bulkAccent').value,pageMode=$('#bulkPageNumbers').value;
-  let changed=false;
-  AppState.slides.forEach(slide=>{(slide.elements||[]).forEach(el=>{const st=el.style||(el.style={});if(useFont&&(el.type==='text'||el.type==='badge')&&st.fontFamily!==font)changed=true;if(useAccent&&((el.type==='badge'&&st.bgColor!==accent)||(el.type==='divider'&&st.bgColor!==accent)||((el.type==='text')&&/(?:num|kicker|accent|label)/i.test(el.slot||el.id||'')&&st.color!==accent)))changed=true});if(pageMode==='show'&&!slide.showPageNumber)changed=true;if(pageMode==='hide'&&slide.showPageNumber)changed=true});
-  if(useAccent&&AppState.brandProfile?.accent!==accent)changed=true;
-  if(!changed){closeHomeModal();toast('변경할 항목이 없습니다.');return}
-  pushHistory();
-  AppState.slides.forEach(slide=>{(slide.elements||[]).forEach(el=>{const st=el.style||(el.style={});if(useFont&&(el.type==='text'||el.type==='badge'))st.fontFamily=font;if(useAccent){if(el.type==='badge'){st.bgColor=accent;st.color=readableTextColor(accent)}else if(el.type==='divider')st.bgColor=accent;else if(el.type==='text'&&/(?:num|kicker|accent|label)/i.test(el.slot||el.id||''))st.color=accent}});if(pageMode==='show')slide.showPageNumber=true;if(pageMode==='hide')slide.showPageNumber=false});
-  if(useFont)AppState.brandProfile.fontFamily=font;if(useAccent)AppState.brandProfile.accent=accent;
-  closeHomeModal();renderBrandFields();renderAll();scheduleSave();toast('전체 장에 일괄 적용했습니다.')
- });
- $('#homeModal').classList.add('open')
-}
-function copyText(text,label){const value=String(text||'').trim();if(!value){toast(label+' 내용이 비어 있습니다.');return}const fallback=()=>{const ta=document.createElement('textarea');ta.value=value;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(label+'를 복사했습니다.')}catch{toast('복사에 실패했습니다.')}ta.remove()};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>toast(label+'를 복사했습니다.')).catch(fallback);else fallback()}
-function moveNodeIntoMobileDrawer(node){if(!node)return;if(mobileMovedNode)restoreMobileDrawerNode();mobileMovedNode={node,parent:node.parentNode,next:node.nextSibling};$('#mobileDrawerContent').appendChild(node);$('#mobileDrawer').classList.add('open')}
-function restoreMobileDrawerNode(){if(mobileMovedNode){const {node,parent,next}=mobileMovedNode;if(parent)parent.insertBefore(node,next&&next.parentNode===parent?next:null);mobileMovedNode=null}$('#mobileDrawerContent').innerHTML='';$('#mobileDrawer').classList.remove('open')}
-function openMobileTab(key){const source=$('#tab-'+key);if(!source)return;activateEditorTab(key);moveNodeIntoMobileDrawer(source)}
-function openMobileInspector(){moveNodeIntoMobileDrawer($('#inspectorBody'))}
-function setupEvents(){
- $('#homeCategoryPills').addEventListener('click',e=>{const b=e.target.closest('[data-home-category]');if(!b)return;homeCategory=b.dataset.homeCategory;renderHome()});
- $('#homeFeed').addEventListener('click',e=>{const delCustom=e.target.closest('[data-delete-custom]');if(delCustom){e.preventDefault();if(confirm('이 내 템플릿을 삭제할까요?')){setLS(STORAGE.customTemplates,customTemplates().filter(x=>x.id!==delCustom.dataset.deleteCustom));renderHome()}return}const fav=e.target.closest('[data-fav]');if(fav){e.preventDefault();toggleFavorite(fav.dataset.fav);return}const start=e.target.closest('[data-start-template]');if(start){startTemplateFromHome(start.dataset.startTemplate,homeCategory==='reels'?'9:16':'4:5');return}const single=e.target.closest('[data-start-single]');if(single){const [id,index]=single.dataset.startSingle.split(':');startSingleFromHome(id,Number(index));return}const custom=e.target.closest('[data-start-custom]');if(custom){startCustomTemplateFromHome(custom.dataset.startCustom);return}});
- $('#homeProfileBtn').addEventListener('click',openProfileModal);$('#homeStylesBtn').addEventListener('click',()=>openHomeModal('styles'));$('#homeSeriesBtn').addEventListener('click',()=>openHomeModal('series'));$('#homeDictionaryBtn').addEventListener('click',()=>openHomeModal('dictionary'));$('#homeComboBtn').addEventListener('click',()=>openHomeModal('combo'));$('#homeProjectsBtn').addEventListener('click',showProjects);$('#closeHomeModal').addEventListener('click',closeHomeModal);$('#homeModal').addEventListener('click',e=>{if(e.target===$('#homeModal'))closeHomeModal()});$('#editorHomeBtn').addEventListener('click',goHome);$('#editorHomeBtnAlt').addEventListener('click',goHome);
- document.addEventListener('selectionchange',()=>{const sel=window.getSelection();if(sel&&sel.rangeCount){const r=sel.getRangeAt(0),n=r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentElement;if(n?.closest?.('[contenteditable="true"]'))savedTextRange=r.cloneRange()}});
- $('#leftTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$$('.tab',$('#leftTabs')).forEach(x=>x.classList.toggle('active',x===b));$$('.tab-panel').forEach(x=>x.classList.add('hidden'));$('#tab-'+b.dataset.tab).classList.remove('hidden')});
- $('#artboard').addEventListener('pointerdown',pointerDown);document.addEventListener('pointermove',pointerMove);document.addEventListener('pointerup',pointerUp);$('#artboard').addEventListener('wheel',wheelCrop,{passive:false});$('#artboard').addEventListener('dblclick',e=>{const n=e.target.closest('.image-el');if(!n)return;AppState.selectedElementId=n.dataset.elementId;const el=getSelectedElement();if(!el?.srcKey){$('#imageFileInput').click();return}cropMode=!cropMode;renderSlide();toast(cropMode?'크롭 모드: 휠로 확대, 드래그로 위치 조절':'크롭 모드를 종료했습니다.')});
- $('#ratioSelect').addEventListener('change',e=>changeAspectRatio(e.target.value));$('#projectName').addEventListener('input',()=>scheduleSave());$('#newProjectBtn').addEventListener('click',()=>{if(!confirm('새 작업을 시작할까요? 현재 작업은 자동 저장됩니다.'))return;beginFreshProject('새로운 매거진');setTemplate('intro',false);lastHistorySnapshot=historyComparable();openEditor();scheduleSave()});$('#openProjectBtn').addEventListener('click',showProjects);$('#closeProjectModal').addEventListener('click',()=>$('#projectModal').classList.remove('open'));$('#undoBtn').addEventListener('click',undo);$('#redoBtn').addEventListener('click',redo);$('#exportCurrentBtn').addEventListener('click',exportCurrent);$('#exportAllBtn').addEventListener('click',exportAll);$('#previewAllBtn').addEventListener('click',openAllPreview);$('#closePreviewBtn').addEventListener('click',closeAllPreview);$('#previewPrev').addEventListener('click',()=>showPreviewAt(previewIndex-1));$('#previewNext').addEventListener('click',()=>showPreviewAt(previewIndex+1));$('#previewModal').addEventListener('click',e=>{if(e.target===$('#previewModal'))closeAllPreview()});$('#preflightCancel').addEventListener('click',closePreflight);$('#preflightCancelTop').addEventListener('click',closePreflight);$('#preflightIgnore').addEventListener('click',ignorePreflightAndExport);
- $('#buildComboBtn').addEventListener('click',buildCombo);$('#applyBulkBtn').addEventListener('click',applyBulkWrite);$('#carryNextBtn').addEventListener('click',carryNextPage);$('#bulkText').addEventListener('input',e=>checkDictionary(e.target.value));$('#saveCustomTemplateBtn').addEventListener('click',saveCustomTemplate);$('#bulkApplyBtn').addEventListener('click',openBulkApplyModal);$('#safeGridToggle').addEventListener('click',()=>{safeGridVisible=!safeGridVisible;$('#safeGridToggle').classList.toggle('active',safeGridVisible);renderSlide()});$('#projectCaption').addEventListener('input',e=>{if(AppState.caption===e.target.value)return;pushHistory('caption');AppState.caption=e.target.value;scheduleSave()});$('#projectHashtags').addEventListener('input',e=>{if(AppState.hashtags===e.target.value)return;pushHistory('hashtags');AppState.hashtags=e.target.value;scheduleSave()});$('#projectCaption').addEventListener('blur',endHistoryGroup);$('#projectHashtags').addEventListener('blur',endHistoryGroup);$('#copyCaptionBtn').addEventListener('click',()=>copyText(AppState.caption,'캡션'));$('#copyHashtagsBtn').addEventListener('click',()=>copyText(AppState.hashtags,'해시태그'));
- $('#logoUploadBtn').addEventListener('click',()=>$('#logoFile').click());$('#logoFile').addEventListener('change',e=>{uploadLogo(e.target.files[0]);e.target.value=''});$('#removeLogoBtn').addEventListener('click',()=>{if(!AppState.brandProfile.logoKey)return;pushHistory();AppState.brandProfile.logoKey=null;renderBrandFields();renderSlide();scheduleSave()});['brandName','brandHandle','brandFont','brandColor','brandBg'].forEach(id=>$('#'+id).addEventListener('change',saveBrand));$('#savePresetBtn').addEventListener('click',savePreset);$('#loadPresetBtn').addEventListener('click',loadPreset);$('#duplicateSeriesBtn').addEventListener('click',duplicateSeries);$('#nextVolumeBtn').addEventListener('click',nextVolume);
- $('#addDictBtn').addEventListener('click',addDictionary);$('#saveSnippetsBtn').addEventListener('click',saveSnippets);$('#insertHandleBtn').addEventListener('click',()=>insertSnippet('handle'));$('#insertTagsBtn').addEventListener('click',()=>insertSnippet('tags'));$('#addTextBtn').addEventListener('click',()=>addElement('text'));$('#addImageBtn').addEventListener('click',()=>$('#imageFileInput').click());$('#addBadgeBtn').addEventListener('click',()=>addElement('badge'));$('#addDividerBtn').addEventListener('click',()=>addElement('divider'));$('#addTextTop').addEventListener('click',()=>addElement('text'));$('#addImageTop').addEventListener('click',()=>$('#imageFileInput').click());$('#deleteElementBtn').addEventListener('click',removeSelected);$('#duplicateElementBtn').addEventListener('click',duplicateSelected);$('#richBold').addEventListener('click',()=>applyRich('bold'));$('#richColor').addEventListener('click',()=>applyRich('color'));$('#richHighlight').addEventListener('click',()=>applyRich('highlight'));
- $('#imageFileInput').addEventListener('change',e=>{if(e.target.files?.length)handleImageFiles(e.target.files);else pendingImageTargetId=null;e.target.value=''});$('#imageFileInput').addEventListener('cancel',()=>{pendingImageTargetId=null});$('#exportProjectBtn').addEventListener('click',exportProjectJSON);$('#importProjectBtn').addEventListener('click',()=>$('#projectFile').click());$('#projectFile').addEventListener('change',e=>e.target.files[0]&&importProjectJSON(e.target.files[0]));
- document.addEventListener('keydown',e=>{if($('#previewModal').classList.contains('open')||$('#preflightModal').classList.contains('open')||$('#homeModal').classList.contains('open')||$('#projectModal').classList.contains('open'))return;const tag=e.target.tagName;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return}if(['INPUT','TEXTAREA','SELECT'].includes(tag)||e.target.isContentEditable)return;const el=getSelectedElement();if(!el)return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSelected()}else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const step=e.shiftKey?10:1,nx=e.key==='ArrowLeft'?Math.max(0,el.x-step):e.key==='ArrowRight'?Math.min(1080-el.width,el.x+step):el.x,ny=e.key==='ArrowUp'?Math.max(0,el.y-step):e.key==='ArrowDown'?Math.min(ratioDims().h-el.height,el.y+step):el.y;if(nx===el.x&&ny===el.y)return;pushHistory();el.x=nx;el.y=ny;renderSlide();scheduleSave()}});
- document.addEventListener('dragover',e=>{e.preventDefault();$('#dropOverlay').classList.add('show')});document.addEventListener('dragleave',e=>{if(e.relatedTarget===null)$('#dropOverlay').classList.remove('show')});document.addEventListener('drop',e=>{e.preventDefault();$('#dropOverlay').classList.remove('show');if(e.dataTransfer.files?.length)handleImageFiles(e.dataTransfer.files)});
- $$('.mobile-bottom [data-mobile]').forEach(b=>b.addEventListener('click',()=>openMobileTab(b.dataset.mobile)));
- $('#closeDrawerBtn').addEventListener('click',restoreMobileDrawerNode);
- $('#mobileInspectorBtn').addEventListener('click',openMobileInspector);
- // Keep the same live DOM nodes in the drawer; cloned markup loses dynamically-bound controls.
- $('#mobileDrawer').addEventListener('keydown',e=>{if(e.key==='Escape')restoreMobileDrawerNode()});
- $('#previewBody')?.addEventListener('touchstart',e=>{previewTouchStart=e.touches?.[0]?.clientX??0},{passive:true});
- $('#previewBody')?.addEventListener('touchend',e=>{const dx=(e.changedTouches?.[0]?.clientX??previewTouchStart)-previewTouchStart;if(Math.abs(dx)>40)showPreviewAt(previewIndex+(dx<0?1:-1))},{passive:true});
- document.addEventListener('keydown',e=>{if($('#previewModal').classList.contains('open')){if(e.key==='Escape')closeAllPreview();else if(e.key==='ArrowRight')showPreviewAt(previewIndex+1);else if(e.key==='ArrowLeft')showPreviewAt(previewIndex-1)}});
-}
-async function init(){
- renderTemplateGrid();initComboSelects();renderDictionary();renderPresets();$('#snippetsText').value=getLS(STORAGE.snippets,'');setupEvents();
- let projects=[];try{projects=await dbAll('projects')}catch(e){console.warn(e)}
- if(projects.length){const latest=projects.sort((a,b)=>b.updatedAt-a.updatedAt)[0];const hist=AppState.historyStack,fut=AppState.futureStack;Object.keys(AppState).forEach(k=>delete AppState[k]);Object.assign(AppState,clone(latest));AppState.historyStack=hist;AppState.futureStack=fut;AppState.historyStack=[];AppState.futureStack=[];normalizeAppState();lastHistorySnapshot=historyComparable();AppState.view='home';toast('최근 작업을 준비했습니다. 홈에서 이어서 작업할 수 있어요.');}
- else{const prefs=getLS(STORAGE.settings,{});if(['4:5','1:1','9:16'].includes(prefs.aspectRatio))AppState.aspectRatio=prefs.aspectRatio;AppState.slides=[];}
- AppState.view='home';$('#editorApp').classList.add('hidden');$('#homeView').classList.remove('hidden');renderHome();updateUndoButtons();
-}
-init().catch(err=>{console.error(err);toast('초기화 중 오류가 발생했습니다.')});
-</script>
-</body>
-</html>
+      <div class="toolbar-group"><select id="ratioSelect" cla... (189KB 남음)
