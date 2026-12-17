@@ -578,6 +578,232 @@
     @keyframes ckIntroIn { from{opacity:0;transform:translateY(9px) scale(.985);filter:blur(5px)} to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)} }
     @media(prefers-reduced-motion:reduce){#cardkitIntro,#cardkitIntro .intro-lockup{transition:none;animation:none!important}}
     @media(max-width:640px){#cardkitIntro .intro-word{font-size:31px}#homeView main{padding-top:18px}#homeView main>section{border-radius:22px}}
+  
+
+    /* ============================================================
+       CardKit mobile editor ergonomics
+       - bottom-sheet inspectors with real, bounded scroll areas
+       - thumb-friendly horizontal tool dock
+       - preserve desktop editor and all canvas/template styling
+       ============================================================ */
+    @media (max-width: 1023px) {
+      #editorView {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+      }
+      #editorView > .flex-1.flex.overflow-hidden.relative,
+      #editorView main.flex-1.flex.flex-col {
+        min-height: 0 !important;
+      }
+      #canvasScrollArea {
+        order: 0;
+        flex: 1 1 auto;
+        min-height: 0 !important;
+        min-width: 0;
+        padding: 10px 10px 8px !important;
+        gap: 8px !important;
+      }
+      #canvasViewportBox { max-width: 100%; }
+
+      /* Tools are a horizontally scrollable dock, like a native mobile editor. */
+      #mobileEditorToolbar {
+        order: 1;
+        display: flex !important;
+        flex: 0 0 72px;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 2px;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 5px 8px;
+        background: #111113 !important;
+        border-top: 1px solid #303036;
+        border-bottom: 1px solid #303036;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x;
+        scrollbar-width: none;
+      }
+      #mobileEditorToolbar::-webkit-scrollbar { display: none; }
+      #mobileEditorToolbar .mob-tool-btn {
+        appearance: none;
+        -webkit-appearance: none;
+        flex: 0 0 86px;
+        width: 86px;
+        min-width: 86px;
+        min-height: 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 5px 3px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: #E8E8EA;
+        font-size: 11px;
+        line-height: 1.2;
+        font-weight: 750;
+        white-space: nowrap;
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #mobileEditorToolbar .mob-tool-btn svg {
+        display: block;
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+      }
+      #mobileEditorToolbar .mob-tool-btn:active { background: #29292F; transform: scale(.97); }
+
+      /* Thumbnails sit below the tool dock and scroll independently. */
+      #mobileThumbDock {
+        order: 2;
+        flex: 0 0 calc(92px + env(safe-area-inset-bottom));
+        min-height: calc(92px + env(safe-area-inset-bottom));
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important;
+        background: #151517 !important;
+      }
+      #thumbStrip {
+        min-width: 0;
+        min-height: 0;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x;
+        gap: 10px;
+      }
+      #thumbStrip > div { flex: 0 0 auto; touch-action: manipulation; }
+      #addSlideQuickBtn { min-width: 42px; min-height: 54px; touch-action: manipulation; }
+
+      /* The original drawer was not a flex container on mobile. That left
+         flex-1 on inspectorBody without a bounded height, so it could not scroll. */
+      #leftPanel,
+      #rightPanel {
+        display: none;
+        position: fixed !important;
+        top: auto !important;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+        width: auto !important;
+        max-width: none !important;
+        height: min(76dvh, 720px);
+        max-height: calc(100dvh - 76px);
+        min-height: 260px;
+        z-index: 61 !important;
+        flex-direction: column;
+        overflow: hidden !important;
+        border: 1px solid #3A3A42 !important;
+        border-radius: 22px !important;
+        background: #171719 !important;
+        box-shadow: 0 24px 80px rgba(0,0,0,.58);
+        isolation: isolate;
+      }
+      #leftPanel.is-mobile-open,
+      #rightPanel.is-mobile-open {
+        display: flex !important;
+      }
+      #leftPanel::before,
+      #rightPanel::before {
+        content: '';
+        position: absolute;
+        z-index: 3;
+        top: 7px;
+        left: 50%;
+        width: 42px;
+        height: 4px;
+        border-radius: 999px;
+        background: #68686F;
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+      #leftPanel > .shrink-0:first-child,
+      #rightPanel > .shrink-0:first-child {
+        flex: 0 0 auto;
+        min-height: 56px;
+        padding-top: 18px;
+        background: #171719;
+      }
+      #leftPanel > .flex-1.overflow-y-auto,
+      #inspectorBody {
+        display: block;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+        scrollbar-width: thin;
+      }
+      #rightPanel {
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        height: min(78dvh, 760px);
+        max-height: calc(100dvh - 64px);
+        min-height: 280px;
+        border-radius: 22px 22px 0 0 !important;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      #rightPanel > div:first-child {
+        flex: 0 0 auto;
+        min-height: 62px;
+        padding-top: 22px !important;
+        background: #171719;
+      }
+      #mobileDrawerBackdrop {
+        z-index: 60 !important;
+        touch-action: manipulation;
+      }
+
+      /* Larger, easier-to-grab controls inside the property sheet. */
+      #inspectorBody button,
+      #leftPanel .ltab-btn,
+      #leftPanel .ltab-pane button {
+        min-height: 42px;
+        touch-action: manipulation;
+      }
+      #inspectorBody input:not([type="range"]),
+      #inspectorBody select,
+      #inspectorBody textarea,
+      #leftPanel input,
+      #leftPanel select,
+      #leftPanel textarea {
+        min-height: 42px;
+        touch-action: manipulation;
+      }
+      #inspectorBody input[type="range"],
+      #leftPanel input[type="range"] {
+        min-height: 30px;
+        height: 30px;
+        touch-action: pan-y;
+      }
+      .studio-slider::-webkit-slider-thumb { width: 22px; height: 22px; }
+      .studio-slider::-moz-range-thumb { width: 22px; height: 22px; }
+      #inspectorBody .grid.grid-cols-2 button { min-height: 44px; }
+      #inspectorBody [data-swatch] {
+        width: 36px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        flex: 0 0 36px;
+      }
+      #addSlideQuickBtn { width: 52px; height: 62px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #mobileEditorToolbar .mob-tool-btn { transition: none !important; }
+    }
+
   </style>
 </head>
 <body class="bg-base text-zinc-100 antialiased selection:bg-accent/40 selection:text-white">
@@ -741,6 +967,7 @@
         </button>
         <div class="min-w-0 flex items-center gap-1.5">
           <input id="editorTitleInput" type="text" class="bg-transparent hover:bg-elevated focus:bg-elevated rounded-lg px-2 py-1 text-xs sm:text-sm font-bold text-white outline-none w-24 sm:w-44 truncate" value="새 프로젝트" />
+          <span id="editorSlideCounterMobile" class="md:hidden text-[10px] font-semibold text-zinc-500 whitespace-nowrap">1 / 2</span>
           <span id="editorSaveIndicator" class="hidden md:inline text-[10px] font-medium text-emerald-400 whitespace-nowrap">자동 저장됨</span>
         </div>
       </div>
@@ -992,7 +1219,7 @@
         </div>
 
         <!-- 하단 슬라이드 썸네일 스트립 -->
-        <div class="shrink-0 bg-panel border-t border-line px-3 py-2.5 flex items-center justify-between gap-3 z-20 safe-pb">
+        <div id="mobileThumbDock" class="shrink-0 bg-panel border-t border-line px-3 py-2.5 flex items-center justify-between gap-3 z-20 safe-pb">
           <div id="thumbStrip" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
           <div class="shrink-0 flex items-center gap-1.5 pl-2 border-l border-line">
             <button id="addSlideQuickBtn" title="슬라이드 추가" class="w-10 h-12 rounded-lg border-2 border-dashed border-zinc-600 hover:border-white flex items-center justify-center text-zinc-300 hover:text-white transition">
@@ -1001,13 +1228,33 @@
           </div>
         </div>
 
-        <!-- 모바일 플로팅 패널 버튼 -->
-        <div class="lg:hidden shrink-0 bg-base border-t border-line px-2 py-1.5 flex items-center justify-around text-[10px] font-bold safe-pb">
-          <button data-mobdrawer="left:bulk" class="mob-drawer-btn flex-1 py-2 text-zinc-300 hover:text-white">빠른글</button>
-          <button data-mobdrawer="left:dict" class="mob-drawer-btn flex-1 py-2 text-zinc-300 hover:text-white">사전</button>
-          <button data-mobdrawer="left:add" class="mob-drawer-btn flex-1 py-2 text-zinc-300 hover:text-white">추가</button>
-          <button data-mobdrawer="right" class="mob-drawer-btn flex-1 py-2 text-white">속성</button>
-        </div>
+        <!-- 모바일 전용 하단 툴 도크: 손가락으로 좌우 스크롤해 도구 선택 -->
+        <nav id="mobileEditorToolbar" class="lg:hidden shrink-0 bg-base border-t border-line safe-pb" aria-label="모바일 편집 도구">
+          <button data-mobdrawer="left:dict" class="mob-drawer-btn mob-tool-btn" type="button" aria-label="글 점검">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M12 3l2.2 1.2 2.5-.1 1.1 2.3 2 1.5-.7 2.4.7 2.4-2 1.5-1.1 2.3-2.5-.1L12 18l-2.2-1.2-2.5.1-1.1-2.3-2-1.5.7-2.4-.7-2.4 2-1.5 1.1-2.3 2.5.1L12 3z"/></svg>
+            <span>글 점검</span>
+          </button>
+          <button data-mobdrawer="left:bulk" class="mob-drawer-btn mob-tool-btn" type="button" aria-label="원고 작업대">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span>원고 작업대</span>
+          </button>
+          <button id="mobileCoverCheckBtn" class="mob-tool-btn" type="button" aria-label="표지 점검">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h8"/></svg>
+            <span>표지 점검</span>
+          </button>
+          <button data-mobdrawer="left:style" class="mob-drawer-btn mob-tool-btn" type="button" aria-label="내 스타일과 폰트">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L10 5l6 14M6.5 14h7"/><path d="M16 8h4M18 6v4M17 14h5M19.5 11.5v5"/></svg>
+            <span>스타일·폰트</span>
+          </button>
+          <button data-mobdrawer="left:add" class="mob-drawer-btn mob-tool-btn" type="button" aria-label="요소 추가">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/></svg>
+            <span>요소 추가</span>
+          </button>
+          <button data-mobdrawer="right" class="mob-drawer-btn mob-tool-btn" type="button" aria-label="속성 편집">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+            <span>속성 편집</span>
+          </button>
+        </nav>
       </main>
 
       <!-- 우측 속성 인스펙터 패널 -->
@@ -4840,8 +5087,11 @@
       },
 
       updateSlideCounter() {
+        const value = `${AppState.currentSlideIndex + 1} / ${AppState.slides.length}`;
         const el = document.getElementById('editorSlideCounter');
-        if (el) el.textContent = `${AppState.currentSlideIndex + 1} / ${AppState.slides.length}`;
+        const mobileEl = document.getElementById('editorSlideCounterMobile');
+        if (el) el.textContent = value;
+        if (mobileEl) mobileEl.textContent = value;
       },
 
       updateUndoRedoButtons() {
@@ -5108,7 +5358,8 @@
         AppState.slides.forEach((slide, idx) => {
           const wrap = document.createElement('div');
           wrap.className = `shrink-0 relative group cursor-pointer rounded-lg p-0.5 transition ${idx === AppState.currentSlideIndex ? 'ring-2 ring-white bg-elevated' : 'opacity-70 hover:opacity-100'}`;
-          const mini = CanvasRenderer.createMiniSlideEl(slide, 46, AppState.aspectRatio);
+          const thumbWidth = window.innerWidth < 1024 ? 54 : 46;
+          const mini = CanvasRenderer.createMiniSlideEl(slide, thumbWidth, AppState.aspectRatio);
           wrap.appendChild(mini);
 
           const numBadge = document.createElement('span');
@@ -5811,18 +6062,29 @@
         const backdrop = document.getElementById('mobileDrawerBackdrop');
         if (backdrop) backdrop.classList.remove('hidden');
         if (which === 'left') {
-          document.getElementById('leftPanel').classList.remove('hidden');
+          const panel = document.getElementById('leftPanel');
+          panel.classList.remove('hidden');
+          panel.classList.add('is-mobile-open');
         } else {
-          document.getElementById('rightPanel').classList.remove('hidden');
+          const panel = document.getElementById('rightPanel');
+          panel.classList.remove('hidden');
+          panel.classList.add('is-mobile-open');
           this.renderInspector();
+          // Start at the top whenever a new property view is opened.
+          const body = document.getElementById('inspectorBody');
+          if (body) body.scrollTop = 0;
         }
       },
 
       closeMobileDrawers() {
         document.getElementById('mobileDrawerBackdrop')?.classList.add('hidden');
         if (window.innerWidth < 1024) {
-          document.getElementById('leftPanel').classList.add('hidden');
-          document.getElementById('rightPanel').classList.add('hidden');
+          ['leftPanel', 'rightPanel'].forEach((id) => {
+            const panel = document.getElementById(id);
+            if (!panel) return;
+            panel.classList.add('hidden');
+            panel.classList.remove('is-mobile-open');
+          });
         }
       },
 
@@ -6013,6 +6275,8 @@
         document.getElementById('undoBtn').onclick = () => AppState.undo();
         document.getElementById('redoBtn').onclick = () => AppState.redo();
         document.getElementById('openCoverCheckBtn').onclick = () => this.openCoverCheck();
+        const mobileCoverCheck = document.getElementById('mobileCoverCheckBtn');
+        if (mobileCoverCheck) mobileCoverCheck.onclick = () => this.openCoverCheck();
         document.getElementById('openSeriesBtn').onclick = () => {
           document.getElementById('seriesNameInput').value = AppState.seriesName || AppState.projectTitle;
           document.getElementById('seriesVolInput').value = AppState.volumeNumber || 1;
