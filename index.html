@@ -580,228 +580,255 @@
     @media(max-width:640px){#cardkitIntro .intro-word{font-size:31px}#homeView main{padding-top:18px}#homeView main>section{border-radius:22px}}
   
 
-    /* ============================================================
-       CardKit mobile editor ergonomics
-       - bottom-sheet inspectors with real, bounded scroll areas
-       - thumb-friendly horizontal tool dock
-       - preserve desktop editor and all canvas/template styling
-       ============================================================ */
-    @media (max-width: 1023px) {
+    /* Mobile editor. Keep the canvas, contextual controls and filmstrip in one flex
+       column so a tool never covers the page. Other screens retain their styles. */
+    @media (max-width: 768px) {
+      html,body { max-width:100%; overflow-x:hidden }
       #editorView {
-        height: 100vh;
-        height: 100dvh;
-        min-height: 0;
-        overflow: hidden;
+        --ck-bg:#131315; --ck-line:#303033; --ck-ink:#fafafa;
+        --ck-safe:env(safe-area-inset-bottom,0px); --ck-head:60px;
+        --ck-rail:76px; --ck-strip:86px; --ck-max:clamp(132px,29dvh,244px);
+        position:fixed; inset:0; width:100%; min-height:0;
+        height:100vh; height:100dvh; height:var(--ck-height,100dvh);
+        overflow:hidden; overscroll-behavior:none; background:var(--ck-bg)!important;
       }
-      #editorView > .flex-1.flex.overflow-hidden.relative,
-      #editorView main.flex-1.flex.flex-col {
-        min-height: 0 !important;
+      #editorView button, #editorView [role=button] {
+        -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+        user-select:none; -webkit-user-select:none;
+      }
+      #editorView button:focus-visible, #editorView input:focus-visible, #editorView select:focus-visible {
+        outline:2px solid #72a6ff; outline-offset:-2px;
+      }
+      #editorView > header {
+        position:relative; z-index:40; height:auto; min-height:0;
+        flex:0 0 calc(var(--ck-head) + env(safe-area-inset-top,0px));
+        padding:env(safe-area-inset-top,0px) 12px 0; gap:4px;
+        background:var(--ck-bg)!important; border:0;
+      }
+      #editorView > header > div:first-child { flex:1 1 auto; gap:0 }
+      #editorView > header > div:first-child > div {
+        flex:1; flex-direction:column; gap:0; justify-content:center;
+      }
+      #editorView > header > div:nth-child(2),#openCoverCheckBtn,#openSeriesBtn,#editorSaveIndicator {display:none!important}
+      #editorView > header > div:last-child {gap:0}
+      #backToHomeBtn,#undoBtn,#redoBtn {
+        height:44px; min-width:42px; padding:0; display:flex; align-items:center;
+        justify-content:center; color:var(--ck-ink); gap:0;
+      }
+      #backToHomeBtn svg,#undoBtn svg,#redoBtn svg {width:20px;height:20px;stroke-width:2.6}
+      #backToHomeBtn span {display:inline; font-size:14px; white-space:nowrap}
+      #editorTitleInput {width:100%; max-width:260px; height:25px; padding:0 4px; text-align:center; line-height:1.2; letter-spacing:-.035em}
+      #editorSlideCounterMobile {display:block!important; color:#aaaab2; font-size:12px; font-variant-numeric:tabular-nums}
+      #openExportBtn {margin-left:5px; min-height:38px; padding:0 15px; font-size:13px; white-space:nowrap; letter-spacing:-.03em}
+      #editorView > div.relative, #editorView main.flex-1 {
+        display:flex; flex:1 1 0%; flex-direction:column; position:relative;
+        min-height:0; min-width:0; width:100%; overflow:hidden; background:var(--ck-bg);
       }
       #canvasScrollArea {
-        order: 0;
-        flex: 1 1 auto;
-        min-height: 0 !important;
-        min-width: 0;
-        padding: 10px 10px 8px !important;
-        gap: 8px !important;
+        display:flex; flex:1 1 0%; min-width:0; min-height:0; width:100%; overflow:hidden;
+        order:0; padding:0; gap:0; background:var(--ck-bg)!important; overscroll-behavior:contain;
       }
-      #canvasViewportBox { max-width: 100%; }
+      #canvasViewportBox {flex:none; margin:auto; border-radius:0; box-shadow:0 0 0 1px #ffffff0e,0 3px 18px #0002}
+      #liveCanvas .canvas-el.is-selected {outline-width:calc(1.65px * var(--handle-scale))}
+      #liveCanvas .resize-handle {width:calc(9px * var(--handle-scale));height:calc(9px * var(--handle-scale));border-radius:50%;box-shadow:none}
+      #liveCanvas .resize-handle::after {inset:calc(-10px * var(--handle-scale))}
+      #liveCanvas .el-text-inner[contenteditable] {-webkit-user-select:text;user-select:text;outline:none}
+      #editorView #rightPanel, #canvasQuickBar {display:none!important}
 
-      /* Tools are a horizontally scrollable dock, like a native mobile editor. */
-      #mobileEditorToolbar {
-        order: 1;
-        display: flex !important;
-        flex: 0 0 72px;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 2px;
-        min-width: 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 5px 8px;
-        background: #111113 !important;
-        border-top: 1px solid #303036;
-        border-bottom: 1px solid #303036;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-x: contain;
-        touch-action: pan-x;
-        scrollbar-width: none;
+      /* The general and selection tools share the same slot. */
+      #mobileEditorToolbar,#ckTools,#ckPages {
+        order:2; display:flex; flex:none; align-items:stretch; min-width:0;
+        height:var(--ck-rail); width:100%; border-top:1px solid var(--ck-line);
+        background:var(--ck-bg); color:var(--ck-ink); padding:0; gap:0;
       }
-      #mobileEditorToolbar::-webkit-scrollbar { display: none; }
-      #mobileEditorToolbar .mob-tool-btn {
-        appearance: none;
-        -webkit-appearance: none;
-        flex: 0 0 86px;
-        width: 86px;
-        min-width: 86px;
-        min-height: 60px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        padding: 5px 3px;
-        border: 0;
-        border-radius: 12px;
-        background: transparent;
-        color: #E8E8EA;
-        font-size: 11px;
-        line-height: 1.2;
-        font-weight: 750;
-        white-space: nowrap;
-        touch-action: manipulation;
-        -webkit-user-select: none;
-        user-select: none;
+      #mobileEditorToolbar, #ckTools .ck-track, #ckPages .ck-track, #thumbStrip {
+        display:flex; gap:0; align-items:center; overflow-x:auto; overflow-y:hidden;
+        overscroll-behavior-x:contain; touch-action:pan-x pinch-zoom;
+        -webkit-overflow-scrolling:touch; scrollbar-width:none;
       }
-      #mobileEditorToolbar .mob-tool-btn svg {
-        display: block;
-        width: 23px;
-        height: 23px;
-        flex: 0 0 23px;
-      }
-      #mobileEditorToolbar .mob-tool-btn:active { background: #29292F; transform: scale(.97); }
+      #mobileEditorToolbar::-webkit-scrollbar,.ck-track::-webkit-scrollbar,#thumbStrip::-webkit-scrollbar {display:none}
+      #mobileEditorToolbar, #ckTools .ck-track, #ckPages .ck-track {padding:0 5px; scroll-padding-inline:6px}
+      .ck-track {min-width:0;flex:1}
+      #ckTools .ck-track {scroll-snap-type:x proximity}
+      #ckTools .ck-track .ck-tool {scroll-snap-align:start}
+      #ckTools .ck-end {box-shadow:-9px 0 9px -4px var(--ck-bg);background:var(--ck-bg)}
+      #ckTools .ck-track .ck-tool {flex-basis:clamp(62px,19.3vw,88px)}
 
-      /* Thumbnails sit below the tool dock and scroll independently. */
+      #editorView .ck-tool,#mobileEditorToolbar .mob-tool-btn {
+        flex:1 0 clamp(67px,18vw,84px); min-width:0; display:flex;
+        flex-direction:column; align-items:center; justify-content:center;
+        height:100%; gap:4px; padding:3px 0 4px; font-size:12px; font-weight:700;
+        line-height:1.25; white-space:nowrap; letter-spacing:-.03em;
+      }
+      #mobileEditorToolbar .mob-tool-btn {gap:9px}
+      #editorView .ck-tool svg,#mobileEditorToolbar .mob-tool-btn svg {width:22px;height:22px;flex:none;pointer-events:none}
+      #editorView .ck-tool .ck-icon {
+        height:32px; min-width:46px; border-radius:22px; color:inherit;
+        display:grid; place-items:center; font-size:20px; line-height:1; font-weight:800;
+      }
+      #editorView .ck-tool[aria-pressed=true] .ck-icon {background:white;color:#101012}
+      #editorView .ck-tool:active .ck-icon,#mobileEditorToolbar .mob-tool-btn:active {background:#38383c;color:white}
+      #editorView .ck-end {flex:0 0 clamp(65px,17.5vw,84px); position:relative}
+      #editorView .ck-end::before {content:""; position:absolute; left:0; height:58%; width:1px; background:var(--ck-line)}
+      #editorView .ck-tool[data-tool=del] {color:#ff9189}
+      #editorView [hidden], #editorView.ck-context #mobileEditorToolbar,
+      #editorView.ck-mode #mobileEditorToolbar, #editorView.ck-mode #ckTools,
+      #editorView.ck-mode #ckTray, #editorView.ck-mode #mobileThumbDock,
+      #editorView.ck-page-mode #mobileEditorToolbar, #editorView.ck-page-mode #ckTools,
+      #editorView.ck-page-mode #ckTray {display:none!important}
+      #mobileEditorToolbar [data-mobdrawer="left:add"] {order:-3}
+      #mobileEditorToolbar [data-mobdrawer="right"] {order:-2}
+      #mobileEditorToolbar [data-mobdrawer="left:style"] {order:-1}
+
+      /* An in-flow tray containing the actual inspector inputs, one group at a time. */
+      #ckTray {
+        order:1; min-height:0; max-height:240px; max-height:var(--ck-max);
+        flex:0 1 auto; display:flex; flex-direction:column; overflow:hidden;
+      }
+      #ckTray #inspectorBody {
+        width:100%; max-width:620px; margin:0 auto; flex:0 1 auto; min-height:0;
+        padding:6px 16px 10px; overflow-x:hidden; overflow-y:auto; touch-action:pan-y pinch-zoom;
+        -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+        scrollbar-width:thin; color-scheme:dark; scroll-padding-block:8px;
+      }
+      #ckTray .ck-group {display:flex; flex-direction:column; gap:8px; margin:0; min-width:0}
+      #ckTray .ck-group > * {flex-shrink:0; min-width:0}
+      #ckTray #inspectorBody label:not(:has(input[type=file])), #ckTray .ck-group span {font-size:12px; font-weight:600; color:#c3c3c9}
+      #ckTray #inspectorBody button, #ckTray #inspectorBody select, #ckTray #inspectorBody input:not([type=range]),
+      #ckTray label:has(input[type=file]) {min-height:44px; min-width:0; font-size:13px; letter-spacing:-.025em; touch-action:manipulation}
+      #ckTray select,#ckTray input[type=text],#ckTray input[type=number] {font-size:16px!important; min-width:0; color:#fff; border-radius:12px}
+      #ckTray input[type=color] {padding:4px; border-color:#444449; min-width:44px!important}
+      #ckTray #inspectorBody .ck-size {display:grid;grid-template-columns:44px minmax(0,1fr) 44px 54px;gap:6px;align-items:center}
+      #ckTray #inspectorBody .ck-step {display:grid;place-items:center; font-size:25px; font-weight:700; border-radius:50%}
+      #ckTray .ck-step:active {background:#2d2d30}
+      #ckTray #inspFontSize {width:100%; padding:0; text-align:center; font-weight:800; border:0; background:transparent; appearance:textfield; -moz-appearance:textfield}
+      #ckTray #inspFontSize::-webkit-inner-spin-button,#ckTray #inspFontSize::-webkit-outer-spin-button {-webkit-appearance:none}
+      #ckTray .ck-modes {display:flex; align-items:center; gap:8px}
+      #ckTray .ck-modes button {border-radius:28px; flex:none; padding:0 15px; border:1px solid #39393e; font-weight:700}
+      #ckTray .ck-modes button[aria-pressed=true] {color:#121214; background:#fff; border-color:#fff}
+      #ckTray .ck-modes small {line-height:1.4; font-size:12px; color:#aaaab0; word-break:keep-all}
+      #ckTray input[type=range] {
+        appearance:none;-webkit-appearance:none; margin:0; display:block;
+        width:100%; min-width:0; height:42px; touch-action:pan-y; padding:0;
+        background:linear-gradient(to right,#fff var(--pct),#323235 var(--pct)) no-repeat center/100% 5px;
+      }
+      #ckTray input[type=range]::-webkit-slider-thumb {
+        appearance:none; -webkit-appearance:none; border:none; width:24px;height:24px;
+        border-radius:24px;background:white;box-shadow:0 1px 6px #0004;
+      }
+      #ckTray input[type=range]::-moz-range-thumb {border:none;width:24px;height:24px;border-radius:24px;background:white}
+      #ckTray #ckSizeSlider::-webkit-slider-thumb {width:34px}
+      #ckTray #ckSizeSlider::-moz-range-thumb {width:34px}
+      #ckTray .ck-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      #ckTray .ck-font {display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:10px;align-items:end}
+      #ckTray .ck-colors {display:flex; align-items:center; gap:2px;flex-wrap:wrap;justify-content:space-between}
+      #ckTray .ck-custom {
+        position:relative;display:grid;place-items:center;flex:0 0 42px;width:42px;height:44px;
+      }
+      #ckTray .ck-custom::before {
+        content:""; width:31px;height:31px;border-radius:50%;
+        background:conic-gradient(#ff6464,#ffeb67,#68eb99,#5addfe,#8390fc,#ed7af9,#ff6464);
+      }
+      #ckTray .ck-custom::after {
+        content:"+";position:absolute;font-size:19px;line-height:23px;font-weight:600;text-align:center;
+        width:23px;height:23px;color:#fff;background:#19191b;border-radius:50%;pointer-events:none;
+      }
+      #ckTray .ck-custom:focus-within {outline:2px solid #7daaff}
+      #ckTray .ck-colors input {position:absolute;inset:0;opacity:0;width:44px;border-radius:50%;overflow:hidden}
+      #ckTray .ck-swatch {display:grid;place-items:center; flex:1 0 38px; max-width:54px; height:44px}
+      #ckTray .ck-swatch::after {content:"";width:29px;height:29px;border-radius:50%;background:var(--color);border:1px solid #ffffff42}
+      #ckTray .ck-swatch[aria-pressed=true]::after {outline:2px solid #fff;outline-offset:3px}
+      #ckTray [data-swatch] {flex:1;min-width:28px!important}
+      #ckTray .ck-align button,#ckTray .ck-effects button {border-radius:24px}
+      #ckTray button[data-tshadow][aria-pressed=true]{background:#fff;color:#151517}
+      #ckTray .ck-ratio {display:block!important}
+      #ckTray .ck-group .grid {padding:0}
+      #ckTray .ck-group .grid > div {min-width:0}
+      #ckTray .ck-group[data-group=position] {gap:5px}
+      #ckTray .ck-group[data-group=position] .grid {gap:4px 9px}
+      #ckTray .ck-group[data-group=position] input[type=range] {height:35px}
+      #ckTray .ck-group[data-group=position] label {line-height:16px;display:block;margin-bottom:3px}
+      #ckTray #inspBgColorHex {width:100%}
+
+      /* One swipeable thumbnail row, with large page actions outside the artwork. */
       #mobileThumbDock {
-        order: 2;
-        flex: 0 0 calc(92px + env(safe-area-inset-bottom));
-        min-height: calc(92px + env(safe-area-inset-bottom));
-        padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important;
-        background: #151517 !important;
+        order:3; flex:none; width:100%; min-width:0; gap:10px; justify-content:flex-start;
+        height:calc(var(--ck-strip) + var(--ck-safe)); padding:0 14px var(--ck-safe);
+        background:var(--ck-bg); border-color:var(--ck-line); overflow:hidden;
       }
-      #thumbStrip {
-        min-width: 0;
-        min-height: 0;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-x: contain;
-        touch-action: pan-x;
-        gap: 10px;
+      #thumbStrip {height:100%; min-width:0; flex:0 1 auto; padding:0 4px; gap:9px}
+      #thumbStrip > div {flex:none; border-radius:3px; padding:0;touch-action:manipulation}
+      #thumbStrip .mini-slide-outer {border-radius:2px; pointer-events:none}
+      #thumbStrip > div > div.absolute {display:none}
+      #mobileThumbDock > div:last-child {padding:0;border:none;gap:6px}
+      #addSlideQuickBtn,#ckMore {
+        flex:none; display:grid;place-items:center; width:48px; height:60px;
+        border:1px solid #39393e;border-radius:4px; color:white;
       }
-      #thumbStrip > div { flex: 0 0 auto; touch-action: manipulation; }
-      #addSlideQuickBtn { min-width: 42px; min-height: 54px; touch-action: manipulation; }
+      #ckMore {width:44px; border:none; background:transparent}
+      #addSlideQuickBtn svg,#ckMore svg {width:23px;height:23px}
 
-      /* The original drawer was not a flex container on mobile. That left
-         flex-1 on inspectorBody without a bounded height, so it could not scroll. */
-      #leftPanel,
-      #rightPanel {
-        display: none;
-        position: fixed !important;
-        top: auto !important;
-        left: 10px !important;
-        right: 10px !important;
-        bottom: calc(8px + env(safe-area-inset-bottom)) !important;
-        width: auto !important;
-        max-width: none !important;
-        height: min(76dvh, 720px);
-        max-height: calc(100dvh - 76px);
-        min-height: 260px;
-        z-index: 61 !important;
-        flex-direction: column;
-        overflow: hidden !important;
-        border: 1px solid #3A3A42 !important;
-        border-radius: 22px !important;
-        background: #171719 !important;
-        box-shadow: 0 24px 80px rgba(0,0,0,.58);
-        isolation: isolate;
+      /* Native editing and cropping remain in reach with the software keyboard open. */
+      #editorView #richTextBar,#editorView #cropModeBanner {
+        position:static; order:2; transform:none; flex:none; max-width:100%; width:100%;
+        justify-content:space-evenly; flex-wrap:nowrap; border-radius:0; box-shadow:none;
+        border:0; border-top:1px solid var(--ck-line); margin:0; gap:2px;
+        padding:6px 6px calc(6px + var(--ck-safe)); z-index:20;
+        background:var(--ck-bg); color:white; overflow-x:auto; touch-action:pan-x;
       }
-      #leftPanel.is-mobile-open,
-      #rightPanel.is-mobile-open {
-        display: flex !important;
-      }
-      #leftPanel::before,
-      #rightPanel::before {
-        content: '';
-        position: absolute;
-        z-index: 3;
-        top: 7px;
-        left: 50%;
-        width: 42px;
-        height: 4px;
-        border-radius: 999px;
-        background: #68686F;
-        transform: translateX(-50%);
-        pointer-events: none;
-      }
-      #leftPanel > .shrink-0:first-child,
-      #rightPanel > .shrink-0:first-child {
-        flex: 0 0 auto;
-        min-height: 56px;
-        padding-top: 18px;
-        background: #171719;
-      }
-      #leftPanel > .flex-1.overflow-y-auto,
-      #inspectorBody {
-        display: block;
-        flex: 1 1 auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        overscroll-behavior-y: contain;
-        touch-action: pan-y;
-        padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
-        scrollbar-width: thin;
-      }
-      #rightPanel {
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        height: min(78dvh, 760px);
-        max-height: calc(100dvh - 64px);
-        min-height: 280px;
-        border-radius: 22px 22px 0 0 !important;
-        padding-bottom: env(safe-area-inset-bottom);
-      }
-      #rightPanel > div:first-child {
-        flex: 0 0 auto;
-        min-height: 62px;
-        padding-top: 22px !important;
-        background: #171719;
-      }
-      #mobileDrawerBackdrop {
-        z-index: 60 !important;
-        touch-action: manipulation;
-      }
+      #editorView #richTextBar button,#editorView #cropModeBanner button {min-height:42px;min-width:38px;flex:none}
+      #editorView #cropModeBanner > span {display:none}
+      #editorView #exitCropBtn {background:white; color:black}
+      #editorView #cropZoomBannerSlider {accent-color:white; width:clamp(64px,23vw,148px)}
+      #editorView #leftPanel input[type=file].hidden {display:none!important}
+      #editorView.ck-keyboard #mobileThumbDock {display:none!important}
+      #editorView.ck-keyboard #ckTray {max-height:min(44vh, var(--ck-key-max,168px))}
+      #editorView.ck-keyboard {--ck-rail:62px; --ck-head:48px; --ck-safe:0px}
 
-      /* Larger, easier-to-grab controls inside the property sheet. */
-      #inspectorBody button,
-      #leftPanel .ltab-btn,
-      #leftPanel .ltab-pane button {
-        min-height: 42px;
-        touch-action: manipulation;
+      /* Only the original auxiliary tools use a sheet. */
+      #leftPanel {
+        display:none!important; position:fixed!important; inset:auto 6px calc(6px + var(--ck-safe))!important;
+        width:auto!important; max-width:none!important; height:78vh; height:min(78dvh,720px);
+        max-height:calc(var(--ck-height,100dvh) - 24px - var(--ck-safe)); min-height:0;
+        z-index:81!important; flex-direction:column; overflow:hidden;
+        border:1px solid #3a3a42; border-radius:21px; background:#171719; isolation:isolate;
       }
-      #inspectorBody input:not([type="range"]),
-      #inspectorBody select,
-      #inspectorBody textarea,
-      #leftPanel input,
-      #leftPanel select,
-      #leftPanel textarea {
-        min-height: 42px;
-        touch-action: manipulation;
+      #leftPanel.is-mobile-open {display:flex!important}
+      #leftPanel > div:first-child {flex:none; min-height:52px}
+      #leftPanel > .flex-1.overflow-y-auto {
+        flex:1 1 0%; min-height:0; overflow-x:hidden; overflow-y:auto;
+        -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+        touch-action:pan-y pinch-zoom; padding-bottom:24px;
       }
-      #inspectorBody input[type="range"],
-      #leftPanel input[type="range"] {
-        min-height: 30px;
-        height: 30px;
-        touch-action: pan-y;
+      #leftPanel button,#leftPanel input:not([type=range]),#leftPanel select {min-height:44px}
+      #leftPanel input[type=range] {min-height:30px; touch-action:pan-y}
+      #mobileDrawerBackdrop {z-index:80!important}
+      @media (max-width:360px) {
+        #editorView > header {padding-inline:6px}
+        #backToHomeBtn span {display:none}
+        #openExportBtn {padding-inline:11px}
+        #ckTray #inspectorBody {padding-inline:10px}
+        #ckTray .ck-modes button {padding:0 10px}
+        #ckTray .ck-modes small {font-size:11px}
+        #ckTray .ck-swatch {flex-basis:34px}
+        #editorView .ck-tool {flex-basis:64px}
+        #ckTools .ck-track .ck-tool {flex-basis:calc((100vw - 75px) / 4)}
+        #editorView #richTextBar button {padding-inline:7px; min-width:34px}
       }
-      .studio-slider::-webkit-slider-thumb { width: 22px; height: 22px; }
-      .studio-slider::-moz-range-thumb { width: 22px; height: 22px; }
-      #inspectorBody .grid.grid-cols-2 button { min-height: 44px; }
-      #inspectorBody [data-swatch] {
-        width: 36px !important;
-        height: 36px !important;
-        min-height: 36px !important;
-        flex: 0 0 36px;
+      @media (max-height:660px) {
+        #editorView {--ck-head:50px;--ck-rail:64px;--ck-strip:78px}
+        #editorView .ck-tool {gap:2px}
+        #ckTray #inspectorBody {padding-block:3px 5px}
+        #ckTray .ck-group {gap:5px}
       }
-      #addSlideQuickBtn { width: 52px; height: 62px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #mobileEditorToolbar .mob-tool-btn { transition: none !important; }
+      @media (max-height:480px) {
+        #editorView {--ck-head:44px;--ck-rail:59px;--ck-strip:72px;--ck-max:32dvh}
+        #editorView.ck-context #mobileThumbDock:not([hidden]) {display:none!important}
+        #editorView.ck-context.ck-page-mode #mobileThumbDock {display:flex!important}
+        #editorView .ck-tool .ck-icon {height:27px}
+        #ckTray #inspectorBody {padding-block:2px}
+        #editorView main.flex-1 {padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+      }
     }
 
   </style>
@@ -3756,6 +3783,7 @@
 
       /** 선택 요소용 모바일·터치 친화 퀵 액션 바 동기화 */
       syncQuickActionBar() {
+        if (MobileDock.enabled()) { MobileDock.mode(); return; }
         const bar = document.getElementById('canvasQuickBar');
         if (!bar) return;
         const el = AppState.getSelectedElement();
@@ -3840,9 +3868,12 @@
 
         const dims = AppState.getDims();
         const isMob = window.innerWidth < 1024;
-        const availW = Math.max(180, scrollArea.clientWidth - (isMob ? 24 : 48));
+        const compact = MobileDock.enabled();
+        const availW = compact ? Math.max(1,scrollArea.clientWidth - 36)
+          : Math.max(180, scrollArea.clientWidth - (isMob ? 24 : 48));
         const hasQuickBar = !document.getElementById('canvasQuickBar')?.classList.contains('hidden');
-        const availH = Math.max(200, scrollArea.clientHeight - (isMob ? 28 : 48) - (hasQuickBar ? 48 : 0));
+        const availH = compact ? Math.max(1,scrollArea.clientHeight - 24)
+          : Math.max(200, scrollArea.clientHeight - (isMob ? 28 : 48) - (hasQuickBar ? 48 : 0));
         const scale = Math.min(availW / dims.w, availH / dims.h, 1);
 
         this.currentScale = scale;
@@ -5055,6 +5086,7 @@
 
       /* ---------- 화면 전환 ---------- */
       showHome() {
+        MobileDock.leave();
         InteractionEngine.exitEditAndCrop();
         this.closeMobileDrawers();
         AppState.view = 'home';
@@ -5358,7 +5390,9 @@
         AppState.slides.forEach((slide, idx) => {
           const wrap = document.createElement('div');
           wrap.className = `shrink-0 relative group cursor-pointer rounded-lg p-0.5 transition ${idx === AppState.currentSlideIndex ? 'ring-2 ring-white bg-elevated' : 'opacity-70 hover:opacity-100'}`;
-          const thumbWidth = window.innerWidth < 1024 ? 54 : 46;
+          const thumbWidth = MobileDock.enabled()
+            ? Math.min(54, Math.round(64 * AppState.getDims().w / AppState.getDims().h))
+            : window.innerWidth < 1024 ? 54 : 46;
           const mini = CanvasRenderer.createMiniSlideEl(slide, thumbWidth, AppState.aspectRatio);
           wrap.appendChild(mini);
 
@@ -5445,6 +5479,7 @@
           strip.appendChild(wrap);
         });
         this.updateSlideCounter();
+        MobileDock.thumbs();
       },
 
       /* ---------- 우측 인스펙터 렌더링 ---------- */
@@ -5624,6 +5659,7 @@
               scheduleAutoSave();
             };
           });
+          MobileDock.sync();
           return;
         }
 
@@ -5978,6 +6014,7 @@
           CanvasRenderer.renderLiveCanvas();
           scheduleAutoSave();
         });
+        MobileDock.sync();
       },
 
       renderStylePresets() {
@@ -6058,6 +6095,7 @@
 
       /* ---------- 모바일 드로어 제어 ---------- */
       openMobileDrawer(which) {
+        if (which === 'right' && MobileDock.enabled()) return MobileDock.backgroundTools();
         this.closeMobileDrawers();
         const backdrop = document.getElementById('mobileDrawerBackdrop');
         if (backdrop) backdrop.classList.remove('hidden');
@@ -6629,6 +6667,445 @@
     /* -----------------------------------------------------------
      * 13. 부트스트랩 (DOM 준비 상태와 무관하게 안전 실행)
      * ----------------------------------------------------------- */
+    /* Mobile layout adapter. Reuse the original controls and their listeners.
+       All view state is temporary, outside the project and history formats. */
+    const MobileDock = (() => {
+      const mq = window.matchMedia('(max-width: 768px)');
+      const byId = id => document.getElementById(id);
+      const editor = byId('editorView'), body = byId('inspectorBody');
+      const base = byId('mobileEditorToolbar');
+      const strip = byId('thumbStrip'), backdrop = byId('mobileDrawerBackdrop');
+      const iconPaths = {
+        edit:'M4 6h11M9.5 6v13M4 19h11M19 3v18M17 3h4M17 21h4',
+        color:'M14 11l6-8q2-1 1 2l-5 8-3 2-3-2zM10 13c-6-1-3 6-8 7 5 2 11 1 11-5',
+        space:'M9 5h12M9 12h9M9 19h12M4 4v16M2 6l2-2 2 2M2 18l2 2 2-2',
+        align:'M3 5h18M3 10h12M3 15h18M3 20h10',
+        box:'M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4zM8 8h8M12 8v8',
+        fx:'M10 5l2.5 6.5L19 14l-6.5 2.5L10 23l-2.5-6.5L1 14l6.5-2.5zM19 1v7M15.5 4.5h7',
+        position:'M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4',
+        layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+        dup:'M9 9h12v12H9zM15 5V3H3v12h2',
+        del:'M3 6h18M9 5V3h6v2M6 6l1 15h10l1-15M10 10v7M14 10v7',
+        end:'M5 5l14 14M5 19L19 5',done:'M4 12l5 5L20 6',
+        photo:'M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 6M15 9a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+        crop:'M6 2v16h16M2 6h16v16',
+        filter:'M3 6h3m4 0h11M3 12h10m4 0h4M3 18h5m4 0h9M6 4v4h4V4zM13 10v4h4v-4zM8 16v4h4v-4z',
+        zoom:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6M6 10h8M10 6v8',
+        ratio:'M5 2h14v20H5zM9 6h6M9 18h6',
+        texture:'M3 4h18v16H3zM3 11l7-7M3 17L16 4M6 20L21 5M12 20l9-9M18 20l3-3',
+        shade:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M12 2v20M16 5v14M20 8v8',
+        left:'M20 12H4M11 5l-7 7 7 7',right:'M4 12h16M13 5l7 7-7 7',
+        more:'M4 12h.1M12 12h.1M20 12h.1'
+      };
+      const icon = id => id === 'size' ? '가' : id === 'font' ? 'Aa' :
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
+        (id === 'more' ? 3.5 : 2.2) + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + iconPaths[id] + '"/></svg>';
+      function node(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        if (tag === 'button') n.type = 'button';
+        return n;
+      }
+      const tray = node('div'), tools = node('nav'), track = node('div','ck-track'), pages = node('nav');
+      tray.id = 'ckTray'; tools.id = 'ckTools'; pages.id = 'ckPages';
+      tools.setAttribute('aria-label','선택한 요소 편집'); pages.setAttribute('aria-label','현재 슬라이드 관리');
+      const more = node('button'), series = node('button','mob-tool-btn');
+      more.id = 'ckMore'; more.innerHTML = icon('more'); more.setAttribute('aria-label','슬라이드 관리');
+      series.innerHTML = icon('layers') + '<span>시리즈</span>';
+      series.onclick = () => byId('openSeriesBtn').click();
+      const props = base.querySelector('[data-mobdrawer="right"]');
+      let active = '', context = '', background = false, fixedSpacing = false, mounted = false;
+      let sizeAnchor = null, lastTool = '', lastThumb = null;
+      const groups = new Map();
+      const isText = el => el && (el.type === 'text' || el.type === 'badge');
+      const enabled = () => mounted;
+      function tool(key, title, glyph, action) {
+        const b = node('button','ck-tool');
+        b.dataset.tool = key; b.setAttribute('aria-label',title);
+        const mark = node('span','ck-icon'); mark.setAttribute('aria-hidden','true');
+        mark.innerHTML = icon(glyph || key); b.append(mark,node('span','',title));
+        if (!action) b.setAttribute('aria-controls','ckTray');
+        b.onclick = action || (() => {
+          active = active === key ? '' : key;
+          body.scrollTop = 0;
+          display();
+          const a = b.getBoundingClientRect(), r = track.getBoundingClientRect();
+          if (a.right > r.right-4) track.scrollLeft += a.right-r.right+6;
+          else if (a.left < r.left+4) track.scrollLeft -= r.left-a.left+6;
+        });
+        return b;
+      }
+      function closePages() {
+        pages.hidden = true;
+        editor.classList.remove('ck-page-mode');
+        more.setAttribute('aria-expanded','false');
+      }
+      more.onclick = () => {
+        if (!pages.hidden) return closePages();
+        const actions = strip.querySelectorAll(':scope > div > div.absolute button');
+        if (!actions.length) return;
+        const list = node('div','ck-track');
+        const labels = { '‹':['left','앞으로'], '›':['right','뒤로'], '❐':['dup','장 복제'], '×':['del','장 삭제'] };
+        actions.forEach(btn => {
+          const [key,title] = labels[btn.textContent];
+          list.append(tool(key,title,key,() => {closePages();btn.click()}));
+        });
+        const end = tool('done','닫기','end',closePages); end.classList.add('ck-end');
+        pages.replaceChildren(list,end); pages.hidden = false;
+        more.setAttribute('aria-expanded','true'); editor.classList.add('ck-page-mode');
+      };
+      function mode() {
+        if (!enabled()) return;
+        const editing = !!(AppState.editingElementId || AppState.croppingElementId);
+        editor.classList.toggle('ck-mode',editing);
+        if (editing) { active = ''; closePages(); }
+        byId('richTextBar').classList.toggle('hidden',!AppState.editingElementId);
+        byId('cropModeBanner').classList.toggle('hidden',!AppState.croppingElementId);
+      }
+      function display() {
+        const inContext = !!AppState.getSelectedElement() || background;
+        editor.classList.toggle('ck-context',inContext);
+        tools.hidden = !inContext;
+        tools.setAttribute('aria-label', background ? '배경 설정' : '선택한 요소 편집');
+        if (!groups.has(active)) active = '';
+        tray.hidden = !inContext || !active;
+        groups.forEach((group,key) => group.hidden = key !== active);
+        track.querySelectorAll('[aria-controls]').forEach(b => {
+          b.setAttribute('aria-pressed',String(active === b.dataset.tool));
+          b.setAttribute('aria-expanded',String(active === b.dataset.tool));
+        });
+        if (lastTool !== active) {body.scrollTop = 0; lastTool = active}
+      }
+      function backgroundTools() {
+        if (!enabled()) return;
+        UIController.closeMobileDrawers();
+        if (AppState.getSelectedElement()) byId('inspectorDeselectBtn').click();
+        background = true; active = 'bg'; track.scrollLeft = 0;
+        renderTools(); display();
+      }
+      function finish() {
+        active = ''; background = false;
+        if (AppState.getSelectedElement()) byId('inspectorDeselectBtn').click();
+        else display();
+        base.scrollLeft = 0;
+      }
+      function leave() {
+        if (!enabled()) return;
+        active = context = ''; background = false; lastThumb = null; closePages();
+      }
+      function renderTools() {
+        const el = AppState.getSelectedElement(), entries = [];
+        function add(key,title,glyph,action) {entries.push(tool(key,title,glyph,action))}
+        const click = id => () => byId(id)?.click();
+        if (!el) {
+          add('bg','배경색','color'); add('picture','배경 사진','photo');
+          add('texture','질감'); add('shade','오버레이'); add('ratio','화면 비율');
+        } else {
+          if (isText(el)) {
+            add('edit','글 고치기','edit',click('inspEditTextBtn'));
+            add('color','글자색'); add('size','글자 크기'); add('space','자간·행간');
+            add('font','글꼴·굵기'); add('align','정렬'); add('box','상자 꾸밈'); add('fx','글자 효과');
+          } else if (el.type === 'image') {
+            add('photo',el.imageAssetId?'사진 교체':'사진 첨부','photo',click('inspElImgInput'));
+            if (el.imageAssetId) {
+              add('crop','자르기','crop',click('inspEnterCropBtn')); add('zoom','확대');
+              add('filter','사진 필터');
+            }
+            add('box','모서리');
+          } else {
+            if (groups.has('detail')) add('detail',({divider:'선 색상',logo:'로고 편집',profile:'프로필',ui_decor:'꾸미기'})[el.type] || '속성',el.type === 'divider'?'color':'edit');
+            add('box','모양');
+          }
+          add('position','자유 배치'); add('layers','레이어');
+          add('dup','복제','dup',() => {byId('inspDupElBtn').click(); UIController.renderThumbStrip()});
+          add('del','삭제','del',click('inspDelElBtn'));
+          add('bg','배경 설정','shade',backgroundTools);
+        }
+        const end = tool('end',el?'선택 해제':'완료',el?'end':'done',finish);
+        end.classList.add('ck-end');
+        const left = track.scrollLeft;
+        track.replaceChildren(...entries); tools.replaceChildren(track,end); track.scrollLeft = left;
+      }
+      function paint(input) {
+        const value = 100*(+input.value-Number(input.min||0))/(Number(input.max||100)-Number(input.min||0));
+        input.style.setProperty('--pct',clamp(value,0,100)+'%');
+      }
+      function fire(n, type='input') { n.dispatchEvent(new Event(type,{bubbles:true})) }
+      function group(key,...items) {
+        const g = node('section','ck-group');
+        g.dataset.group = key; g.hidden = true; g.append(...items.filter(Boolean));
+        groups.set(key,g);
+        return g;
+      }
+      function row(...nodes) {const r = node('div','ck-row'); r.append(...nodes);return r}
+      function textColors() {
+        const input = byId('inspColor'), palette = node('div','ck-colors');
+        input.setAttribute('aria-label','직접 글자색 선택');
+        const custom=node('label','ck-custom');custom.append(input);palette.append(custom);
+        const colors = {'#ffffff':'흰색','#121214':'검정','#ff6554':'코랄','#ffe374':'노랑','#7ce4b5':'민트','#78acff':'파랑','#c9a6ff':'보라'};
+        function check() {
+          palette.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.color === input.value)));
+        }
+        Object.entries(colors).forEach(([hex,name]) => {
+          const b=node('button','ck-swatch'); b.dataset.color=hex;
+          b.setAttribute('aria-label',name); b.style.setProperty('--color',hex);
+          b.onclick=()=> {if(input.value!==hex){input.value=hex;fire(input);fire(input,'change')}};
+          palette.append(b);
+        });
+        input.addEventListener('input',check); check(); return palette;
+      }
+      function sizeControls(el) {
+        const input = byId('inspFontSize'), slider = node('input','studio-slider');
+        input.inputMode='numeric';input.setAttribute('aria-label','글자 크기 직접 입력');
+        slider.id='ckSizeSlider';slider.type='range';slider.min=input.min;slider.max=input.max;
+        slider.step='1';slider.value=input.value;slider.setAttribute('aria-label','글자 크기');
+        const line=node('div','ck-size'), opts=node('div','ck-modes');
+        const ratio = node('button','','비율 유지'), only = node('button','','글씨만'), note=node('small');
+        const lower = node('button','ck-step','−'), higher=node('button','ck-step','+');
+        lower.setAttribute('aria-label','글자 크기 줄이기');higher.setAttribute('aria-label','글자 크기 키우기');
+        const lh = byId('inspLineHeight'), ls = byId('inspLetterSpacing');
+        function setMode(fixed) {
+          fixedSpacing = fixed;
+          sizeAnchor = {height:(el.style.lineHeight||1.4)*Number(input.value), spacing:(el.style.letterSpacing??-.02)*Number(input.value)};
+          ratio.setAttribute('aria-pressed',String(!fixed));
+          only.setAttribute('aria-pressed',String(fixed));
+          note.textContent=fixed?'현재 간격을 유지해요.':'자간·행간도 함께 바뀌어요.';
+        }
+        ratio.onclick=()=>setMode(false);only.onclick=()=>setMode(true);
+        setMode(fixedSpacing);
+        function adjust(value, commit) {
+          input.value = String(clamp(Math.round(value),+input.min,+input.max));
+          fire(input); if(commit) fire(input,'change');
+        }
+        slider.oninput=()=>adjust(+slider.value,false);
+        lower.onclick=()=>adjust(+input.value-1,true);higher.onclick=()=>adjust(+input.value+1,true);
+        input.addEventListener('input',()=>{
+          if (!input.value) return;
+          slider.value = input.value; paint(slider);
+          if (!fixedSpacing) return;
+          const fontSize = Number(slider.value);
+          const height=sizeAnchor.height/fontSize, spacing=sizeAnchor.spacing/fontSize;
+          const outside=height<+lh.min||height>+lh.max||spacing<+ls.min||spacing>+ls.max;
+          note.textContent=outside?'간격 조절 한도에 도달했어요.':'현재 간격을 유지해요.';
+          lh.value=height; ls.value=spacing; fire(lh); fire(ls);
+        });
+        input.addEventListener('change',()=>{
+          if (!input.value || !input.validity.valid) adjust(+input.value||+slider.value,false);
+        });
+        [lh,ls].forEach(n => n.addEventListener('change',()=>setMode(fixedSpacing)));
+        line.append(lower,slider,higher,input); opts.append(ratio,only,note);
+        return [line,opts];
+      }
+      // Called once after an inspector rebuild. Moving nodes keeps the existing
+      // select, file, colour, slider, history and save handlers attached.
+      function sync() {
+        if (!enabled()) return;
+        const slide = AppState.getCurrentSlide(), el = AppState.getSelectedElement();
+        if (!slide) return;
+        const key = [AppState.projectId,slide.id,el?.id].join('/');
+        const changed = key !== context;
+        const scroll = changed ? 0 : body.scrollTop;
+        closePages();
+        if (changed) {
+          active=''; background=false; fixedSpacing=false;
+          context=key; track.scrollLeft=0; base.scrollLeft=0;
+        }
+        groups.clear();
+        const [specific,texture,picture,shade] = body.children;
+        const find = selector => body.querySelector(selector);
+        const parent = id => byId(id).parentElement;
+        if (!el) {
+          const ratio=find('[data-mob-ratio]').parentElement.parentElement;
+          ratio.classList.add('ck-ratio');
+          group('ratio',ratio);
+          group('bg',parent('inspBgColor').parentElement);
+          group('texture',texture); group('picture',picture); group('shade',shade);
+        } else {
+          const common = body.lastElementChild;
+          const shape=row(parent('inspRadius'),parent('inspPadding'));
+          const coords=parent('inspPosX').parentElement;
+          const turn=parent('inspRotation');
+          const center=row(byId('inspCenterHBtn'),byId('inspCenterVBtn'));
+          group('position',coords,turn,center);
+          group('layers',parent('inspLayerUpBtn'));
+          const actions = [parent('inspDupElBtn')];
+          if (isText(el)) {
+            const size=sizeControls(el);
+            group('size',...size);
+            group('color',textColors());
+            group('space',parent('inspLineHeight'),parent('inspLetterSpacing'));
+            const font = parent('inspFont');
+            font.querySelector('label').textContent = '글꼴';
+            const fonts = row(font,parent('inspWeight')); fonts.className='ck-font';
+            group('font',fonts);
+            const align = find('[data-align]').parentElement;align.classList.add('ck-align');
+            group('align',align);
+            group('box',shape,parent('inspElBg'),byId('inspClearElBgBtn'));
+            const effects=find('[data-tshadow]').parentElement;
+            effects.classList.add('ck-effects');
+            const markEffect=key => effects.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tshadow===key)));
+            const shadow=el.style.textShadow;
+            markEffect(!shadow||shadow==='none'?'none':shadow.includes('24px')?'soft':'outline');
+            effects.addEventListener('click',e=>{if (e.target.dataset.tshadow) markEffect(e.target.dataset.tshadow)});
+            group('fx',effects); actions.push(byId('inspEditTextBtn'));
+          } else {
+            group('box',shape);
+            if (el.type==='image') {
+              if (el.imageAssetId) {
+                group('zoom',parent('inspImgZoom'),byId('inspResetCropBtn'));
+                group('filter',find('[data-elf]').parentElement.parentElement);
+              }
+              actions.push(specific);
+            } else if (specific!==common) group('detail',specific);
+          }
+          const stash = node('div');stash.hidden=true;stash.append(...actions);
+          body.replaceChildren(stash);
+        }
+        if (!el) body.replaceChildren();
+        body.append(...groups.values());
+        body.querySelectorAll('input[type=range]').forEach(n=>{
+          paint(n);
+          if(!n.hasAttribute('aria-label')) n.setAttribute('aria-label',n.previousElementSibling?.firstElementChild?.textContent || '값 조절');
+        });
+        body.querySelectorAll('input,select').forEach(n=>{
+          const label=n.previousElementSibling;
+          if(label?.tagName==='LABEL' && n.id) label.htmlFor=n.id;
+        });
+        body.querySelectorAll('[data-swatch]').forEach(b=>b.setAttribute('aria-label',b.dataset.swatch));
+        if (changed || !track.childElementCount || el?.type==='image' || !el) renderTools();
+        mode(); display(); body.scrollTop = scroll;
+      }
+      // One undo step per adjustment. The original handlers still apply values.
+      const changes = new WeakSet();
+      function beforeInput(e) {
+        const n=e.target;
+        if(n.id==='inspFontSize' && (!n.value || !n.validity.valid)) {
+          e.stopPropagation();
+          return;
+        }
+        if (n.type==='range') paint(n);
+        if (n.id==='ckSizeSlider' || n.type==='file' || n.tagName==='SELECT' || changes.has(n)) return;
+        if (!n.matches('input')) return;
+        changes.add(n);AppState.pushHistory();
+      }
+      function afterInput(e) {
+        const n=e.target;
+        changes.delete(n);
+        if(n.id==='ckSizeSlider') changes.delete(byId('inspFontSize'));
+        if (n.id==='inspFontSize' || n.id==='ckSizeSlider') {
+          changes.delete(byId('inspLineHeight')); changes.delete(byId('inspLetterSpacing'));
+        }
+        if(n.type!=='file' && n.tagName!=='SELECT') UIController.renderThumbStrip();
+      }
+      function thumbs() {
+        if (!enabled()) return;
+        more.hidden = AppState.slides.length<=1;
+        const current=strip.children[AppState.currentSlideIndex];
+        if(!current || AppState.view!=='editor')return;
+        const key=AppState.getCurrentSlide()?.id + '/' + AppState.currentSlideIndex;
+        if (lastThumb!==key) {
+          lastThumb=key;
+          requestAnimationFrame(()=>{
+            if(!enabled()||AppState.view!=='editor')return;
+            const n=strip.children[AppState.currentSlideIndex];if(!n)return;
+            const a=n.getBoundingClientRect(),r=strip.getBoundingClientRect();
+            if(a.right>r.right-3)strip.scrollLeft+=a.right-r.right+4;
+            else if(a.left<r.left+3)strip.scrollLeft-=r.left-a.left+4;
+          });
+        }
+      }
+      function fit() {
+        if(enabled() && AppState.view==='editor') CanvasRenderer.fitCanvasToViewport();
+      }
+      const resizer=typeof ResizeObserver==='function'?new ResizeObserver(fit):null;
+      function keyboard() {
+        if(!enabled())return;
+        const v=window.visualViewport;
+        const open = v && v.scale<1.05 && innerHeight-v.height>100;
+        editor.classList.toggle('ck-keyboard',!!open);
+        if (open) {
+          editor.style.setProperty('--ck-height',Math.floor(v.height)+'px');
+          editor.style.setProperty('--ck-key-max',Math.max(90,Math.floor(v.height*.42))+'px');
+          editor.style.top=Math.round(v.offsetTop)+'px';
+        } else {
+          editor.style.removeProperty('--ck-height');editor.style.removeProperty('--ck-key-max');
+          editor.style.removeProperty('top');
+        }
+      }
+      function escape(e){
+        if (e.key!=='Escape' || AppState.view!=='editor' || !byId('modalBackdrop').classList.contains('hidden') ||
+            !backdrop.classList.contains('hidden') || AppState.editingElementId || AppState.croppingElementId) return;
+        if(!pages.hidden) closePages();
+        else if(active){ active='';display() }
+        else if(background) finish();
+        else return;
+        e.preventDefault();e.stopPropagation();
+      }
+      function clearSpace(e) {
+        if(e.target!==byId('canvasScrollArea'))return;
+        if(AppState.editingElementId || AppState.croppingElementId) InteractionEngine.exitEditAndCrop();
+        else if(!pages.hidden) closePages();
+        else if(active) {active='';display()}
+        else finish();
+      }
+      function captureEdit(e) {
+        if(e.target.closest?.('#liveCanvas [contenteditable=true]') && !changes.has(e.target)){
+          AppState.pushHistory(); changes.add(e.target);
+        }
+      }
+      function mount() {
+        if(mq.matches===mounted)return;
+        UIController.closeMobileDrawers();
+        ['rightPanel','leftPanel'].forEach(id=>{
+          const p=byId(id);p.classList.add('hidden');p.classList.remove('is-mobile-open');
+        });
+        mounted=mq.matches; active=''; background=false; context='';lastThumb=null;
+        groups.clear(); closePages();
+        if(mounted){
+          props.querySelector('span').textContent='배경 설정';props.setAttribute('aria-label','배경 설정');
+          tray.hidden=tools.hidden=true;
+          tray.append(body); byId('mobileThumbDock').before(tray,tools,pages);
+          byId('addSlideQuickBtn').after(more); base.append(series);
+          byId('canvasQuickBar').classList.add('hidden');
+          editor.addEventListener('beforeinput',captureEdit,true);
+          body.addEventListener('input',beforeInput,true);
+          body.addEventListener('change',afterInput);
+          byId('canvasScrollArea').addEventListener('click',clearSpace);
+          window.addEventListener('keydown',escape,true);
+          window.visualViewport?.addEventListener('resize',keyboard);
+          window.visualViewport?.addEventListener('scroll',keyboard);
+          resizer?.observe(byId('canvasScrollArea'));
+          keyboard();
+        } else {
+          props.querySelector('span').textContent='속성 편집';props.setAttribute('aria-label','속성 편집');
+          byId('rightPanel').append(body);body.scrollTop=0;
+          [tray,tools,pages,more,series].forEach(n=>n.remove());
+          editor.classList.remove('ck-mode','ck-context','ck-keyboard');
+          ['top','--ck-height','--ck-key-max'].forEach(k=>editor.style.removeProperty(k));
+          editor.removeEventListener('beforeinput',captureEdit,true);
+          body.removeEventListener('input',beforeInput,true);body.removeEventListener('change',afterInput);
+          byId('canvasScrollArea').removeEventListener('click',clearSpace);
+          window.removeEventListener('keydown',escape,true);
+          window.visualViewport?.removeEventListener('resize',keyboard);
+          window.visualViewport?.removeEventListener('scroll',keyboard);
+          resizer?.disconnect();
+        }
+        if(AppState.view==='editor') {
+          UIController.renderInspector(); UIController.renderThumbStrip();
+          CanvasRenderer.syncQuickActionBar(); CanvasRenderer.fitCanvasToViewport();
+        }
+      }
+      function init(){
+        if(mq.addEventListener)mq.addEventListener('change',mount);
+        else mq.addListener(mount);
+        // Reconcile orientation and split-screen changes before canvas sizing.
+        window.addEventListener('resize',mount,true);
+        mount();
+      }
+      return {init,enabled,sync,mode,backgroundTools,thumbs,leave};
+    })();
+
     async function boot() {
       try {
         const intro = document.getElementById('cardkitIntro');
@@ -6643,6 +7120,7 @@
         await IDBStore.init();
         InteractionEngine.init();
         UIController.init();
+        MobileDock.init();
       } catch (err) {
         console.error('Boot error:', err);
         const box = document.getElementById('globalErrorBanner');
