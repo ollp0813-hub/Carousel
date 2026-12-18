@@ -1183,6 +1183,77 @@
       #homeView :is(button,i,.print,svg),#homeView ::after,#studioTabs::before,#ckWriter[open],.modal-anim:not(.hidden),#studioActions:not([hidden]),#studioActions button,#leftPanel.is-mobile-open,#ckPhotoDialog[open],#ckProof[open],#homeView .studio-stack,#cardkitIntro{animation:none!important;transition:none!important}
       #homeView .studio-card:hover .studio-stack{transform:none}
     }
+    /* Account tools are separate from the canvas, templates and export host. */
+    #linkSheet [hidden],#linkBar[hidden]{display:none!important}
+    #studioActions #linkMenu svg{color:#ffad86}
+    #linkMenu small{margin-left:auto;font-size:11px;color:#a8a8b0}
+    #linkBar{margin-top:14px;display:flex;align-items:center;gap:8px;min-height:42px;width:100%;border-radius:13px;padding:8px 13px;background:#1a1a1e;letter-spacing:-.02em;font-size:13px;color:#d7d7db;text-align:left}
+    #linkBar b{font-size:12px;flex:none;font-weight:600;color:#b6b6bd}
+    #linkBar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #linkBar::before,#linkMenu small:not(:empty)::before,body[data-ckcloud] #backToHomeBtn::after{content:'';width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--cloud-dot,#c1c1c8);flex:none}
+    #linkMenu small::before{margin-right:5px}
+    body:not([data-ckcloud]) #linkMenu small::before{display:none}
+    body[data-ckcloud] #backToHomeBtn{position:relative}
+    body[data-ckcloud] #backToHomeBtn::after{position:absolute;right:1px;bottom:6px;box-shadow:0 0 0 2px #161618}
+    body[data-ckcloud=ok]{--cloud-dot:#8fdfb7}
+    body[data-ckcloud=busy]{--cloud-dot:#ffb389}
+    body[data-ckcloud=error]{--cloud-dot:#ff8379}
+    body[data-ckcloud=waiting]{--cloud-dot:#f3ce76}
+    #linkSheet{box-sizing:border-box;color:#f8f8fa;background:#19191d;margin:auto;width:min(480px,94vw);max-height:91vh;max-height:91dvh;padding:0;border-radius:26px;border:1px solid #38383d;box-shadow:0 25px 120px #0009;letter-spacing:-.027em;overscroll-behavior:contain;overflow-y:auto;color-scheme:dark;touch-action:pan-y pinch-zoom}
+    #linkSheet::backdrop{background:#050507b0;backdrop-filter:blur(5px)}
+    html:has(#linkSheet[open]){overflow:hidden}
+    .ls-top,.ls-devices,.ls-row,#linkSheet summary{display:flex;align-items:center}
+    .ls-top{position:sticky;top:0;z-index:2;gap:11px;padding:14px 16px 12px 22px;background:#19191dfc;border-bottom:1px solid #ffffff0c}
+    #linkSheet h2{font-weight:770;letter-spacing:-.045em;font-size:20px}
+    #linkSheet svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px}
+    .ls-emblem,#linkClose{display:grid;place-items:center}
+    .ls-emblem{width:38px;height:38px;border-radius:13px;background:#ffab8020;color:#ffb593}
+    #linkClose{margin-left:auto;width:44px;border-radius:50%;color:#dedee3}
+    .ls-content{padding:16px 22px calc(21px + env(safe-area-inset-bottom))}
+    #linkSheet p,#linkSheet li{font-size:13px;line-height:1.6;color:#b6b6c0;word-break:keep-all;overflow-wrap:anywhere;margin-top:8px;font-weight:460}
+    #linkSheet #linkLead{font-size:14px;color:#dedee3;margin:0 0 15px}
+    #linkSheet b{color:#f6f6f8}
+    #linkSheet a{color:#ffc4a6;text-decoration:underline}
+    #linkSheet details{padding:0 14px;margin-top:10px;border-radius:14px;background:#232328;border:1px solid #323238}
+    #linkSheet details[open]{padding-bottom:15px}
+    #linkSheet summary{min-height:49px;gap:7px;list-style:none;cursor:pointer;font-weight:670;font-size:14px}
+    #linkSheet summary::-webkit-details-marker{display:none}
+    #linkSheet summary::after{content:'';margin-left:auto;border-right:1.6px solid #aaa;border-bottom:1.6px solid #aaa;transform:rotate(45deg);width:8px;height:8px;margin-right:4px}
+    #linkSheet details[open] summary::after{transform:rotate(225deg)}
+    #linkSheet summary span{font-size:12px;color:#ffb793}
+    #linkSheet ol{list-style:decimal;padding-left:19px}
+    #linkSheet label{display:block;font-size:13px;font-weight:650;letter-spacing:-.01em;margin:15px 0 6px}
+    #linkSheet input,#linkSheet textarea{display:block;width:100%;border:1px solid #3b3b42;border-radius:12px;min-height:46px;color:white;padding:11px 13px;font-size:16px;line-height:1.45;background:#101013;scroll-margin-top:115px}
+    #linkSheet input::placeholder{font-size:13px;color:#8f8f99;letter-spacing:-.015em}
+    #linkSheet textarea{margin-top:10px;word-break:break-all}
+    #linkSheet :focus-visible,#linkBar:focus-visible{outline:2px solid #ffb08b;outline-offset:1px}
+    #linkSheet button{font-weight:680;min-height:44px;touch-action:manipulation;transition:opacity .14s}
+    #linkSheet button:disabled{opacity:.52;cursor:wait}
+    #linkSheet button:active{opacity:.72}
+    .ls-primary,.ls-extra,.ls-quiet{width:100%;border-radius:14px;margin-top:12px;letter-spacing:-.025em}
+    .ls-primary{background:#faf9f6;color:#151518;font-size:15px;padding:13px;margin-top:18px}
+    .ls-extra{background:#303037;color:#fff;border:1px solid #414149;font-size:14px;padding:10px 8px}
+    .ls-quiet{color:#babac4;font-size:13px}
+    .ls-summary{padding:15px;background:radial-gradient(ellipse farthest-side at top,#ff9b6522,transparent),#222227;border-radius:17px;text-align:center;overflow-wrap:anywhere}
+    .ls-devices{justify-content:center;gap:8px;margin:5px 0 12px;color:#e0deda}
+    .ls-devices i{width:3px;height:3px;border-radius:9px;background:#f3b895}
+    #linkSheet .ls-devices svg{width:33px;height:30px}
+    #linkSheet .ls-devices .ls-maincloud{width:47px;height:47px;background:#ffb18a;color:#341e13;padding:8px;border-radius:15px;margin:0 4px}
+    .ls-summary strong,.ls-summary span{display:block}
+    .ls-summary span{font-size:12px;margin-top:3px;color:#ababba}
+    #linkFeedback,#linkNotice{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:540;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;background:#2a2a30;scroll-margin-top:85px}
+    #linkFeedback[data-tone=ok]{background:#1e332c;color:#a7e8c8}
+    #linkFeedback[data-tone=error]{background:#3c2528;color:#ffb7b3}
+    #linkNotice,#linkFeedback[data-tone=waiting]{background:#382e23;color:#ffdaad}
+    .ls-row{gap:8px}
+    #linkResolve{padding:8px 0}
+    #linkList{max-height:36dvh;overflow:auto;overscroll-behavior:contain}
+    #linkList button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 2px;font-size:14px;text-align:left;border-top:1px solid #ffffff15;gap:12px}
+    #linkList strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    #linkList small{font-size:12px;color:#babac3;flex:none}
+    @media(max-width:768px){#linkSheet{margin:auto auto 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;max-height:calc(100dvh - env(safe-area-inset-top) - 10px)}.ls-content{padding-inline:18px}.ls-top{padding:10px 14px 10px 18px}}
+    @media(prefers-reduced-motion:no-preference){#linkSheet[open]{animation:ckRise .21s var(--ck-ease)}}
+
   </style>
 </head>
 <body class="bg-base text-zinc-100 antialiased selection:bg-accent/40 selection:text-white">
@@ -1211,6 +1282,7 @@
         <div id="studioMenu">
           <button id="studioToggle" aria-expanded="false" aria-controls="studioActions" aria-label="작업 메뉴"><i></i><i></i></button>
           <div id="studioActions" hidden>
+            <button id="linkMenu" class="ink-action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H6a5 5 0 0 1-1.1-9.88A7.1 7.1 0 0 1 18.5 9 4.5 4.5 0 0 1 18 18h-1M9 14l3-3 3 3m-3-3v10"/></svg>기기 연동<small id="linkMenuState">Supabase</small></button>
             <button data-write class="ink-action"><svg viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M10 14l1-4 8-8 3 3-8 8Z"/></svg>원고로 시작하기</button>
             <button id="openBuilderMobileTabBtn" class="ink-action"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="15" y="3" width="6" height="8" rx="2"/><path d="M15 18h6m-3-3v6"/></svg>슬라이드 직접 조합</button>
             <button id="openProfileCardBtn" class="ink-action"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-8 16-8 16 0"/></svg>내 로고 및 프로필</button>
@@ -1241,6 +1313,7 @@
           </span>
         </button>
       </section>
+      <button id="linkBar" hidden><span id="linkBarText" role="status"></span><b>연동 관리  ›</b></button>
       <section id="recentProjectsSection" class="hidden">
         <h2>이어서 만들기</h2>
         <div id="recentProjectsRow" class="flex gap-3 overflow-x-auto no-scrollbar"></div>
@@ -1869,6 +1942,82 @@
       <button type="button" id="ckProofNext" aria-label="다음 장">›</button>
     </footer>
   </dialog>
+  <dialog id="linkSheet" aria-labelledby="linkTitle">
+    <div class="ls-top">
+      <div class="ls-emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18H6a5 5 0 0 1-1.1-9.88A7.1 7.1 0 0 1 18.5 9 4.5 4.5 0 0 1 18 18h-1M9 14l3-3 3 3m-3-3v10"/></svg></div>
+      <h2 id="linkTitle">기기 연동</h2>
+      <button type="button" id="linkClose" aria-label="닫기" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="ls-content">
+      <p id="linkLead">컴퓨터에서 만든 카드와 사진을 휴대폰에서 이어서 편집하세요.</p>
+      <div class="ls-summary" id="linkSummary" hidden>
+        <div class="ls-devices" aria-hidden="true">
+          <svg viewBox="0 0 36 32"><rect x="4" y="4" width="28" height="19" rx="3"/><path d="M1 27h34"/></svg>
+          <i></i><i></i><i></i>
+          <svg viewBox="0 0 24 24" class="ls-maincloud"><path d="M7 18H6a5 5 0 0 1-1.1-9.88A7.1 7.1 0 0 1 18.5 9 4.5 4.5 0 0 1 18 18h-1"/><path d="m8.5 15.5 2.5 2.6 5-5.2"/></svg>
+          <i></i><i></i><i></i>
+          <svg viewBox="0 0 24 32"><rect x="3" y="1" width="18" height="30" rx="4"/><path d="M10 27h4"/></svg>
+        </div>
+        <strong id="linkAccount"></strong><span id="linkHost"></span>
+      </div>
+      <div id="linkFeedback" role="status" aria-live="polite" hidden></div>
+      <div id="linkNotice" hidden></div>
+      <div id="linkConnected" hidden>
+        <button class="ls-primary" id="linkRun">지금 동기화</button>
+        <button class="ls-extra" id="linkTransfer" hidden>이 기기 작업 복사</button>
+        <p id="linkLocalInfo"></p>
+        <div id="linkResolve" hidden>
+          <p>두 기기에서 프로필을 바꿨어요. 함께 사용할 버전을 선택하세요.</p>
+          <div class="ls-row"><button id="linkLocalBrand" class="ls-extra">이 기기 프로필</button><button id="linkRemoteBrand" class="ls-extra">클라우드 프로필</button></div>
+        </div>
+        <details id="linkShare"><summary>다른 기기 연결하기</summary>
+          <p>다른 기기의 CardKit에서 ‘기기 연동’을 열고, 아래 설정을 Project URL 칸에 붙여 넣으세요. 같은 계정으로 로그인하면 됩니다.</p>
+          <textarea id="linkCode" rows="2" aria-label="연결 설정" readonly></textarea>
+          <button class="ls-extra" id="linkCopy">연결 설정 복사</button>
+          <p>본인 기기로만 보내세요. 프로젝트 주소와 공개 키만 복사합니다. 이메일과 비밀번호는 포함되지 않습니다.</p>
+        </details>
+        <details id="linkLibrary"><summary>계정의 모든 작업 <span id="linkCount"></span></summary>
+          <div id="linkList"></div>
+        </details>
+        <details><summary>저장 범위와 충돌 처리</summary>
+          <p>프로젝트, 배경과 삽입 사진, 투명 로고, 프로필이 연동됩니다. 즐겨찾기와 사용자 폰트 등 개인 설정은 이 브라우저에 남습니다.</p>
+          <p>편집 중인 내용은 다른 기기의 수정으로 교체되지 않습니다. 양쪽에서 바꾸면 홈에서 이 기기의 편집본을 별도 프로젝트로 보관합니다. 삭제는 연결된 기기에 반영되며 여러 작업에서 함께 쓰는 사진을 보호하기 위해 이미지 파일은 비공개 저장소에 남습니다.</p>
+        </details>
+        <button class="ls-quiet" id="linkOut">이 기기에서 로그아웃</button>
+      </div>
+      <details id="linkGuide">
+        <summary>처음 연결하시나요? <span>설정 방법</span></summary>
+        <ol>
+          <li><a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Supabase 대시보드 ↗</a>에서 CardKit 전용 프로젝트를 만드세요.</li>
+          <li><b>SQL Editor → New query</b>에서 아래 설정 SQL을 붙여 넣고 <b>Run</b>을 누르세요. 한 번만 실행하면 됩니다.</li>
+        </ol>
+        <button class="ls-extra" id="linkSQL">설정 SQL 복사</button>
+        <textarea id="linkSQLText" aria-label="설정 SQL" rows="4" readonly hidden></textarea>
+        <ol start="3">
+          <li><b>Authentication → Users → Add user → Create new user</b>에서 본인 이메일과 새 비밀번호를 입력하고 <b>Auto Confirm User</b>를 켜세요. 개인용이라면 신규 가입도 꺼 두세요.</li>
+          <li>프로젝트 상단 <b>Connect</b>에서 Project URL과 Publishable key를 확인하세요. 공개 키는 <b>Settings → API Keys</b>에서도 찾을 수 있어요.</li>
+          <li>아래에 입력하고 로그인하세요. 기존 작업이 있다면 <b>이 기기 작업 복사</b>를 한 번 누르세요.</li>
+          <li>다른 기기에서는 <b>다른 기기 연결하기</b>에 있는 설정과 같은 계정을 사용하세요.</li>
+        </ol>
+      </details>
+      <form id="linkLogin" autocomplete="on">
+        <div id="linkSetup">
+          <label for="linkURL">Project URL</label>
+          <input type="text" id="linkURL" inputmode="url" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="https://….supabase.co 또는 연결 설정 붙여넣기" required>
+          <label for="linkKey">Publishable key</label>
+          <input type="text" id="linkKey" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="sb_publishable_…" required>
+          <p>공개 키만 사용하세요. Secret 키와 service_role 키는 차단합니다.</p>
+        </div>
+        <label for="linkEmail">CardKit 로그인 이메일</label>
+        <input type="email" id="linkEmail" autocomplete="username" autocapitalize="none" placeholder="본인 이메일" required>
+        <label for="linkPassword">비밀번호</label>
+        <input type="password" id="linkPassword" autocomplete="current-password" placeholder="Authentication에서 만든 비밀번호" required>
+        <button class="ls-primary" type="submit" id="linkSubmit">로그인하고 연결</button>
+        <p>이 브라우저에 로그인 상태가 저장됩니다. 로그아웃해도 작업 사본은 남으니 개인 기기에서만 연결하세요.</p>
+      </form>
+    </div>
+  </dialog>
+
   <div id="exportRenderHost"></div>
 
   <!-- ========================================================= -->
@@ -2367,7 +2516,11 @@
           avatarDataUrl: '',
         });
       },
-      saveProfile(p) { this.setJSON(LS_KEYS.PROFILE, p); },
+      saveProfile(p) {
+        if(DeviceSync.active)return DeviceSync.profile(p);
+        this.setJSON(LS_KEYS.PROFILE, p);
+        return true;
+      },
       getStyles() {
         return this.getJSON(LS_KEYS.STYLES, [
           { id: 'st_editorial', name: '트렌드 에디토리얼', fontFamily: 'Wanted Sans', accentColor: '#F5C2D7', bgColor: '#111113' },
@@ -2439,6 +2592,7 @@
       },
 
       async saveAsset(dataUrl, id = uid('img')) {
+        if(DeviceSync.active)return DeviceSync.putAsset(dataUrl,id);
         this.assetCache.set(id, dataUrl);
         if (this.fallbackMode || !this.db) return id;
         return new Promise((resolve) => {
@@ -2485,6 +2639,7 @@
       },
 
       async saveProject(project) {
+        if(DeviceSync.active)return DeviceSync.save(project.id,project);
         const copy = deepClone(project);
         this.memProjects.set(copy.id, copy);
         if (this.fallbackMode || !this.db) return;
@@ -2534,6 +2689,7 @@
       },
 
       async deleteProject(id) {
+        if(DeviceSync.active)return DeviceSync.save(id,null);
         this.memProjects.delete(id);
         if (this.fallbackMode || !this.db) return;
         return new Promise((resolve) => {
@@ -3803,9 +3959,9 @@
           const id = this.defaultId();
           if (id) this.setImage(el,id);
         });
-        action('inspLogoRemember', () => {
+        action('inspLogoRemember', async () => {
           AppState.brandProfile.logoAssetId = el.imageAssetId;
-          PrefsStore.saveProfile(AppState.brandProfile);
+          if(!await PrefsStore.saveProfile(AppState.brandProfile))return;
           UIController.renderInspector();
           showToast('새 템플릿에 쓸 기본 로고로 저장했습니다.', 'success');
         });
@@ -4393,7 +4549,7 @@
             inner.style.overflowWrap = 'break-word';
             // Preserve editorial line breaks when changing the text scale.
             if (el.content?.includes('\n') && !el.content.includes('<')) inner.style.whiteSpace = 'pre-line';
-            inner.innerHTML = el.content || '';
+            inner.innerHTML = DeviceSync.rich(el.content);
             if (interactive && AppState.editingElementId === el.id) {
               inner.contentEditable = 'true';
             }
@@ -5744,7 +5900,7 @@
           canvas = await window.html2canvas(temp,{
             scale,width:dims.w,height:dims.h,backgroundColor:slide.bgColor || '#0E0E0E',
             useCORS:true,allowTaint:false,logging:false,
-            ignoreElements: n => ['homeView','editorView','modalBackdrop','ckPhotoDialog','ckProof','toastContainer'].includes(n.id),
+            ignoreElements: n => ['homeView','editorView','modalBackdrop','ckPhotoDialog','ckProof','linkSheet','toastContainer'].includes(n.id),
             onclone: async (doc, root) => {
               root.getBoundingClientRect();
               if (doc.fonts) await doc.fonts.ready;
@@ -6216,6 +6372,7 @@
         const restoreAt = this.shelfOffset == null ? this.savedScroll : document.querySelector('.studio-library').getBoundingClientRect().top + window.scrollY - this.shelfOffset;
         window.scrollTo(0, restoreAt || 0);
         this.renderRecentProjects(pendingSave);
+        DeviceSync.home();
         FXEngine.enter(document.querySelector('#homeView main'));
       },
 
@@ -6334,13 +6491,17 @@
           open.innerHTML='<strong></strong><small></small>';
           open.firstChild.textContent=proj.title;
           open.lastChild.textContent=proj.slides.length+'장 · '+ratio;
-          open.onclick=()=>this.openProject(proj);
+          open.onclick=async()=>{
+            const current=DeviceSync.active?await IDBStore.getProject(proj.id):proj;
+            if(current)await this.openProject(current);
+            else this.renderRecentProjects();
+          };
           const del=document.createElement('button');
           del.className='studio-delete';
           del.setAttribute('aria-label',proj.title+' 삭제');
           del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-5 4v6m4-6v6"/></svg>';
           del.onclick=async()=>{
-            if (!confirm('‘'+proj.title+'’ 프로젝트를 삭제할까요?')) return;
+            if (!confirm('‘'+proj.title+'’ 프로젝트를 삭제할까요? '+DeviceSync.deleteMessage())) return;
             await IDBStore.deleteProject(proj.id);
             this.renderRecentProjects();
             showToast('프로젝트가 삭제되었습니다.');
@@ -7414,12 +7575,15 @@
           try {
             const parsed = JSON.parse(await file.text());
             if (!parsed.project?.slides) throw new Error('Invalid JSON');
-            if (parsed.assets) {
+            parsed.project.id = uid('proj');
+            DeviceSync.checkDoc(parsed.project,parsed.project.id);
+            if(DeviceSync.active) {
+              await DeviceSync.copyAssets(parsed.project,id=>parsed.assets?.[id]);
+            } else if (parsed.assets) {
               for (const [id, dataUrl] of Object.entries(parsed.assets)) {
                 await IDBStore.saveAsset(dataUrl, id);
               }
             }
-            parsed.project.id = uid('proj');
             await IDBStore.saveProject(parsed.project);
             await this.openProject(parsed.project);
             showToast('백업 프로젝트를 불러왔습니다.', 'success');
@@ -7748,7 +7912,7 @@
             logoText: document.getElementById('profLogoInput').value.trim() || '내 로고',
             avatarDataUrl: this.tempProfileAvatar || '',
           };
-          PrefsStore.saveProfile(AppState.brandProfile);
+          if(!await PrefsStore.saveProfile(AppState.brandProfile))return;
           this.syncHomeProfileUI();
           if (AppState.view === 'editor') this.refreshEditor();
           else this.renderHomeCatalog();
@@ -8546,6 +8710,731 @@
       return {init,open,pick,sync,active:()=>dialog.open||proof.open};
     })();
 
+    const SETUP_SQL = "-- CardKit • 개인 프로젝트 / 사진 동기화\n-- 새 Supabase 프로젝트의 SQL Editor에서 전체 실행하세요.\n-- 이 스크립트는 사용자 계정과 비밀번호를 만들지 않습니다.\nbegin;\n\ncreate table if not exists public.cardkit_documents_v1 (\n  user_id uuid not null references auth.users(id) on delete cascade,\n  doc_id text not null check (doc_id ~ '^[a-zA-Z0-9_-]{1,150}$'),\n  revision uuid not null,\n  removed boolean not null default false,\n  packet jsonb,\n  primary key (user_id, doc_id),\n  constraint cardkit_document_body check (\n    (removed and packet is null) or\n    (not removed and packet is not null and jsonb_typeof(packet) = 'object')\n  )\n);\nalter table public.cardkit_documents_v1 enable row level security;\nrevoke all on public.cardkit_documents_v1 from public, anon, authenticated;\ngrant select, insert, update on public.cardkit_documents_v1 to authenticated;\n\ndrop policy if exists \"ck_v1_read_own\" on public.cardkit_documents_v1;\ncreate policy \"ck_v1_read_own\" on public.cardkit_documents_v1\n  for select to authenticated using (user_id = (select auth.uid()));\ndrop policy if exists \"ck_v1_add_own\" on public.cardkit_documents_v1;\ncreate policy \"ck_v1_add_own\" on public.cardkit_documents_v1\n  for insert to authenticated with check (user_id = (select auth.uid()));\ndrop policy if exists \"ck_v1_edit_own\" on public.cardkit_documents_v1;\ncreate policy \"ck_v1_edit_own\" on public.cardkit_documents_v1\n  for update to authenticated using (user_id = (select auth.uid()))\n  with check (user_id = (select auth.uid()));\n\n-- Images are immutable. A photo reused by several slides has only one path.\ninsert into storage.buckets (id, name, public)\n  values ('cardkit-media-v1', 'cardkit-media-v1', false)\n  on conflict (id) do nothing;\ndo $$\nbegin\n  if exists (select 1 from storage.buckets where id='cardkit-media-v1' and public)\n    then raise exception 'CardKit requires a private bucket (cardkit-media-v1).';\n  end if;\nend; $$;\ndrop policy if exists \"ck_v1_read_media\" on storage.objects;\ncreate policy \"ck_v1_read_media\" on storage.objects for select to authenticated\n  using (bucket_id = 'cardkit-media-v1'\n         and (storage.foldername(name))[1] = (select auth.uid()::text));\ndrop policy if exists \"ck_v1_add_media\" on storage.objects;\ncreate policy \"ck_v1_add_media\" on storage.objects for insert to authenticated\n  with check (bucket_id = 'cardkit-media-v1'\n              and (storage.foldername(name))[1] = (select auth.uid()::text)\n              and name ~ '^[0-9a-f-]{36}/[0-9a-f]{64}[.]bin$');\n\nnotify pgrst, 'reload schema';\ncommit;\n";
+    // The legacy database always stays on this device. Account workspaces use
+    // their own stores, including an atomic edit journal for interrupted uploads.
+    const DeviceSync = (() => {
+      const CONFIG='ck:workspace:1', TABLE='cardkit_documents_v1', BUCKET='cardkit-media-v1', BRAND='ck_profile_v1';
+      const el=id=>document.getElementById(id);
+      const idOk=id=>typeof id==='string' && /^[a-zA-Z0-9_-]{1,150}$/.test(id) && !(id in Object.prototype);
+      const uuid=()=>crypto.randomUUID();
+      const activeDoc=id=>AppState.view==='editor' && (id===AppState.projectId || id===BRAND);
+      let account=null, legacy=null, client=null, clientURL='', currentKey='', db=null;
+      let pending=null, timer=0, again=false, writes=0, lockUI=false, sessionMissing=false, switching=false;
+      let profileChoice='', needsChoice=false, dirtyView=false, lastSync=0, fault='', saveFailure='';
+      let moveCount=0, profileAvailable=false, ready=false, moved=0;
+      let sdkPromise;
+      const readSetting=()=>PrefsStore.getJSON(CONFIG,null);
+      const fail=message=>{throw new Error(message)};
+      function validConfig(url,key) {
+        url=String(url||'').trim().replace(/\/+$/,'').toLowerCase();
+        key=String(key||'').trim();
+        if(!/^https:\/\/[a-z0-9]{12,40}\.supabase\.co$/.test(url)) fail('프로젝트 주소를 확인하세요. https://로 시작하고 .supabase.co로 끝나는 Project URL을 입력해 주세요.');
+        let anon=false;
+        if(key.startsWith('eyJ')){
+          try{
+            const part=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+            anon=part.role==='anon' && (!part.ref || url==='https://'+part.ref+'.supabase.co');
+          }catch{}
+        }
+        if(!anon && !/^sb_publishable_[a-zA-Z0-9_-]{10,}$/.test(key))
+          fail('Publishable key를 확인하세요. Secret 키, service_role 및 사용자 토큰은 사용할 수 없어요.');
+        return {url,key};
+      }
+      function sameWorkspace() {
+        const saved=readSetting();
+        return !!(account && saved?.id===account.id && saved?.url===account.url);
+      }
+      function status(tone,msg) {
+        const out=el('linkFeedback');
+        out.hidden=!msg;out.dataset.tone=tone;out.textContent=msg;
+        el('linkBar').hidden=!account;
+        if(account) {
+          document.body.dataset.ckcloud=tone;
+          const label=({busy:'동기화 중',ok:'연동됨',waiting:'대기 중',error:'확인 필요'})[tone];
+          el('linkMenuState').textContent=label;
+          el('linkBarText').textContent=tone==='error'?'연동 확인 필요 · '+msg:msg;
+          el('backToHomeBtn').title='홈으로 · '+msg;
+        }
+      }
+      function inform(msg){
+        el('linkNotice').textContent=msg;
+        el('linkNotice').hidden=!msg;
+      }
+      const read=(source,store,key)=>new Promise((resolve,reject)=>{
+        const s=source.transaction(store).objectStore(store);
+        const req=key===undefined?s.getAll():s.get(key);
+        req.onsuccess=()=>resolve(req.result);
+        req.onerror=()=>reject(req.error);
+      });
+      const meta=id=>read(db,'journal',id);
+      const signature=m=>JSON.stringify([m?.base||null,m?.change||null]);
+      function transact(stores,work) {
+        return new Promise((resolve,reject)=>{
+          const tx=db.transaction(stores,'readwrite');
+          let result=true,err;
+          const set=v=>result=v;
+          tx.oncomplete=()=>resolve(result);
+          tx.onabort=()=>reject(err||tx.error||Error('저장 공간을 확인해 주세요.'));
+          const guard=fn=>{try{fn()}catch(e){err=e;tx.abort()}};
+          guard(()=>work(tx,set,guard));
+        });
+      }
+      function update(id,fn) {
+        return transact(['journal','projects'],(tx,set,guard)=>{
+          const j=tx.objectStore('journal'),p=tx.objectStore('projects');
+          const req=j.get(id);
+          req.onsuccess=()=>guard(()=>set(fn(req.result||{id,base:null},j,p)!==false));
+        });
+      }
+      function record(p,j,m,doc) {
+        if(m.id===BRAND) m.profile=doc;
+        else if(doc) p.put(doc);
+        else p.delete(m.id);
+        j.put(m);
+      }
+      async function activate(cfg) {
+        if(!window.indexedDB || !crypto?.subtle || !crypto.randomUUID) fail('연동은 HTTPS에서 브라우저 저장 공간을 허용하고 사용해 주세요.');
+        const clean=validConfig(cfg.url,cfg.key);
+        if(!/^[a-f0-9-]{36}$/i.test(cfg.id)) fail('로그인 정보를 확인하세요.');
+        const name='CardKitCloud1_'+new URL(clean.url).hostname+'_'+cfg.id;
+        const workspace=await new Promise((resolve,reject)=>{
+          const request=indexedDB.open(name,1);
+          request.onupgradeneeded=()=>{
+            for(const s of ['projects','assets','journal']) request.result.createObjectStore(s,{keyPath:'id'});
+          };
+          request.onsuccess=()=>resolve(request.result);
+          request.onerror=()=>reject(request.error);
+        });
+        const brand=(await read(workspace,'journal',BRAND))?.profile;
+        localStorage.setItem(CONFIG,JSON.stringify(cfg));
+        account=cfg;db=workspace;
+        IDBStore.db=db;IDBStore.assetCache.clear();IDBStore.memProjects.clear();IDBStore.fallbackMode=false;
+        AppState.brandProfile=brand || {handle:'my_account',name:'프로필 이름',logoText:'내 로고',avatarDataUrl:'',logoAssetId:null};
+        if(brand?.logoAssetId) await IDBStore.getAsset(brand.logoAssetId);
+        status('waiting','연동 준비 중');
+      }
+      async function save(id,doc,onlyNew=false) {
+        if(!idOk(id))fail('작업 ID를 확인해 주세요.');
+        writes++;
+        try {
+          const change=uuid();
+          const wrote=await update(id,(m,j,p)=>{
+            if(onlyNew&&(m.change||m.base))return false;
+            record(p,j,{...m,change,removed:!doc},doc);
+          });
+          if(wrote){
+            if(doc && id!==BRAND) IDBStore.memProjects.set(id,doc);
+            if(!doc) IDBStore.memProjects.delete(id);
+            saveFailure='';
+            if(!onlyNew) {
+              status('waiting','기기에 저장됨 · 동기화 대기');
+              queue(1350);
+            }
+          }
+          return wrote;
+        }catch(e){
+          saveFailure='기기에 저장하지 못했어요. 저장 공간을 확인하고 JSON으로 백업해 주세요.';
+          status('error',saveFailure);showToast(saveFailure,'error');
+          throw e;
+        }finally{writes--}
+      }
+      // During bulk transfers only keep the displayed assets in JS memory.
+      const getRaw=async id=>IDBStore.assetCache.get(id)||(await read(db,'assets',id))?.dataUrl;
+      async function putAsset(dataUrl,id,cache=true) {
+        await transact(['assets'],tx=>tx.objectStore('assets').put({id,dataUrl,createdAt:Date.now()}));
+        if(cache)IDBStore.assetCache.set(id,dataUrl);
+        return id;
+      }
+      const imgData=s=>typeof s==='string' && /^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/]+=*$/i.test(s);
+      function refs(doc,fn) {
+        if(!doc) return;
+        if(doc.logoAssetId) fn(doc,'logoAssetId');
+        for(const slide of doc.slides||[]) {
+          if(slide.bgImageId)fn(slide,'bgImageId');
+          for(const layer of slide.elements||[]) if(layer.imageAssetId)fn(layer,'imageAssetId');
+        }
+      }
+      function assetIds(doc){
+        const all=new Set();
+        refs(doc,(obj,k)=>{if(!idOk(obj[k]))fail('이미지 ID가 올바르지 않아요.');all.add(obj[k])});
+        return [...all];
+      }
+      // Rebuild imported rich text from a small set of formatting nodes. Never
+      // attach foreign event handlers, links, embedded forms, or remote styles.
+      function rich(input) {
+        if(typeof input!=='string')return '';
+        if(!input.includes('<'))return input;
+        const t=document.createElement('template'), safe=document.createElement('div');
+        t.innerHTML=input;
+        const walk=(from,to)=>{
+          for(const n of from.childNodes){
+            if(n.nodeType===3){to.append(document.createTextNode(n.data));continue}
+            if(n.nodeType!==1)continue;
+            if(!['B','STRONG','I','EM','U','S','SPAN','DIV','P','BR','MARK','SUB','SUP','FONT'].includes(n.tagName)){
+              to.append(document.createTextNode(n.textContent||''));continue;
+            }
+            const a=document.createElement(n.tagName.toLowerCase());
+            if(n.tagName==='MARK')a.className='rt-hl';
+            for(const prop of ['color','fontSize','fontStyle','fontWeight','textDecoration','textDecorationThickness','textUnderlineOffset','backgroundColor','letterSpacing','textAlign','whiteSpace']){
+              const v=n.style?.[prop];
+              if(v&&!/url|var\(|expression|\\/i.test(v))a.style[prop]=v;
+            }
+            walk(n,a);to.append(a);
+          }
+        };
+        walk(t.content,safe);return safe.innerHTML;
+      }
+      function checkDoc(doc,id) {
+        if(!doc||!idOk(id))fail('프로젝트 형식을 확인해 주세요.');
+        if(id===BRAND) {
+          if(doc.avatarDataUrl&&!imgData(doc.avatarDataUrl))fail('프로필 이미지 형식이 올바르지 않아요.');
+          for(const k of ['name','handle','logoText']) doc[k]=String(doc[k]||'');
+          delete doc.slides;
+        }else{
+          if(!Array.isArray(doc.slides)||!doc.slides.length||!['4:5','1:1','9:16'].includes(doc.aspectRatio)) fail('지원하지 않는 카드 형식입니다.');
+          doc.id=id;doc.title=String(doc.title||'제목 없음');
+          for(const s of doc.slides){
+            if(!Array.isArray(s.elements)||!idOk(s.id))fail('슬라이드 형식이 올바르지 않아요.');
+            for(const e of s.elements){
+              if(!idOk(e.id))fail('요소 형식이 올바르지 않아요.');
+              if(e.type==='text'||e.type==='badge')e.content=rich(e.content);
+              for(const obj of [e.style,e.imgTransform,e.imgFilter,e.layoutBase]) {
+                if(!obj)continue;
+                for(const v of Object.values(obj)){
+                  if(typeof v==='string'&&(/["<>]|url\s*\(|javascript:|\\/i.test(v)))fail('안전하지 않은 스타일이 포함되어 있어요.');
+                }
+              }
+            }
+          }
+        }
+        assetIds(doc);
+        return doc;
+      }
+      async function copyAssets(doc,source) {
+        const replacements=new Map();
+        for(const id of assetIds(doc)){
+          const url=await source(id);
+          if(!imgData(url))fail('원본 사진을 찾지 못했어요. 원본 기기에서 사진을 확인해 주세요.');
+          const old=await getRaw(id);
+          const key=old&&old!==url?uid('img'):id;
+          if(old!==url)await putAsset(url,key,false);
+          replacements.set(id,key);
+        }
+        refs(doc,(obj,k)=>obj[k]=replacements.get(obj[k]));
+        return doc;
+      }
+      async function readLegacy() {
+        const rows=legacy?await read(legacy,'projects'):[];
+        const profile=PrefsStore.getJSON(LS_KEYS.PROFILE,null);
+        const known=new Set((await read(db,'journal')).map(m=>m.id));
+        return {rows:rows.filter(p=>!known.has(p.id)),profile:known.has(BRAND)?null:profile};
+      }
+      async function importLegacy() {
+        if(!sameWorkspace()||!legacy)return;
+        if(!navigator.onLine)fail('기존 작업을 복사하려면 먼저 인터넷에 연결해 주세요.');
+        await sync(true);
+        if(fault||sessionMissing)return;
+        const {rows,profile}=await readLegacy();
+        if(!rows.length&&!profile){inform('이미 복사한 작업은 다시 올리지 않아요.');return}
+        if(!confirm('이 브라우저의 작업 '+rows.length+'개'+(profile?'와 프로필':'')+'를 '+account.email+' 계정에 복사할까요? 원본은 유지됩니다.'))return;
+        const get=async id=>(await read(legacy,'assets',id))?.dataUrl;
+        moved=0;
+        for(const item of rows) {
+          status('busy','기존 작업 복사 중 · '+(moved+1)+' / '+rows.length);
+          const doc=await copyAssets(checkDoc(item,item.id),get);
+          if(await save(doc.id,doc,true))moved++;
+        }
+        if(profile) {
+          const doc=await copyAssets(checkDoc(profile,BRAND),get);
+          if(await save(BRAND,doc,true)){
+            if(doc.logoAssetId)await IDBStore.getAsset(doc.logoAssetId);
+            AppState.brandProfile=doc;
+          }
+        }
+        dirtyView=true;
+        inform('작업 '+moved+'개'+(profile?'와 프로필':'')+'를 복사했어요. 이 기기의 원본은 그대로 두었습니다.');
+        await sync(true);
+      }
+      // Only a signed-in public client may access the caller's RLS-protected rows.
+      function sdk() {
+        if(window.supabase?.createClient)return Promise.resolve(window.supabase);
+        if(!sdkPromise)sdkPromise=new Promise((resolve,reject)=>{
+          const s=document.createElement('script');
+          const timeout=setTimeout(()=>stop(),16000);
+          function stop(){
+            clearTimeout(timeout);s.remove();sdkPromise=null;
+            reject(Error('Supabase를 불러오지 못했어요. 인터넷 연결과 CDN 접근을 확인하세요.'));
+          }
+          s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+          s.async=true;s.referrerPolicy='no-referrer';
+          s.onerror=stop;
+          s.onload=()=>{clearTimeout(timeout);window.supabase?.createClient?resolve(window.supabase):stop()};
+          document.head.append(s);
+        });
+        return sdkPromise;
+      }
+      const sessionKey=url=>'cardkit-auth-'+new URL(url).hostname;
+      async function connect(cfg) {
+        const {url,key}=validConfig(cfg.url,cfg.key);
+        if(client&&clientURL===url&&currentKey===key)return client;
+        const api=await sdk();
+        client?.auth.stopAutoRefresh?.();
+        client=api.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:sessionKey(url)},global:{
+          fetch:async (input,options={})=>{
+            const controller=new AbortController();
+            const timer=setTimeout(()=>controller.abort(),60000);
+            const abort=()=>controller.abort();
+            options.signal?.addEventListener('abort',abort,{once:true});
+            try{return await fetch(input,{...options,signal:controller.signal})}
+            finally{clearTimeout(timer);options.signal?.removeEventListener('abort',abort)}
+          }
+        }});
+        clientURL=url;currentKey=key;
+        return client;
+      }
+      function result(r) {
+        if(r.error)throw r.error;
+        return r.data;
+      }
+      async function authenticate() {
+        if(!sameWorkspace())fail('다른 탭에서 계정이 바뀌었어요. 새로고침해 주세요.');
+        const api=await connect(account);
+        const session=result(await api.auth.getSession())?.session;
+        if(!session || session.user.id!==account.id) {
+          sessionMissing=true;
+          fail('이 작업 공간의 계정으로 다시 로그인해 주세요.');
+        }
+        sessionMissing=false;
+      }
+      const media=()=>client.storage.from(BUCKET);
+      const pathFor=hash=>account.id+'/'+hash+'.bin';
+      async function digest(bytes) {
+        return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+      }
+      async function binary(url) {
+        if(!imgData(url))fail('저장된 사진을 읽을 수 없어요. 사진을 다시 넣고 동기화하세요.');
+        const index=url.indexOf(','),mime=url.slice(5,url.indexOf(';'));
+        const raw=atob(url.slice(index+1));
+        const bytes=new Uint8Array(raw.length);
+        for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+        return {mime,bytes,hash:await digest(bytes)};
+      }
+      async function download(ref) {
+        if(!ref||!/^[0-9a-f]{64}$/.test(ref.hash)||!/^image\/[a-z0-9.+-]+$/i.test(ref.mime))fail('사진 정보가 손상되었습니다.');
+        const b=result(await media().download(pathFor(ref.hash)));
+        const bytes=await b.arrayBuffer();
+        if(await digest(bytes)!==ref.hash)fail('사진이 온전히 내려오지 않았어요. 동기화를 다시 시도하세요.');
+        return new Promise((resolve,reject)=>{
+          const r=new FileReader();
+          r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);
+          r.readAsDataURL(new Blob([bytes],{type:ref.mime}));
+        });
+      }
+      async function upload(url) {
+        const {mime,bytes,hash}=await binary(url);
+        const file={hash,mime};
+        const {error}=await media().upload(pathFor(hash),new Blob([bytes],{type:'application/octet-stream'}),{contentType:'application/octet-stream',upsert:false});
+        if(error) {
+          if(!(String(error.statusCode||error.status)==='409'||/duplicate|already exists/i.test([error.error,error.code,error.message].join(' '))))throw error;
+          // Retry after a lost acknowledgement: never overwrite an existing file.
+          await download(file);
+        }
+        return file;
+      }
+      async function preparePacket(doc,m) {
+        const files={};
+        for(const id of assetIds(doc)) {
+          // Every replacement in the editor has a new immutable asset id.
+          files[id]=m.files?.[id]||await upload(await getRaw(id));
+        }
+        if(m.id===BRAND && doc.avatarDataUrl){
+          const data=doc.avatarDataUrl;
+          files.avatar=await upload(data);doc.avatarDataUrl='';
+        }
+        return {format:1,doc,files};
+      }
+      async function receive(packet,id) {
+        if(packet?.format!==1||!packet.files)fail('알 수 없는 작업 형식입니다. 두 기기에서 같은 버전의 CardKit을 열어 주세요.');
+        const doc=checkDoc(packet.doc,id), files={};
+        const replacements=new Map();
+        for(const key of assetIds(doc)) {
+          const ref=packet.files[key];
+          let target=key;
+          const old=await getRaw(key);
+          const matches=old && (await binary(old)).hash===ref?.hash;
+          if(!matches) {
+            const url=await download(ref);
+            if(old)target=uid('img');
+            await putAsset(url,target,false);
+          }
+          files[target]=ref;replacements.set(key,target);
+        }
+        refs(doc,(obj,k)=>obj[k]=replacements.get(obj[k]));
+        if(id===BRAND&&packet.files.avatar)doc.avatarDataUrl=await download(packet.files.avatar);
+        return {doc,files};
+      }
+      const table=()=>client.from(TABLE);
+      async function indexRows() {
+        const rows=new Map();
+        let after='';
+        for(;;) {
+          let q=table().select('doc_id,revision,removed').eq('user_id',account.id).order('doc_id',{ascending:true}).limit(100);
+          if(after)q=q.gt('doc_id',after);
+          const page=result(await q);
+          if(!page.length)break;
+          for(const r of page) {
+            if(!idOk(r.doc_id)||rows.has(r.doc_id))fail('서버의 작업 목록을 읽을 수 없어요.');
+            rows.set(r.doc_id,r);
+          }
+          after=page[page.length-1].doc_id;
+          if(page.length<100)break;
+        }
+        return rows;
+      }
+      async function confirmSent(m,files) {
+        await update(m.id,(now,j)=>{
+          if(now.base!==m.base)return false;
+          now.base=m.change;
+          if(now.change===m.change)now.change=null;
+          else again=true;
+          if(files)now.files=files;
+          j.put(now);
+        });
+      }
+      async function send(m) {
+        const doc=m.removed?null:(m.id===BRAND?deepClone(m.profile):await read(db,'projects',m.id));
+        if(!m.removed&&!doc)fail('이 기기의 작업을 읽을 수 없어요.');
+        if(signature(m)!==signature(await meta(m.id))){again=true;return}
+        const packet=doc?await preparePacket(doc,m):null;
+        if(!sameWorkspace())return;
+        const patch={revision:m.change,removed:!!m.removed,packet};
+        // Conditional revision match prevents a stale browser from winning a race.
+        const write=m.base?table().update(patch).eq('user_id',account.id).eq('doc_id',m.id).eq('revision',m.base):
+          table().insert({...patch,user_id:account.id,doc_id:m.id});
+        const res=await write.select('revision');
+        if(res.error?.code==='23505' || (!res.error&&!res.data?.length)){again=true;return}
+        result(res);await confirmSent(m,packet?.files||{});
+      }
+      async function pull(m,r) {
+        const id=r.doc_id;
+        if(activeDoc(id)|| (id===BRAND&&!el('profileModal').classList.contains('hidden')))return false;
+        const conflicting=!!m?.change;
+        if(conflicting && id===BRAND) {
+          if(!profileChoice){needsChoice=true;return false}
+          if(profileChoice==='local') {
+            await update(id,(now,j)=>{
+              if(signature(now)!==signature(m))return false;
+              j.put({...now,base:r.revision});
+            });
+            profileChoice='';again=true;return true;
+          }
+          profileChoice='';
+        }
+        let doc=null,files={};
+        if(!r.removed) {
+          const row=result(await table().select('packet,revision').eq('user_id',account.id).eq('doc_id',id).eq('revision',r.revision).maybeSingle());
+          if(!row){again=true;return true}
+          ({doc,files}=await receive(row.packet,id));
+        }
+        if(!sameWorkspace() || activeDoc(id) || (id===BRAND&&!el('profileModal').classList.contains('hidden')))return false;
+        const alternate=conflicting&&!m.removed&&id!==BRAND?await read(db,'projects',id):null;
+        const done=await update(id,(now,j,p)=>{
+          if(activeDoc(id)||signature(now)!==signature(m))return false;
+          // Preserve diverging edits and install the remote revision atomically.
+          if(alternate){
+            alternate.id=uid('proj');
+            alternate.title=String(alternate.title||'새 작업')+' (이 기기 수정본)';
+            alternate.updatedAt=Date.now();
+            record(p,j,{id:alternate.id,base:null,change:uuid(),removed:false,files:now.files},alternate);
+          }
+          record(p,j,{id,base:r.revision,change:null,removed:r.removed,files},doc);
+        });
+        if(!done){again=true;return true}
+        IDBStore.memProjects.delete(id);
+        if(alternate) {
+          again=true;
+          inform('두 기기의 수정이 겹쳤어요. 이 기기의 작업은 ‘'+alternate.title+'’으로 따로 저장했습니다.');
+          showToast('양쪽 작업을 각각 보관했어요.');
+        }else if(conflicting&&m.removed&&!r.removed)inform('삭제 전에 다른 기기에서 수정한 작업을 복원했어요.');
+        if(id===BRAND&&doc){
+          if(doc.logoAssetId)await IDBStore.getAsset(doc.logoAssetId);
+          AppState.brandProfile=doc;
+        }
+        dirtyView=true;return true;
+      }
+      async function runOnce() {
+        again=false;needsChoice=false;
+        await authenticate();
+        const remote=await indexRows(),local=new Map((await read(db,'journal')).map(m=>[m.id,m]));
+        const work=new Set([...local.keys(),...remote.keys()]);
+        let deferred=false,problem=null;
+        for(const id of work) {
+          if(!sameWorkspace())break;
+          const m=local.get(id),r=remote.get(id);
+          try{
+            if(m?.base&&!r) {
+              fail('서버에서 기존 기록을 찾을 수 없어 동기화를 멈췄어요. 연결한 프로젝트와 접근 권한을 확인하세요.');
+            }
+            if(m?.change&&r?.revision===m.change)await confirmSent(m,null);
+            else if(r&&m?.base!==r.revision){if(!await pull(m,r))deferred=true}
+            else if(m?.change)await send(m);
+          }catch(e){problem=problem||e;if(!navigator.onLine||e.status===401||/fetch/i.test(e.message))break}
+        }
+        if(problem)throw problem;
+        return deferred;
+      }
+      function queue(delay=750) {
+        if(!account || switching || !ready)return;
+        clearTimeout(timer);
+        timer=setTimeout(()=>sync(),delay);
+      }
+      async function run() {
+        if(!account||switching)return;
+        if(!navigator.onLine){status('waiting','오프라인 · 연결되면 다시 동기화해요');return}
+        fault='';
+        try{
+          status('busy','동기화 중…');
+          let deferred=false;
+          for(let pass=0;pass<3;pass++){
+            deferred=await runOnce();
+            if(!again)break;
+          }
+          if(saveFailure)fail(saveFailure);
+          if(needsChoice)status('waiting','두 기기에서 프로필을 수정했어요.');
+          else if(deferred)status('waiting','다른 기기의 변경 사항이 있어요. 홈에서 확인하세요.');
+          else if(writes||again||(await read(db,'journal')).some(m=>m.change)){
+            status('waiting','변경 내용 전송 대기 중');queue(2000);
+          }else {
+            lastSync=Date.now();
+            status('ok','동기화 완료 · '+new Date(lastSync).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}));
+          }
+        }catch(e){
+          fault=message(e);
+          status('error',fault);
+        }finally{
+          await refresh();
+        }
+      }
+      async function sync(manual=false) {
+        if(!account||switching)return;
+        if(pending) {
+          if(!manual){again=true;return pending}
+          await pending;
+        }
+        if(pending)return pending;
+        clearTimeout(timer);
+        pending=run().catch(e=>{fault=message(e);status('error',fault)}).finally(()=>{pending=null});
+        return pending;
+      }
+      function message(e) {
+        const code=e?.code||'',raw=String(e?.message||'');
+        if(!navigator.onLine||/fetch|network|timeout|aborted/i.test(raw))return '인터넷 연결 또는 프로젝트 주소를 확인하고 다시 시도하세요.';
+        if(code==='invalid_credentials'||/invalid login/i.test(raw))return '로그인 이메일과 비밀번호를 확인하세요. Supabase 프로젝트에 등록한 사용자를 입력해야 합니다.';
+        if(/email not confirmed/i.test(raw))return '이메일 인증이 필요합니다. Supabase에서 사용자의 인증 상태를 확인하세요.';
+        if(/api key|invalid key/i.test(raw))return 'Project URL과 공개 키가 같은 프로젝트의 값인지 확인하세요.';
+        if(['PGRST205','42P01','42501'].includes(code)||/schema cache|bucket not found|row.level security|permission denied/i.test(raw))return 'Supabase의 SQL Editor에서 설정 SQL을 실행했는지 확인하세요. 테이블과 비공개 버킷에 접근할 수 있어야 해요.';
+        if(code==='PGRST301'||(account&&(/jwt|refresh token/i.test(raw)||e?.status===401))) {
+          sessionMissing=true;return '로그인이 만료되었어요. 같은 계정으로 다시 로그인하세요.';
+        }
+        if(e?.name==='QuotaExceededError')return '브라우저 저장 공간이 부족해요. 작업을 백업하고 저장 공간을 확인하세요.';
+        if(e?.status===429)return '요청이 많아요. 잠시 뒤 다시 시도하세요.';
+        if(e?.name==='Error'&&/[가-힣]/.test(raw))return raw;
+        return '연결을 완료하지 못했어요. 프로젝트 설정과 저장 용량을 확인하세요.'+(/^[a-z0-9_]{1,20}$/i.test(code)?' ('+code+')':'');
+      }
+      function syncForm() {
+        const on=!!account;
+        el('linkLead').hidden=on;
+        el('linkSummary').hidden=el('linkConnected').hidden=!on;
+        el('linkSetup').hidden=on;
+        el('linkLogin').hidden=on&&!sessionMissing;
+        el('linkGuide').hidden=on&&!fault;
+        el('linkResolve').hidden=!needsChoice;
+        if(on){
+          el('linkRun').hidden=sessionMissing;
+          el('linkAccount').textContent=account.email;
+          el('linkHost').textContent=new URL(account.url).hostname;
+          el('linkURL').value=account.url;el('linkKey').value=account.key;el('linkEmail').value=account.email;
+          el('linkEmail').readOnly=true;
+          el('linkCode').value='CardKit '+account.url+' '+account.key;
+          el('linkSubmit').textContent='다시 로그인';
+        }
+      }
+      async function refresh() {
+        if(!account)return;
+        syncForm();
+        if(dirtyView&&AppState.view==='home') {
+          dirtyView=false;
+          UIController.syncHomeProfileUI();
+          UIController.renderHomeCatalog();
+          await UIController.renderRecentProjects();
+        }
+        if(!el('linkSheet').open)return;
+        const legacyData=await readLegacy();
+        moveCount=legacyData.rows.length;profileAvailable=!!legacyData.profile;
+        const available=moveCount>0||profileAvailable;
+        el('linkTransfer').hidden=!available||sessionMissing;
+        el('linkTransfer').textContent=moveCount?'이 기기 작업 복사 · '+moveCount+'개':'이 기기 프로필 복사';
+        el('linkLocalInfo').textContent=available?'연동 전에 만든 작업을 계정으로 복사합니다. 이 브라우저의 원본은 그대로 남아요.':'이 계정에서 만든 작업은 자동으로 연동됩니다. 기기를 바꾸기 전에 ‘동기화 완료’를 확인하세요.';
+        const all=await IDBStore.listProjects();
+        el('linkCount').textContent=all.length+'개';
+        const list=el('linkList');
+        list.replaceChildren();
+        for(const p of all){
+          const b=document.createElement('button'),title=document.createElement('strong'),info=document.createElement('small');
+          title.textContent=p.title;info.textContent=p.slides.length+'장 · '+p.aspectRatio;
+          b.append(title,info);
+          b.onclick=async()=>{
+            if(lockUI)return;
+            const fresh=await IDBStore.getProject(p.id);
+            if(!fresh){refresh();return}
+            el('linkSheet').close();
+            await UIController.openProject(fresh);
+          };
+          list.append(b);
+        }
+        if(!all.length)list.textContent='아직 연동한 작업이 없어요.';
+      }
+      async function task(fn) {
+        if(lockUI)return;
+        lockUI=true;
+        const blocked=['linkSubmit','linkRun','linkOut','linkTransfer','linkLocalBrand','linkRemoteBrand'];
+        blocked.forEach(k=>el(k).disabled=true);
+        try{await fn()}
+        catch(e){
+          fault=message(e);status('error',fault);
+          syncForm();
+          el('linkFeedback').scrollIntoView({block:'nearest'});
+        }finally{
+          lockUI=false;
+          blocked.forEach(k=>el(k).disabled=false);
+        }
+      }
+      async function login(){
+        const conf=account||validConfig(el('linkURL').value,el('linkKey').value);
+        if(!legacy||!window.isSecureContext||!crypto.randomUUID)fail('GitHub Pages의 HTTPS 주소에서 브라우저 저장 공간을 허용해 주세요.');
+        if(!navigator.onLine)fail('인터넷 연결을 확인하세요.');
+        const email=el('linkEmail').value.trim();
+        const password=el('linkPassword').value;
+        el('linkPassword').value='';
+        status('busy','계정과 프로젝트 설정을 확인하고 있어요…');
+        const api=await connect(conf);
+        const user=result(await api.auth.signInWithPassword({email,password})).user;
+        if(!user||account&&user.id!==account.id)fail('같은 계정으로 다시 로그인하세요.');
+        try{
+          result(await api.from(TABLE).select('doc_id,revision').eq('user_id',user.id).limit(1));
+          if(!account&&(!el('linkSheet').open||AppState.view!=='home')){
+            await api.auth.signOut({scope:'local'}).catch(()=>{});
+            status('waiting','연결 화면을 닫아 로그인을 취소했어요.');
+            return;
+          }
+          if(!account)await activate({url:conf.url,key:conf.key,id:user.id,email:user.email||email});
+        }catch(e){
+          if(!account)await api.auth.signOut({scope:'local'}).catch(()=>{});
+          throw e;
+        }
+        sessionMissing=false;fault='';dirtyView=true;
+        syncForm();el('linkGuide').open=false;el('linkSheet').scrollTop=0;
+        await sync(true);
+      }
+      async function logout() {
+        if(pending)await pending;
+        const unsent=writes||saveFailure||(await read(db,'journal')).some(m=>m.change);
+        if(unsent&&!confirm('아직 전송하지 못한 수정이 있어요. 이 브라우저에서 같은 계정으로 다시 로그인할 때까지 다른 기기에 반영되지 않습니다. 로그아웃할까요?'))return;
+        switching=true;clearTimeout(timer);
+        const key=sessionKey(account.url);
+        try{
+          if(sameWorkspace()){
+            if(client)await client.auth.signOut({scope:'local'}).catch(()=>{});
+            localStorage.removeItem(key);localStorage.removeItem(key+'-user');localStorage.removeItem(key+'-code-verifier');
+            localStorage.removeItem(CONFIG);
+          }
+        }finally{location.reload()}
+      }
+      async function copy(text,box,btn) {
+        const label=btn.textContent;
+        try{
+          await navigator.clipboard.writeText(text);
+          btn.textContent='복사했어요';
+        }catch{
+          box.hidden=false;box.value=text;box.focus();box.select();
+          btn.textContent='선택한 내용을 복사하세요';
+        }
+        setTimeout(()=>btn.textContent=label,2400);
+      }
+      async function init(){
+        legacy=IDBStore.db;
+        const cfg=readSetting();
+        if(cfg) {
+          try{await activate(cfg)}
+          catch(e){inform('연동 공간을 열지 못해 이 기기의 원본을 표시합니다. '+message(e))}
+        }
+        const sheet=el('linkSheet');
+        const open=()=>{
+          syncForm();
+          sheet.showModal();sheet.scrollTop=0;
+          if(account)refresh().catch(e=>status('error',message(e)));
+        };
+        el('linkMenu').onclick=el('linkBar').onclick=open;
+        el('linkClose').onclick=()=>sheet.close();
+        sheet.addEventListener('close',()=>{el('linkPassword').value=''});
+        el('linkURL').addEventListener('input',e=>{
+          const match=e.target.value.trim().match(/^CardKit\s+(\S+)\s+(\S+)$/);
+          if(!match)return;
+          try{
+            const conf=validConfig(match[1],match[2]);
+            e.target.value=conf.url;el('linkKey').value=conf.key;
+            status('ok','설정을 채웠어요. 본인의 프로젝트 주소인지 확인하고 로그인하세요.');
+          }catch(err){status('error',message(err))}
+        });
+        el('linkLogin').onsubmit=e=>{e.preventDefault();task(login)};
+        el('linkTransfer').onclick=()=>task(importLegacy);
+        el('linkRun').onclick=()=>task(()=>sync(true));
+        el('linkOut').onclick=()=>task(logout);
+        el('linkCopy').onclick=e=>copy(el('linkCode').value,el('linkCode'),e.currentTarget);
+        el('linkSQL').onclick=e=>copy(SETUP_SQL,el('linkSQLText'),e.currentTarget);
+        el('linkLocalBrand').onclick=()=>task(()=>{profileChoice='local';return sync(true)});
+        el('linkRemoteBrand').onclick=()=>task(()=>{profileChoice='remote';return sync(true)});
+        window.addEventListener('online',()=>queue(250));
+        window.addEventListener('offline',()=>{if(account)status('waiting','오프라인 · 연결되면 다시 동기화해요')});
+        window.addEventListener('focus',()=>{if(account&&!lockUI&&!pending&&Date.now()-lastSync>3000)queue(450)});
+        window.addEventListener('storage',e=>{
+          if(e.key===CONFIG&&account&&!sameWorkspace()&&!switching){
+            switching=true;clearTimeout(timer);
+            status('error','다른 탭에서 계정이 바뀌었어요. 새로고침해 주세요.');
+            if(AppState.view==='home'&&!writes)location.reload();
+          }
+        });
+        document.addEventListener('visibilitychange',()=>{
+          if(!account||switching)return;
+          if(!document.hidden)queue(160);
+          else if(AppState.view==='editor'&&autoSaveTimer!==null&&AppState.projectId){
+            clearTimeout(autoSaveTimer);autoSaveTimer=null;
+            save(AppState.projectId,AppState.toProjectJSON()).then(()=>sync()).catch(()=>{});
+          }
+        });
+        window.setInterval(()=>{
+          if(account&&!document.hidden&&AppState.view==='home'&&!pending&&!lockUI&&!sessionMissing&&navigator.onLine)queue(0);
+        },45000);
+      }
+      function start(){
+        ready=true;
+        if(account){syncForm();queue(300)}
+      }
+      function home(){
+        if(!account)return;
+        if(dirtyView)refresh().catch(e=>status('error',message(e)));
+        queue(450);
+      }
+      return {init,start,home,save,putAsset,rich,checkDoc,copyAssets,
+        get active(){return !!account},
+        profile:profile=>save(BRAND,deepClone(profile)).catch(()=>false),
+        deleteMessage:()=>account?'이 계정의 모든 기기에서 삭제됩니다.':'',
+        sync
+      };
+    })();
+
+
     async function boot() {
       try {
         const intro = document.getElementById('cardkitIntro');
@@ -8565,11 +9454,13 @@
         CustomFontEngine.loadAllSaved();
         FXEngine.init();
         await IDBStore.init();
+        await DeviceSync.init();
         if (AppState.brandProfile.logoAssetId) await IDBStore.getAsset(AppState.brandProfile.logoAssetId);
         InteractionEngine.init();
         UIController.init();
         MobileDock.init();
         PhotoEditor.init();
+        DeviceSync.start();
       } catch (err) {
         console.error('Boot error:', err);
         const box = document.getElementById('globalErrorBanner');
