@@ -2,7 +2,7 @@
    - The app page: network first, cached copy when offline.
    - Libraries, fonts and their CSS: cache first.
    - Supabase (기기 연동) is never touched. */
-const VERSION = 'ck-12.18-7';
+const VERSION = 'ck-12.18-8';
 const APP = 'cardkit-app-' + VERSION;
 const LIBS = 'cardkit-libs-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
