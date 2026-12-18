@@ -2,32 +2,21 @@
 <html lang="ko" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <script>try{if(localStorage.getItem('ck_motion')==='calm')document.documentElement.classList.add('ck-calm')}catch(e){}</script>
+  <script>try{var ckr=document.documentElement.classList;if(localStorage.getItem('ck_motion')==='calm')ckr.add('ck-calm');if(localStorage.getItem('ck_intro_seen')==='1'||localStorage.getItem('ck_resume'))ckr.add('ck-skip-intro')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CardKit — Carousel Design Studio</title>
+  <!-- B1: 홈 화면 앱(아이폰 '홈 화면에 추가')으로 열 때 주소창 없이 앱처럼 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CardKit" />
+  <meta name="application-name" content="CardKit" />
+  <meta name="theme-color" content="#0E0E0E" />
+  <!-- Single-file safe: the icon is inline. The hosted copy also ships icons/ and manifest.webmanifest. -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABA1SURBVHhe7Z1trx1VFYD5BUDbSyltr7yW10tRWlFoxJYChiKkFKgVQSmQQKOhVak0kNBIIjcqkIBpwMSCiQ0JpkZIiVFrJFpNSE00EK3B0ESiMYhf6Cf6bZvn6NzMXdNZM3POnLP3rFk7eRJS5sw9Z/Zz9tlrv6x90sknnxwcxwonyX9wnC7jQjumcKEdU7jQjilcaMcULrRjChfaMYUL7ZjChXZM4UI7pnChHVO40I4pXGjHFC60YwoX2jGFC+2YwoV2TOFCO6ZwoR1TuNCOKVxoxxQutGMKF9oxhQvtmMKFdkzhQjumcKEdU7jQjilcaMcULrRjChfaMYUL7ZjChXZM4UI7pnChHVO40I4pXOgSTjnllLBoalFYcsbpYemyJQPOOvsjSZC9H+A9LlhwauH99xUXOsepC04Npy9ZHKbPXBbOO//ssOKCczrD2eeeGZYtPyMsXLig8Ln6hAv9f5GRQUrSVZCbllt+zj7Qa6HpVvCz3bXWuC5nnrW8dy12b4WmVaYlkxJYgy8r3Sj5+a3SS6EXTS0M5553VqHyLUOXSj4Hi/RO6KnTpsx2MapYPr208Dys0Suh6U82lflTn74qbP7cLQNmZ3cnwc6dD869J/l+q7DeUvdGaALAc2p2My5ftXIgzuE3Xg///tfRpHnnb2+Gl/btbST34sWnFZ6PFXojNGPLsmIll1x6YXj8m48MJJHidIFXX3k5XHvd2sLnkvArZXX0w7zQq1evDptu3VSoVMknr1wdfv2rAwVJ2ubIn/8QXnzhucEvwKOPPjTXdbjrrs1zXYr9P/5RePOPvy+8tg7/+PtfwwPb7il8PglfcPmsLGBK6DVr1oRt27aFPXv2hEOHDoUPP/wwUG7e+NlCheahnzysQHXg3t979rth4y36+5Dwi4Hs/GrQrfjdb39RuHcZfDHk/SSM9shn2HU6K/T69evDjh075uQtKwcP/rJQkXnoL4+rr4zI27c/UPibo4LktO609Nqvyj333ll4bR7Whcjn2nU6I/SKFSsGre+BAwfmWt465d777i5UZB5aPinCqNAHRzhaWPn3xgWtP6Mf/BL8/Gc/HbwPuh9VfWprfenkhaYPjMTDlGPHjoWZlRcVKjGDlk7KOCq09lUSTYoNN14ftmzR4wdWE8pn3mWSFZoWed++fdLRRuW11w4UKjBPkz5pHWgZ6cLIv5My1rodSQq9devWRt2KsrLjaw8WKjCDVlQKOQqMTMi/0RUYn2chEwu1mEllnYusk66QnNBPP/209HLosvaaqwuVl8EogJRyWGjpm/aXb7768vDYlvXh2ftuHPDk3TeEO6/7RLh93erCtTFgrQtT5Qgu6yhlkhJ62L5yvrz99tuD+8zOzoYLL15RqKgMWlQp5jAwrsywn7z/iVh7xaXhpe23hvf3fCWEHz6k8qcn7gk/+frt4Vt3Xj8QXd5rkjARg9xd2BmTjNAMvzUtyEs/e/fu3WHDhg1h8eL5yyRlxeRpq/9cZ8p51WUXDESW0jbl6FP3h9e+sWWuNZ+5pPwLOw4Qm7UgKXdJkhCa8eS65a233gq7du0KMzMzhfvkoTWRFZKHllXK2ZQ6/WZa5SPfvq8gZ1v885lt4eAjXxh0W5D8qssvLryHtkHsVNeDRBea2b06AeC7774b7rjjjsLry6gSWso5DAyLyfvm+cxVl4Vjz28vSDhu6NL85rG7BpJvu2nN4Esl31sbEETK5x6b6EIfPnxYulso9Illd6KKcQtd1TrTzaD1lLLFgi/WG4/fPZB8xy1XD75s8j0PQ2prrKMKTYtbVRj1kK+rw7iFZjGRvGceWkgpVWoc/8FXB5K/+OWN4eHb1g1GXuTnqENKUkcVmqBOK/v37y+8pi7jFJqpbW2Yjp95KU+X4MvI6EqTrkoqM47RhGZUQisEf027GXnGKTTrP+T98owzCJw0DB3WDTRTSJ0QTei9e/dKh+cVVtPJ1zRhnEJrK+j42ZZSdB26JvS75WeVsIuenUGyLiZJNKHfe+896fBcIQiU1zdlnEJrEykEXVIIKzD+LT+vJHbXI4rQVd2NTZs2FV7TlHEJTf9Z3isPQZYUwRJM18vPnIcp85itdBShmRgpKx988MFIfeeMcQnNijp5rzwxxp0nCd2Pqqn4mIltogitLUBqo7sB4xKaBfTyXhmM7UoBLELQq027x1ySGkVohuPKCms65PXDMC6htQ2oXR+uawLDevLz54m13iOK0NoeQFbJyeuHYVxCa7tRnr//pkLFW4VZUPn588TqdkQR+uDBg9LjuZKy0OzRk/fJ04XZwTbR1m7Hmj2MIrS2tYr/J68fhnEIzQ5reZ88ddY5W0IbxouV9yOK0LTCZSXloFALCJlNkxVuHdZ4y+eQwSSLrJNJEEVobf0zy0Tl9cMwDqG1GcI+BYQZdLHkc8hgPFrWySSIInTVxMr09HThNU0Zh9Da+mfLM4RlMIkkn0MeWSeTIIrQCKuVFGcKCQi1FXbsGpEVbh0WLsnnkMFOclknkyCK0KAtHWWPoLy+KW0LzR5EeY88KS3mnxSso5bPIaNXfWjQJldGWQed0bbQ33/+mcI9MtidIiu7D2iTK+T5kHUyCaIJra3noPWW1zelbaHJVSfvkXHvDVcWKrsPaOPQsU4KiCY0/WStjBoYti20lgqXlkpWdh/Q1nPE2hUeTeiqwDC1Bf5aQEiuDFnZ1mGBknwOeWJlNY0mNDDmXFboksjrm9Cm0FUBIQlgZIVbRxvhIG+HrI9JEVVoLfXXqFPgbQqt7SH0gLBI75aPZjA8V1bYJCuvb0KbQmsBIYGRrOw+oC3yjxUQQlShqwLDUXautCm0lr+urwEhv0zyWWTEWjoKUYUmqblWSBMmX1OXNoXWkpjTl5SVbR1iBvkc8sQKCCGq0KDt/mYRk7y+Lm0JzcE/8rV5LOXgqAujOvI5ZMQMCCG60FpgSO4OeX1d2hJay2HHOCybRmWFW0dbBx0zIIToQmtro0nkKK+vS1tCc0agfG2GxaQydWBmVD6LjFg7VTKiC60lbCTNrry+Lm0JrSVlJEeFrOw+kGpACNGFHldg2JbQHJksX5vRRlb+rlG1OTZmQAjRhQYtMOSwTXl9HdoQmiz/8nV5OAdFVrh1WPctn0MGAWHMrEmQhNDaLvBh83S0IbQWEIIHhPOJtQY6TxJCa5mUyOEhr69DG0JrB8D3NSBk76R8FhmxA0JIQmgtMCTXnby+Dm0IrR3+TnpZWdl9QMsVHTvzKCQhNCdaaYXzvuVrqmhDaC1tLtuPZGVbh7wj8jnkWTS1sFAPkyYJoYGWuKw0Of0qY1Sh+54290RoASHEDgghGaG1wHCYg4NGFfrVV14uvCaP9bS5J4LcffI5ZKQQEEIyQmsnySK7vL6KUYXWsiT1JW2uRAsIY6X+kiQj9NatW6XHc2WYwHBUoT1tbhHtVKwUAkJIRmgCP60woyhfozGq0J42dz50seRzyJPCCViQjNDQZmA4itBVAWHf0uaClscOUggIISmh20yEPorQVWlzPSCcTyoBISQltBYYNk2zO4rQWkDYx7S5oJ1TmEpACEkJzUKkstI0ze4oQnva3CLaYfepBISQlNAsFdVKk2xKowjtaXPnUxUQTp02VXj+sUhKaGBRf1lpkmZ3WKE9bW6RqjzQqQSEkJzQbLsqK03S7A4rdFWWJE+bO59YmfrLSE5oLTBskma3SmgW70uZwdPmFulKQAjJCa2dv9IkzS4/g/Lh56ElljLDzp0PFq7N6GvaXNZ+y2eRsXTZksKzj0lyQrcZGLIlSFZABouPpMygpc1lt4asbOuwK0c+hzyx0uaWkZzQpP/SAkMOHJKvKYNzPmQFZDDWLGUGLSDsY9pc9k3K55An1hHIZSQnNJCosaw0SbNL0hNZARnkq5MyVwWEfUyb26WAEJIUmoxJZaVJml0G/GUlZNASy8DwxReeK1yX0deAkNwj8llkxDpHRSNJobXAsEma3aqRDtLk5oXWNsX2NW2uFhDGTJtbRpJCcxyFVpqk2WXhjKyIDFrpw2+8Pie0NsLRx02xBIQpnqOikaTQCKuVJtmUtG4HMM3N7CBCa7u8+5gHuuocFX4B5fOOTZJCgxYYNkmzy3g0wYusjDyIjNBaYvM+ruHQDqePnTa3jGSFJvgrK03T7Fa10oDUX/zS5wv/ntHHMWgtIIydNreMZIXWDuZsEhgCrbQ2Jp2x+oqPFf4t4+Hb1hUq3DopHqxZRbJCa4HhMGl2SYKizRxW0cfUX10LCCFZoasO5mwSGGZQCbJimtCnlXZVAWHstLllJCs0sBiprDSZMczDT6WsnLr0Kf1XqgdrVpG00CwXLSvDZiUFVojJSqoD+wn7kkI31YM1q0haaG2PIaVpro48dD+G6VP3ZTw61YM1q0ha6KrjKoZNhp5BP1CbSSyjD3k5Uj5HRSNpoUHbksVoxyitdAatdZ1hvQwq2/LKu64GhJC80Np4NIW+dJO1HRq0PGwpqtMVQWqrZ6xoSWVSDggheaGRVTtUiDJq10PCRMzy6WWFypQwTmvxJCyt/5ziktE8yQsNVa00ZRxSaxsE8pCEhd0sFkZAqrobKfefoRNC00qTOamq0P1oo0+dsWrVqjCzsvxMEQktNpmVGK/uaoZ/LQc0pLblStIJoYG9hHUKGUxJ7Ni0X81UO8OEtPT5pJFHj74TVn38o4WKrQutN2up6ZciecqJHrVD6SHl8eeMzggNdboeWWEEhIkZktPwZQAOJ8r+m3uxok8bRcnKkSN/CWuvKc9N0RQSh9MSsiQVyTmMR8o1aQhwtbUbkOr6jTydEhq0ZaXjLO//5/1w++by9cGjwiwkeT+QnHRjk1w3Qr9ZG3eGlFLmanROaLoS2pT4OMvx48fDk099J8ysvKhQ4eMAyRhxYC023YFxjH1z36qWGVIee87TOaEzmnQ/2i601g/v2lmo9EmAfEjOFDwLiGhdpaR14HX8Isj7n4jU0n1pdFZoIBtp1Rj1uAqB4+zsE2H9tevChRefX5Bg0rAYnx0mjIuXTfjQwvP/q0Yy8tDVSCm7aBWdFhpYN82ohpZtaZTCfZGXsxI5qavsVFt+ktnqxcRD1R7GSULfvE6X4kTwOVLcCKvReaEzGH9myE1bQ11VGPL7X8s7OzikiFER+XfqQqvGyVAsVeUne5hFUDFB5q70m/OYEToPrSh9bA7sRNATtd78O/8feem6jCJvXTLJaclTlpz31bWWOcOk0F0jk3z59NLa0+3jgvfQpT6zxIVOFDb1sm6CxfSTkJxWOaWzUobFhe4Q9GmZrcskr7PMtQpETn3BURNc6I6TSU7wWVdyrqOL08WgrwoX2iBZ8Cnpct+4Li60YwoX2jGFC+2YwoV2TOFCO6ZwoR1TuNCOKVxoxxQutGMKF9oxhQvtmMKFdkzhQjumcKEdU7jQjilcaMcULrRjChfaMYUL7ZjChXZM4UI7pnChHVO40I4pXGjHFC60YwoX2jGFC+2YwoV2TOFCO6ZwoR1TuNCOKVxoxxQutGMKF9oxhQvtmOK/rQuG204+VQMAAAAASUVORK5CYII=" />
+  <script>if(/^https?:$/.test(location.protocol)){var ckm=document.createElement('link');ckm.rel='manifest';ckm.href='manifest.webmanifest';document.head.appendChild(ckm)}</script>
 
-  <!-- Tailwind CSS CDN & 커스텀 디자인 토큰 복구 (레이아웃·숨김·다크 팔레트) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            base: '#0E0E0E',
-            panel: '#151517',
-            elevated: '#1E1E22',
-            card: '#27272C',
-            line: '#2B2B31',
-            accent: '#FF5A36',
-          },
-          fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+
 
   <!-- 웹폰트 CDN (Pretendard + Google Fonts: Noto Serif KR, Gowun Batang, IBM Plex Sans KR + 네이버 공식 마루부리/나눔스퀘어네오) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -721,7 +710,7 @@
     #profileModal .ck-logo-fields{background:#1e1e22;border:1px solid #323236;padding:14px;border-radius:16px}
     #profileModal .ck-logo-actions{flex-wrap:nowrap}
     #profileModal .ck-logo-actions button{padding-inline:9px}
-    @media (max-width:768px) {
+    @media (max-width:1023px) {
       #mobileEditorToolbar #ckLogoShortcut {order:-2}
       #ckTray .ck-logo-fields{gap:8px}
       #ckTray .ck-logo-preview{height:62px;padding:9px}
@@ -735,7 +724,7 @@
 
     /* Mobile editor. Keep the canvas, contextual controls and filmstrip in one flex
        column so a tool never covers the page. Other screens retain their styles. */
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
       html,body { max-width:100%; overflow-x:hidden }
       #editorView {
         --ck-bg:#131315; --ck-line:#303033; --ck-ink:#fafafa;
@@ -1116,6 +1105,11 @@
     html.ck-ts-open,html.ck-ts-open body{overflow:hidden;overscroll-behavior:none}
     #ckTextSheet header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#18181b;border-radius:22px 22px 0 0}
     #ckTextSheet header b{font-size:15px;font-weight:700;color:#a1a1aa}
+    #ckTextSheet .ts-hist{display:flex;gap:4px}
+    #ckTextSheet .ts-hist button{width:44px;height:44px;min-width:0;padding:0;display:grid;place-items:center;border-radius:12px;color:#f4f4f5;background:transparent}
+    #ckTextSheet .ts-hist button svg{width:22px;height:22px}
+    #ckTextSheet .ts-hist button:disabled{color:#52525b}
+    #ckTextSheet .ts-hist button:not(:disabled):active{background:#2a2a30}
     #ckTextSheet header button{min-width:64px;height:40px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:700}
     #ckTextSheet .ts-cancel{border:1px solid #3f3f46;color:#e4e4e7;background:transparent}
     #ckTextSheet .ts-done{background:#fff;color:#111}
@@ -1173,10 +1167,51 @@
     /* 움직임 줄이기 */
     html.ck-calm #cardkitIntro{display:none}
     html.ck-calm .ck-spark{display:none}
+    /* ===== 12.18-7: mobile app use ===== */
+    html.ck-skip-intro #cardkitIntro{display:none}
+    #editorSaveIndicator.ck-save-failed{color:#f87171}
+    #profileModal:focus,#builderModal:focus,#seriesModal:focus,#coverCheckModal:focus,#exportModal:focus{outline:none}
+    /* B1: safe areas when the home-screen app draws under the status bar */
+    @media (min-width:1024px){#editorView > header{height:calc(3.5rem + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}}
+    @media (max-width:1023px){#leftPanel,#rightPanel{padding-top:env(safe-area-inset-top,0px)}}
+    .ck-home-note{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:14px 16px;border-radius:18px;background:#1d1d21;border:1px solid #ffffff17;color:#e4e4e7}
+    .ck-home-note p{margin:0;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.5}
+    .ck-home-note b{font-size:14px;color:#fff}
+    .ck-home-note div{display:flex;gap:8px;flex-wrap:wrap}
+    .ck-home-note button{min-height:44px;padding:0 14px;border-radius:12px;background:#2a2a30;color:#fff;font-size:13px;font-weight:700}
+    .ck-home-note [data-note=close]{background:transparent;color:#a1a1aa;margin-left:auto}
+    .studio-write-tools{display:flex;gap:14px;align-items:center}
+    #quickStartPasteBtn{font-size:13px;color:#e4e4e7;min-height:44px;font-weight:600}
+    #quickStartPasteBtn[hidden]{display:none}
+    /* B3: export sheet on phones and tablets. Photos first; ZIP and backup become small. */
+    #photoSaveBox{display:none}
+    #exportModal.is-touch .ck-export-actions{display:flex;flex-direction:column;gap:12px}
+    #exportModal.is-touch .ck-export-actions > *{margin-top:0!important}
+    #exportModal.is-touch #photoSaveBox{display:flex;flex-direction:column;gap:10px;order:2}
+    #exportModal.is-touch .ck-export-scale{order:0}
+    #exportModal.is-touch #exportProgressBox{order:1}
+    #exportModal.is-touch #exportZipBtn{order:3}
+    #exportModal.is-touch #exportJsonBtn{order:4}
+    #exportModal.is-touch #ckProofBtn{order:5}
+    #exportModal.is-touch #exportSingleBtn,#exportModal.is-touch #shareSingleMobileBtn{display:none!important}
+    #exportModal.is-touch #exportZipBtn,#exportModal.is-touch #exportJsonBtn{min-height:44px;padding:0 14px;background:transparent;border:1px solid #2B2B31;color:#d4d4d8;font-size:13px;font-weight:600}
+    .ck-photo-save button{width:100%;min-height:52px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 14px;font-size:15px;font-weight:800}
+    .ck-ps-main{background:#FF5A36;color:#fff}
+    .ck-ps-main small{font-size:11px;font-weight:600;opacity:.85}
+    .ck-ps-one{background:#1E1E22;border:1px solid #2B2B31;color:#fff}
+    .ck-photo-save button.is-ready{box-shadow:0 0 0 2px #fff inset}
+    .ck-photo-save button:disabled{opacity:.6}
+    /* B7: long-press on the canvas never opens the iOS save/copy menu or loupe; text being edited still selects. */
+    @media (max-width:1023px){
+      html:has(#editorView:not(.hidden)),body:has(#editorView:not(.hidden)){overscroll-behavior:none}
+      #liveCanvas,#liveCanvas *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+      #liveCanvas .is-editing .el-text-inner,#liveCanvas .is-editing .el-text-inner *{-webkit-user-select:text;user-select:text}
+    }
     #thumbStrip > div{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
     #thumbStrip.ck-thumbs-sorting > div{transition:transform .16s ease}
     #thumbStrip > div.ck-thumb-dragging{transition:none!important;z-index:20;opacity:1!important;scale:1.08;box-shadow:0 10px 24px #000a;cursor:grabbing}
-    @media(max-width:768px){#canvasScrollArea{touch-action:pan-y pinch-zoom}}
+    /* B7: no page zoom on the canvas (pinch would scale the whole app), horizontal swipes stay with the app. */
+    @media(max-width:1023px){#canvasScrollArea{touch-action:pan-y}}
     #ckHelpDialog{width:min(94vw,520px);margin:auto;padding:0;border-radius:22px;background:#1c1c20;border:1px solid #ffffff1a;color:#fafafa;box-shadow:0 30px 90px #000a}
     #ckHelpDialog::backdrop{background:#050507ad;backdrop-filter:blur(6px)}
     #ckHelpDialog[open]{animation:ckOpen .2s var(--ck-ease)}
@@ -1218,9 +1253,10 @@
     .slide-actions button.is-danger:hover:not(:disabled){color:#ff8f86}
     .slide-actions button:disabled{opacity:.3;cursor:default}
     .slide-actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    @media(max-width:768px){.slide-actions{display:none!important}}
+    @media(max-width:1023px){.slide-actions{display:none!important}}
     .ck-toast-action{display:flex;align-items:center;gap:12px;padding-right:6px!important;pointer-events:auto}
-    .ck-toast-action button{min-height:32px;padding:0 12px;border-radius:99px;background:#ffffff1f;font-weight:800;color:inherit}
+    .ck-toast-action button{position:relative;min-height:32px;padding:0 12px;border-radius:99px;background:#ffffff1f;font-weight:800;color:inherit}
+    .ck-toast-action button::after{content:'';position:absolute;inset:-6px -4px}
     .ck-toast-action button:hover{background:#ffffff33}
     .ck-paste-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;border-radius:12px;border:1px dashed #55555c;background:transparent;color:#e4e4e7;font-size:12px;font-weight:700;cursor:pointer}
     .ck-paste-btn:hover{border-color:#a1a1aa;color:white}
@@ -1263,7 +1299,7 @@
       .ck-photo-modes{display:grid;grid-template-columns:1fr 1fr}
     }
     #ckSelectionActions {display:none}
-    @media(max-width:768px){
+    @media(max-width:1023px){
       #ckSelectionActions:not([hidden]){position:absolute;z-index:5;display:flex;align-items:center;gap:4px;pointer-events:none}
       #ckSelectionActions button{width:44px;height:44px;display:grid;place-items:center;background:#0e0e11ed;border:1px solid #ffffff30;color:white;box-shadow:0 2px 7px #0002;border-radius:50%;pointer-events:auto}
       #ckSelectionActions svg{width:19px;height:19px}
@@ -1609,6 +1645,9 @@
     html:not(.ck-calm) #linkSheet[open]{animation:ckRise .21s var(--ck-ease)}
 
   </style>
+  <!-- B2: Tailwind v3 CSS built ahead of time (was the cdn.tailwindcss.com play script).
+       Kept last in <head>, where the play script used to inject it, so the cascade is unchanged. -->
+  <style id="tw-prebuilt">*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-20{bottom:5rem}.left-1\/2{left:50%}.left-3{left:0.75rem}.right-3{right:0.75rem}.top-3{top:0.75rem}.-right-2{right:-0.5rem}.-top-2\.5{top:-0.625rem}.bottom-1{bottom:0.25rem}.left-1{left:0.25rem}.top-1{top:0.25rem}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[150\]{z-index:150}.z-\[200\]{z-index:200}.z-10{z-index:10}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.-mt-2{margin-top:-0.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mb-1\.5{margin-bottom:0.375rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-1{height:0.25rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.h-9{height:2.25rem}.max-h-36{max-height:9rem}.max-h-48{max-height:12rem}.max-h-\[90dvh\]{max-height:90dvh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[86vw\]{width:86vw}.w-full{width:100%}.w-px{width:1px}.w-9{width:2.25rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-\[320px\]{max-width:320px}.max-w-\[94vw\]{max-width:94vw}.max-w-\[96vw\]{max-width:96vw}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-\[190px\]{max-width:190px}.max-w-full{max-width:100%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.origin-top-left{transform-origin:top left}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize-y{resize:vertical}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-0\.5{gap:0.125rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-line{--tw-border-opacity:1;border-color:rgb(43 43 49 / var(--tw-border-opacity, 1))}.border-red-500\/60{border-color:rgb(239 68 68 / 0.6)}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-zinc-400{--tw-border-opacity:1;border-color:rgb(161 161 170 / var(--tw-border-opacity, 1))}.border-zinc-600{--tw-border-opacity:1;border-color:rgb(82 82 91 / var(--tw-border-opacity, 1))}.border-amber-500\/35{border-color:rgb(245 158 11 / 0.35)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-zinc-500{--tw-border-opacity:1;border-color:rgb(113 113 122 / var(--tw-border-opacity, 1))}.bg-base{--tw-bg-opacity:1;background-color:rgb(14 14 14 / var(--tw-bg-opacity, 1))}.bg-\[\#0095F6\]{--tw-bg-opacity:1;background-color:rgb(0 149 246 / var(--tw-bg-opacity, 1))}.bg-\[\#080808\]{--tw-bg-opacity:1;background-color:rgb(8 8 8 / var(--tw-bg-opacity, 1))}.bg-accent{--tw-bg-opacity:1;background-color:rgb(255 90 54 / var(--tw-bg-opacity, 1))}.bg-base\/80{background-color:rgb(14 14 14 / 0.8)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-black\/15{background-color:rgb(0 0 0 / 0.15)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-elevated{--tw-bg-opacity:1;background-color:rgb(30 30 34 / var(--tw-bg-opacity, 1))}.bg-elevated\/95{background-color:rgb(30 30 34 / 0.95)}.bg-panel{--tw-bg-opacity:1;background-color:rgb(21 21 23 / var(--tw-bg-opacity, 1))}.bg-red-500\/30{background-color:rgb(239 68 68 / 0.3)}.bg-red-950\/95{background-color:rgb(69 10 10 / 0.95)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-zinc-200{--tw-bg-opacity:1;background-color:rgb(228 228 231 / var(--tw-bg-opacity, 1))}.bg-zinc-700{--tw-bg-opacity:1;background-color:rgb(63 63 70 / var(--tw-bg-opacity, 1))}.bg-zinc-900{--tw-bg-opacity:1;background-color:rgb(24 24 27 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-red-500\/20{background-color:rgb(239 68 68 / 0.2)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-zinc-800{--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}.object-cover{object-fit:cover}.p-0{padding:0px}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-1\.5{padding-bottom:0.375rem}.pl-2{padding-left:0.5rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pl-2\.5{padding-left:0.625rem}.pr-1\.5{padding-right:0.375rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[8px\]{font-size:8px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.text-zinc-100{--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.text-accent{--tw-text-opacity:1;color:rgb(255 90 54 / var(--tw-text-opacity, 1))}.text-base{--tw-text-opacity:1;color:rgb(14 14 14 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-red-100{--tw-text-opacity:1;color:rgb(254 226 226 / var(--tw-text-opacity, 1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71 / var(--tw-text-opacity, 1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231 / var(--tw-text-opacity, 1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-zinc-600{--tw-text-opacity:1;color:rgb(82 82 91 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-zinc-500::placeholder{--tw-placeholder-opacity:1;color:rgb(113 113 122 / var(--tw-placeholder-opacity, 1))}.accent-black{accent-color:#000}.opacity-70{opacity:0.7}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_24px_80px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 24px 80px rgba(0,0,0,0.85);--tw-shadow-colored:0 24px 80px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255 / var(--tw-ring-opacity, 1))}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[1px\]{--tw-backdrop-blur:blur(1px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-200{transition-duration:200ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.selection\:bg-accent\/40 *::selection{background-color:rgb(255 90 54 / 0.4)}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-accent\/40::selection{background-color:rgb(255 90 54 / 0.4)}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus-within\:border-white:focus-within{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.hover\:border-white:hover{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.hover\:border-zinc-500:hover{--tw-border-opacity:1;border-color:rgb(113 113 122 / var(--tw-border-opacity, 1))}.hover\:bg-card:hover{--tw-bg-opacity:1;background-color:rgb(39 39 44 / var(--tw-bg-opacity, 1))}.hover\:bg-elevated:hover{--tw-bg-opacity:1;background-color:rgb(30 30 34 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-500:hover{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500\/50:hover{background-color:rgb(239 68 68 / 0.5)}.hover\:bg-zinc-200:hover{--tw-bg-opacity:1;background-color:rgb(228 228 231 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-700:hover{--tw-bg-opacity:1;background-color:rgb(63 63 70 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600\/30:hover{background-color:rgb(220 38 38 / 0.3)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-zinc-200:hover{--tw-text-opacity:1;color:rgb(228 228 231 / var(--tw-text-opacity, 1))}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:opacity-100:hover{opacity:1}.focus\:border-white:focus{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.focus\:border-zinc-500:focus{--tw-border-opacity:1;border-color:rgb(113 113 122 / var(--tw-border-opacity, 1))}.focus\:bg-elevated:focus{--tw-bg-opacity:1;background-color:rgb(30 30 34 / var(--tw-bg-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-30:disabled{opacity:0.3}@media not all and (min-width: 1024px){.max-lg\:fixed{position:fixed}.max-lg\:inset-y-0{top:0px;bottom:0px}.max-lg\:left-0{left:0px}.max-lg\:right-0{right:0px}.max-lg\:z-40{z-index:40}.max-lg\:shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:w-28{width:7rem}.sm\:w-44{width:11rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:items-center{align-items:center}.sm\:gap-1\.5{gap:0.375rem}.sm\:gap-2{gap:0.5rem}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:flex{display:flex}.md\:hidden{display:none}}@media (min-width: 1024px){.lg\:bottom-6{bottom:1.5rem}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:inline-flex{display:inline-flex}.lg\:hidden{display:none}.lg\:w-72{width:18rem}}@media (min-width: 1280px){.xl\:w-80{width:20rem}}</style>
 </head>
 <body class="bg-base text-zinc-100 antialiased selection:bg-accent/40 selection:text-white">
   <div id="cardkitIntro" aria-label="CardKit 시작 중" role="status">
@@ -1642,7 +1681,7 @@
             <button id="openProfileCardBtn" class="ink-action"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-8 16-8 16 0"/></svg>내 로고 및 프로필</button>
             <button id="importJsonHomeBtn" class="ink-action"><svg viewBox="0 0 24 24"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M12 15V3m-5 5 5-5 5 5"/></svg>JSON 불러오기</button>
             <button id="motionToggle" class="ink-action" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2.5-5 5.5-5 8 0s5.5 5 8 0M4 18c2.5-5 5.5-5 8 0s5.5 5 8 0"/></svg>움직임 효과<small id="motionState" style="margin-left:auto;font-size:12px;color:#a1a1aa">켜짐</small></button>
-            <p class="ck-build">버전 12.18-6</p>
+            <p class="ck-build">버전 12.18-7</p>
           </div>
           <input id="importJsonFileInput" type="file" accept=".json,application/json" hidden>
         </div>
@@ -1715,7 +1754,7 @@
         <select id="quickStartComboSelect"></select>
         <div class="studio-line">
           <label for="quickStartTextarea">원고 <span id="studioCount"></span></label>
-          <button id="quickStartSampleBtn">예시 채우기</button>
+          <span class="studio-write-tools"><button id="quickStartPasteBtn" type="button" hidden>복사한 글 붙여넣기</button><button id="quickStartSampleBtn">예시 채우기</button></span>
         </div>
         <textarea id="quickStartTextarea" rows="7" aria-describedby="studioHelp" placeholder="제목을 입력하세요&#10;---&#10;다음 장에 들어갈 내용을 입력하세요"></textarea>
         <div id="studioHelp">장과 장 사이에 <b>---</b> 를 입력해 주세요.</div>
@@ -2263,8 +2302,8 @@
         <button data-close-modal class="px-3 py-1.5 rounded-full bg-elevated border border-line text-xs font-bold text-zinc-300">닫기</button>
       </div>
 
-      <div class="space-y-3">
-        <div class="flex items-center justify-between bg-base border border-line rounded-2xl p-3">
+      <div class="space-y-3 ck-export-actions">
+        <div class="ck-export-scale flex items-center justify-between bg-base border border-line rounded-2xl p-3">
           <span class="text-xs font-bold text-zinc-300">출력 배율 (해상도)</span>
           <div class="flex gap-1.5">
             <button data-expscale="1" class="expscale-btn px-3 py-1 rounded-lg bg-white text-black text-xs font-bold">1x (1080px)</button>
@@ -2282,6 +2321,10 @@
           </div>
         </div>
 
+        <div id="photoSaveBox" class="ck-photo-save">
+          <button id="photoSaveAllBtn" type="button" class="ck-ps-main"><b>전체 장 사진에 저장</b><small id="photoSaveAllNote">사진첩에 01부터 순서대로 들어가요</small></button>
+          <button id="photoSaveOneBtn" type="button" class="ck-ps-one"><b>이 장만 사진에 저장</b></button>
+        </div>
         <button id="ckProofBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
           저장할 PNG 미리보기
@@ -2986,6 +3029,28 @@
       return dismiss;
     }
 
+    /* A4: one answer to "is this a phone or tablet?". iPadOS Safari reports itself as a Mac,
+       so a Mac with several touch points counts as a tablet too. Screen width is not used. */
+    function isTouchDevice() {
+      const ua = navigator.userAgent || '';
+      return /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+    }
+    /* B1: opened from the home screen (no Safari bars). */
+    function isStandalone() {
+      return window.navigator.standalone === true || !!window.matchMedia?.('(display-mode: standalone)').matches;
+    }
+
+    /* B5: actions that are easy to take back get a 4-second 되돌리기 toast instead of a confirm box.
+       The toast only undoes if nothing else was done since; otherwise it points to the ↶ button. */
+    function offerUndo(message) {
+      const depth = AppState.historyStack.length;
+      return showToast(message, 'info', { label: '되돌리기', duration: 4000, onClick: () => {
+        if (AppState.historyStack.length !== depth) { showToast('그 뒤에 다른 작업을 해서, 위쪽 ↶ 버튼으로 되돌려 주세요.'); return; }
+        AppState.undo();
+        showToast('되돌렸어요.');
+      } });
+    }
+
     /** 안전한 LocalStorage 래퍼 (샌드박스 iframe SecurityError 폴백) */
     const memStorage = new Map();
     const SafeLS = {
@@ -3131,8 +3196,12 @@
             const tx = this.db.transaction('assets', 'readwrite');
             tx.objectStore('assets').put({ id, dataUrl, createdAt: Date.now() });
             tx.oncomplete = () => resolve(id);
-            tx.onerror = () => resolve(id);
+            // A6: a full disk aborts the transaction. Report it; the id still works for this session.
+            const failed = () => { SaveStatus.fail(); resolve(id); };
+            tx.onerror = failed;
+            tx.onabort = failed;
           } catch {
+            SaveStatus.fail();
             resolve(id);
           }
         });
@@ -3173,15 +3242,17 @@
         if(DeviceSync.active)return DeviceSync.save(project.id,project);
         const copy = deepClone(project);
         this.memProjects.set(copy.id, copy);
-        if (this.fallbackMode || !this.db) return;
+        if (this.fallbackMode || !this.db) return true;
+        // A6: resolves true when written, false when the browser refused (for example no space).
         return new Promise((resolve) => {
           try {
             const tx = this.db.transaction('projects', 'readwrite');
             tx.objectStore('projects').put(copy);
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => resolve();
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+            tx.onabort = () => resolve(false);
           } catch {
-            resolve();
+            resolve(false);
           }
         });
       },
@@ -5100,18 +5171,54 @@
       },
     };
 
+    /* A6: show a failed save instead of a false "자동 저장됨", and point to the JSON backup once a minute at most. */
+    const SaveStatus = (() => {
+      let lastToast = 0;
+      const ind = () => document.getElementById('editorSaveIndicator');
+      function ok() {
+        const n = ind();
+        if (n) { n.textContent = '자동 저장됨'; n.classList.remove('ck-save-failed'); }
+      }
+      function fail() {
+        const n = ind();
+        if (n) { n.textContent = '저장 실패'; n.classList.add('ck-save-failed'); }
+        if (Date.now() - lastToast < 60000) return;
+        lastToast = Date.now();
+        showToast('저장 공간이 부족해 저장하지 못했어요. 지금 JSON 백업을 받아 두세요.', 'error',
+          { label: '백업 받기', onClick: () => ExportEngine.exportProjectJson(), duration: 8000 });
+      }
+      return { ok, fail };
+    })();
+
     let autoSaveTimer = null;
+    async function saveNow() {
+      if (!AppState.projectId || !AppState.slides.length) return true;
+      let done = false;
+      try { done = (await IDBStore.saveProject(AppState.toProjectJSON())) !== false; }
+      catch (e) { done = false; }
+      if (done) SaveStatus.ok(); else SaveStatus.fail();
+      if (done) HistoryStore.save();
+      return done;
+    }
     function scheduleAutoSave() {
       const ind = document.getElementById('editorSaveIndicator');
       if (ind) ind.textContent = '저장 중...';
       clearTimeout(autoSaveTimer);
-      autoSaveTimer = setTimeout(async () => {
+      autoSaveTimer = setTimeout(() => {
         autoSaveTimer = null;
-        if (!AppState.projectId || !AppState.slides.length) return;
-        await IDBStore.saveProject(AppState.toProjectJSON());
-        if (ind) ind.textContent = '자동 저장됨';
+        saveNow();
       }, 380);
     }
+    /* A5: leaving the app (switching apps, closing the tab) saves at once instead of after the delay.
+       With 기기 연동 on, DeviceSync already does this. */
+    function flushAutoSave() {
+      if (autoSaveTimer === null || DeviceSync.active) return;
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = null;
+      saveNow();
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flushAutoSave(); });
+    window.addEventListener('pagehide', flushAutoSave);
 
     /* -----------------------------------------------------------
      * 6. 캔버스 렌더링 엔진 (라이브 캔버스 / 미니 미리보기 / 고화질 베이크)
@@ -5801,7 +5908,7 @@
         live.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
         window.addEventListener('keydown', (e) => this.onKeyDown(e));
         window.addEventListener('resize', () => {
-          if (AppState.view === 'editor') CanvasRenderer.fitCanvasToViewport();
+          if (AppState.view === 'editor') { CanvasRenderer.fitCanvasToViewport(); RotateKnob.sync(); }
         });
       },
 
@@ -6019,7 +6126,8 @@
         const dy = (e.clientY - act.startY) / scale;
 
         if (act.mode === 'drag') {
-          const threshold = e.pointerType === 'touch' ? 5/scale : 3;
+          // B7: a finger wobbles; under 8 screen px a tap stays a tap.
+          const threshold = e.pointerType === 'touch' ? 8/scale : 3;
           if (!act.pushedHistory && (Math.abs(dx) > threshold || Math.abs(dy) > threshold)) {
             SelectionActions.update();
             AppState.pushHistory();
@@ -6271,6 +6379,12 @@
 
       onKeyDown(e) {
         if (AppState.view !== 'editor' || PhotoEditor.active()) return;
+        // A2: with a window open on top, keys belong to that window, never to the canvas behind it.
+        const modalOpen = !document.getElementById('modalBackdrop')?.classList.contains('hidden');
+        if (modalOpen || document.querySelector('dialog[open]') || TextSheet.active) {
+          if (modalOpen && e.key === 'Escape') UIController.closeAllModals();
+          return;
+        }
         const tag = document.activeElement?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) {
           if (e.key === 'Escape') {
@@ -6629,7 +6743,7 @@
         AppState.selectedElementId = null;
         UIController.refreshEditor();
         scheduleAutoSave();
-        showToast(`${chunks.length}장의 슬라이드에 텍스트를 자동 배분했습니다!`, 'success');
+        offerUndo(`${chunks.length}장에 글을 나눠 넣었어요.`);
       },
 
       carryOverOverflow() {
@@ -6795,9 +6909,12 @@
             fonts.set(desc,(fonts.get(desc)||'')+text);
           }
           for (const [desc,text] of fonts) jobs.push(doc.fonts.load(desc,text).catch(()=>[]));
-        }
-        await Promise.all(jobs);
-        if (doc.fonts) await doc.fonts.ready;
+          await Promise.all(jobs);
+          await doc.fonts.ready;
+          // B2: offline or blocked web fonts would quietly fall back to a system font. Say so.
+          const missing = [...fonts].some(([desc,text]) => { try { return !doc.fonts.check(desc,text); } catch { return false; } });
+          if (missing) this.warnFonts();
+        } else await Promise.all(jobs);
         root.getBoundingClientRect();
       },
 
@@ -6906,6 +7023,12 @@
         }
       },
 
+      warnFonts() {
+        if (Date.now() - (this.fontWarnedAt || 0) < 15000) return;
+        this.fontWarnedAt = Date.now();
+        showToast('글꼴을 불러오지 못해 모양이 달라질 수 있어요. 인터넷 연결을 확인해 주세요.', 'error', { label: '확인', onClick: () => {}, duration: 6000 });
+      },
+
       safeFilename(name) {
         return (name || 'cardkit_carousel').replace(/[\\/:*?"<>|]/g, '_').trim() || 'cardkit_carousel';
       },
@@ -6958,8 +7081,16 @@
           const fileName = `${base}_${String(AppState.currentSlideIndex + 1).padStart(2, '0')}.png`;
           const file = new File([blob], fileName, { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: base });
-            showToast('공유/사진첩 저장 시트가 열렸습니다.', 'success');
+            // A3: a long render can use up the tap, and iOS then refuses the share sheet.
+            try {
+              await navigator.share({ files: [file], title: base });
+              showToast('공유/사진첩 저장 시트가 열렸습니다.', 'success');
+            } catch (err) {
+              if (err?.name === 'AbortError') return;
+              if (err?.name !== 'NotAllowedError') throw err;
+              this.downloadBlob(blob, fileName);
+              showToast('공유 시트를 열 수 없어 PNG 파일로 저장했습니다.', 'success');
+            }
           } else {
             this.downloadBlob(blob, fileName);
             showToast('PNG 파일로 다운로드했습니다.', 'success');
@@ -6992,7 +7123,7 @@
 
         try {
           const zip = new window.JSZip();
-          const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || window.innerWidth < 1024;
+          const isMobile = isTouchDevice();
           const effectiveScale = (isMobile && AppState.exportScale > 1 && slides.length >= 4) ? 1 : AppState.exportScale;
           if (effectiveScale !== AppState.exportScale) {
             showToast('모바일 메모리 보호를 위해 1080px(1x)로 안전하게 출력합니다.');
@@ -7413,11 +7544,10 @@
         if(autoSaveTimer!==null && AppState.projectId && AppState.slides.length){
           clearTimeout(autoSaveTimer);
           autoSaveTimer=null;
-          pendingSave=IDBStore.saveProject(AppState.toProjectJSON()).then(()=>{
-            if(autoSaveTimer===null)document.getElementById('editorSaveIndicator').textContent='자동 저장됨';
-          });
+          pendingSave=saveNow();
         }
         AppState.view = 'home';
+        ResumeState.clear();
         document.getElementById('editorView').classList.add('hidden');
         document.getElementById('homeView').classList.remove('hidden');
         this.syncHomeProfileUI();
@@ -7466,6 +7596,7 @@
         const mobileEl = document.getElementById('editorSlideCounterMobile');
         if (el) el.textContent = value;
         if (mobileEl) mobileEl.textContent = value;
+        ResumeState.mark();
       },
 
       updateUndoRedoButtons() {
@@ -7596,6 +7727,7 @@
         AppState.projectId = uid('proj');
         AppState.projectTitle = combo.name;
         AppState.comboId = combo.id;
+        SafeLS.set('ck_last_combo', combo.id);
         AppState.seriesName = combo.name;
         AppState.volumeNumber = PrefsStore.getSeriesCounter(combo.name);
         AppState.aspectRatio = ratio;
@@ -7626,7 +7758,7 @@
         this.showEditor();
       },
 
-      async openProject(proj) {
+      async openProject(proj, opts = {}) {
         AppState.projectId = proj.id;
         AppState.projectTitle = proj.title || '불러온 프로젝트';
         AppState.comboId = proj.comboId || null;
@@ -7638,6 +7770,9 @@
         AppState.selectedElementId = null;
         AppState.historyStack = [];
         AppState.redoStack = [];
+        if (Number.isInteger(opts.slide)) AppState.currentSlideIndex = clamp(opts.slide, 0, Math.max(0, AppState.slides.length - 1));
+        // B6: bring back this project's own undo steps saved before the app was closed.
+        await HistoryStore.restore(proj.id);
         await this.showEditor();
       },
 
@@ -7737,6 +7872,7 @@
               AppState.selectedElementId = null;
               this.refreshEditor();
               scheduleAutoSave();
+              offerUndo(`${idx + 1}번 장을 지웠어요.`);
             };
             ctrl.appendChild(delBtn);
             wrap.appendChild(ctrl);
@@ -8304,6 +8440,7 @@
           this.renderInspector();
           this.renderThumbStrip();
           scheduleAutoSave();
+          if (MobileDock.enabled()) offerUndo('요소를 지웠어요.');
         });
 
         // 이미지 프레임 전용
@@ -8501,7 +8638,7 @@
             this.refreshEditor();
             this.closeMobileDrawers();
             scheduleAutoSave();
-            showToast(`"${tpl.name}" 양식으로 교체했습니다.`, 'success');
+            offerUndo(`"${tpl.name}" 양식으로 바꿨어요.`);
           };
           grid.append(btn);
           if (this.previewLoader && grid.childElementCount > 4) this.previewLoader.observe(btn.firstElementChild);
@@ -8568,6 +8705,12 @@
         ['profileModal', 'builderModal', 'seriesModal', 'coverCheckModal', 'exportModal'].forEach((id) => {
           document.getElementById(id).classList.toggle('hidden', id !== modalId);
         });
+        // Move focus into the window so keys and screen readers start there, not on the page behind.
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          if (!modal.hasAttribute('tabindex')) modal.setAttribute('tabindex', '-1');
+          modal.focus({ preventScroll: true });
+        }
       },
 
       closeAllModals() {
@@ -8747,12 +8890,17 @@
           this.openModal('seriesModal');
         };
         document.getElementById('openExportBtn').onclick = () => {
+          // B3: phones and tablets get the save-to-Photos layout; PC keeps its order.
+          const touch = isTouchDevice();
+          document.getElementById('exportModal').classList.toggle('is-touch', touch);
+          document.getElementById('exportZipBtn').textContent = touch ? 'ZIP으로 받기' : '전체 슬라이드 ZIP 일괄 다운로드';
+          document.getElementById('exportJsonBtn').textContent = touch ? '프로젝트 백업 (.json)' : '프로젝트 데이터 백업 (.json)';
+          PhotoSaver.paint();
           const dims = AppState.getDims();
           document.getElementById('exportResLabel').textContent = `실제 ${dims.w * AppState.exportScale} × ${dims.h * AppState.exportScale}px 무손실 PNG 렌더링`;
           const shareBtn = document.getElementById('shareSingleMobileBtn');
           if (shareBtn) {
-            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-            shareBtn.classList.toggle('hidden', !isMobile);
+            shareBtn.classList.toggle('hidden', !isTouchDevice());
           }
           this.openModal('exportModal');
         };
@@ -8878,7 +9026,7 @@
           }));
           this.refreshEditor();
           scheduleAutoSave();
-          showToast('전체 폰트가 변경되었습니다.', 'success');
+          offerUndo('전체 글꼴을 바꿨어요.');
         };
         document.getElementById('applyGlobalAccentBtn').onclick = () => {
           const col = document.getElementById('globalAccentColor').value;
@@ -8893,7 +9041,7 @@
           if (dot) dot.style.background = col;
           this.refreshEditor();
           scheduleAutoSave();
-          showToast('포인트 컬러가 전체 적용되었습니다.', 'success');
+          offerUndo('포인트 컬러를 전체에 적용했어요.');
         };
         document.getElementById('saveStylePresetBtn').onclick = (ev) => {
           const name = document.getElementById('stylePresetNameInput').value.trim();
@@ -9114,6 +9262,8 @@
         document.querySelectorAll('.expscale-btn').forEach((btn) => {
           btn.onclick = () => {
             AppState.exportScale = parseInt(btn.dataset.expscale, 10);
+            if (AppState.exportScale > 1 && isTouchDevice()) showToast('장 수가 많으면 저장 중 앱이 멈출 수 있어요. 여러 장은 1x를 권해요.');
+            PhotoSaver.paint();
             document.querySelectorAll('.expscale-btn').forEach((b) => {
               const active = Number(b.dataset.expscale) === AppState.exportScale;
               b.className = active
@@ -9137,7 +9287,7 @@
     /* Mobile layout adapter. Reuse the original controls and their listeners.
        All view state is temporary, outside the project and history formats. */
     const MobileDock = (() => {
-      const mq = window.matchMedia('(max-width: 768px)');
+      const mq = window.matchMedia('(max-width: 1023px)');
       const byId = id => document.getElementById(id);
       const editor = byId('editorView'), body = byId('inspectorBody');
       const base = byId('mobileEditorToolbar');
@@ -11435,7 +11585,10 @@
         root.setAttribute('role', 'dialog');
         root.setAttribute('aria-modal', 'true');
         root.setAttribute('aria-label', '글 고치기');
-        root.innerHTML = '<header><button type="button" class="ts-cancel">취소</button><b>글 고치기</b><button type="button" class="ts-done">완료</button></header>' +
+        root.innerHTML = '<header><button type="button" class="ts-cancel">취소</button>' +
+          '<div class="ts-hist"><button type="button" class="ts-undo" aria-label="되돌리기" disabled>' + icon('M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11') + '</button>' +
+          '<button type="button" class="ts-redo" aria-label="다시 실행" disabled>' + icon('M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13') + '</button></div>' +
+          '<button type="button" class="ts-done">완료</button></header>' +
           '<div class="ts-scroll"><div class="ts-editor" contenteditable="true" spellcheck="false" data-placeholder="글을 입력하세요"></div></div>' +
           '<p class="ts-hint" aria-live="polite"></p><nav class="ts-bar" aria-label="글자 꾸미기"></nav><section class="ts-panel" hidden></section>';
         document.body.appendChild(root);
@@ -11456,9 +11609,22 @@
         bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
         bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) act(b.dataset.ts); });
         panel.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
-        root.querySelector('.ts-cancel').onclick = () => close(false);
+        root.querySelector('.ts-cancel').onclick = cancel;
         root.querySelector('.ts-done').onclick = () => close(true);
-        editor.addEventListener('input', update);
+        // B4: own undo/redo. The buttons keep the keyboard up like the toolbar does.
+        const hist = root.querySelector('.ts-hist');
+        hist.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
+        root.querySelector('.ts-undo').onclick = () => step(-1);
+        root.querySelector('.ts-redo').onclick = () => step(1);
+        editor.addEventListener('input', e => { update(); if (!e.isComposing) typed(); });
+        editor.addEventListener('compositionend', typed);
+        // The phone's own undo (shake, keyboard ↶) would fight our direct DOM edits; route it here.
+        editor.addEventListener('beforeinput', e => {
+          if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') {
+            e.preventDefault();
+            step(e.inputType === 'historyUndo' ? -1 : 1);
+          }
+        });
         // Tapping the text while a panel is open brings the keyboard back.
         editor.addEventListener('pointerdown', () => { if (!panel.hidden) closePanel(false); });
         editor.addEventListener('paste', e => {
@@ -11472,7 +11638,72 @@
           const sel = getSelection();
           if (sel.rangeCount && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) saved = sel.getRangeAt(0).cloneRange();
         });
-        root.addEventListener('keydown', e => { if (e.key === 'Escape') close(false); });
+        root.addEventListener('keydown', e => {
+          if (e.key === 'Escape') { e.preventDefault(); cancel(); return; }
+          const cmd = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+          if (cmd && (k === 'z' || k === 'y')) {
+            e.preventDefault();
+            step(k === 'y' || e.shiftKey ? 1 : -1);
+          }
+        });
+      }
+
+      /* B4: history inside the sheet. hist[pos] is what the editor shows now. */
+      const HIST_MAX = 50;
+      function snapshot() { return { html: editor.innerHTML, draft: { ...state.draft } }; }
+      function same(a, b) { return a.html === b.html && JSON.stringify(a.draft) === JSON.stringify(b.draft); }
+      function paintHist() {
+        root.querySelector('.ts-undo').disabled = !state || state.pos <= 0;
+        root.querySelector('.ts-redo').disabled = !state || state.pos >= state.hist.length - 1;
+      }
+      function record() {
+        if (!state) return;
+        clearTimeout(state.typing); state.typing = 0;
+        const now = snapshot();
+        if (same(now, state.hist[state.pos])) return paintHist();
+        state.hist.splice(state.pos + 1);
+        state.hist.push(now);
+        if (state.hist.length > HIST_MAX + 1) state.hist.shift();
+        state.pos = state.hist.length - 1;
+        paintHist();
+      }
+      // Typing becomes one step after a 500 ms pause; never in the middle of a Korean syllable.
+      function typed() {
+        if (!state) return;
+        clearTimeout(state.typing);
+        state.typing = setTimeout(record, 500);
+      }
+      function step(dir) {
+        if (!state) return;
+        if (state.typing) record();
+        const to = state.pos + dir;
+        if (to < 0 || to >= state.hist.length) return;
+        state.pos = to;
+        const s = state.hist[to];
+        editor.innerHTML = s.html;
+        state.draft = { ...s.draft };
+        const st = style();
+        editor.style.fontFamily = `'${st.fontFamily || 'Pretendard'}', Pretendard, sans-serif`;
+        editor.style.fontWeight = Math.min(Number(st.fontWeight) || 500, 800);
+        editor.style.textAlign = st.textAlign || 'left';
+        markAlign(st.textAlign || 'left');
+        if (!panel.hidden) renderPanel(panel.dataset.kind);
+        update();
+        const r = document.createRange();
+        r.selectNodeContents(editor); r.collapse(false);
+        saved = r.cloneRange();
+        if (panel.hidden) { editor.focus({ preventScroll: true }); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+        paintHist();
+      }
+      function dirty() {
+        if (!state) return false;
+        if (editor.innerHTML !== state.loaded) return true;
+        return Object.keys(state.draft).some(k => state.draft[k] !== state.el.style?.[k]);
+      }
+      // B5: discarding typed work is the one thing here that cannot be taken back, so ask first.
+      function cancel() {
+        if (dirty() && !window.confirm('고친 내용을 버릴까요?')) return;
+        close(false);
       }
 
       function fit() {
@@ -11492,9 +11723,10 @@
       function open(el) {
         build();
         const st = el.style || {};
-        state = { el, draft: {}, loaded: '' };
+        state = { el, draft: {}, loaded: '', hist: [], pos: 0, typing: 0 };
         editor.innerHTML = htmlFor(el);
         state.loaded = editor.innerHTML;
+        state.hist = [snapshot()];
         editor.style.fontFamily = `'${st.fontFamily || 'Pretendard'}', Pretendard, sans-serif`;
         editor.style.fontWeight = Math.min(Number(st.fontWeight) || 500, 800);
         editor.style.textAlign = st.textAlign || 'left';
@@ -11516,6 +11748,7 @@
         saved = r.cloneRange();
         root.querySelector('.ts-scroll').scrollTop = 0;
         update();
+        paintHist();
       }
 
       function style() { return { ...(state.el.style || {}), ...state.draft }; }
@@ -11556,6 +11789,7 @@
       function wrap(make) {
         const r = range();
         if (!r || r.collapsed) return false;
+        if (state.typing) record();
         const w = make();
         w.appendChild(r.extractContents());
         r.insertNode(w);
@@ -11563,10 +11797,12 @@
         const sel = getSelection(); sel.removeAllRanges(); sel.addRange(nr);
         saved = nr.cloneRange();
         update();
+        record();
         return true;
       }
       function insertText(text) {
         if (!text) return;
+        if (state.typing) record();
         const panelOpen = !panel.hidden;
         const r = (panelOpen ? range() : restore()) || (() => { const x = document.createRange(); x.selectNodeContents(editor); x.collapse(false); return x; })();
         r.deleteContents();
@@ -11583,6 +11819,7 @@
         const sel = getSelection(); sel.removeAllRanges(); sel.addRange(after);
         saved = after.cloneRange();
         update();
+        record();
       }
       function note(text) {
         hint.textContent = text;
@@ -11597,13 +11834,15 @@
       function act(key) {
         if (!state) return;
         if (key === 'font' || key === 'sym') return togglePanel(key);
+        if (state.typing) record();
         if (key === 'left' || key === 'center' || key === 'right') {
-          state.draft.textAlign = key; editor.style.textAlign = key; markAlign(key); return;
+          state.draft.textAlign = key; editor.style.textAlign = key; markAlign(key); record(); return;
         }
         if (key === 'bold') {
           if (!wrap(() => { const s = document.createElement('strong'); s.style.fontWeight = '800'; return s; })) {
             const w = Number(style().fontWeight) || 500, next = w >= 700 ? 500 : 800;
             state.draft.fontWeight = next; editor.style.fontWeight = next;
+            record();
             note(next >= 700 ? '고른 글자가 없어서 전체를 굵게 했어요.' : '전체 굵기를 보통으로 돌렸어요.');
           }
           return;
@@ -11626,14 +11865,22 @@
           } else {
             const text = editor.innerText.replace(/\n$/, '');
             editor.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
-            note('글자 꾸밈을 모두 지웠어요.');
+            note('글자 꾸밈을 모두 지웠어요. ↶로 되돌릴 수 있어요.');
           }
           update();
+          record();
         }
       }
 
       function togglePanel(key) {
         if (!panel.hidden && panel.dataset.kind === key) return closePanel(true);
+        renderPanel(key);
+        panel.hidden = false;
+        // Hide the keyboard so the panel takes its place.
+        editor.blur();
+        fit();
+      }
+      function renderPanel(key) {
         panel.dataset.kind = key;
         bar.querySelectorAll('[data-ts=font],[data-ts=sym]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ts === key)));
         const st = style();
@@ -11647,6 +11894,7 @@
             b.onclick = () => {
               if (!wrap(() => { const s = document.createElement('span'); s.style.color = hex; return s; })) {
                 state.draft.color = hex;
+                record();
                 sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
                 note(`전체 글자색을 ${name}으로 바꿨어요.`);
               }
@@ -11661,6 +11909,7 @@
               if (!wrap(() => { const s = document.createElement('span'); s.style.fontFamily = `'${family}'`; return s; })) {
                 state.draft.fontFamily = family;
                 editor.style.fontFamily = `'${family}', Pretendard, sans-serif`;
+                record();
                 fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
                 note(`전체 글꼴을 ${name}(으)로 바꿨어요.`);
               }
@@ -11688,10 +11937,6 @@
             panel.append(h, list);
           }
         }
-        panel.hidden = false;
-        // Hide the keyboard so the panel takes its place.
-        editor.blur();
-        fit();
       }
       function closePanel(focus) {
         panel.hidden = true;
@@ -11702,6 +11947,7 @@
 
       function close(commit) {
         if (!state) return;
+        clearTimeout(state.typing);
         const { el, draft } = state;
         const html = editor.innerHTML;
         const textChanged = html !== state.loaded;
@@ -11845,13 +12091,274 @@
       return { init };
     })();
 
+
+    /* -----------------------------------------------------------
+     * 12.18-7 additions (mobile app use)
+     *  - HistoryStore / ResumeState (B6): undo history survives a reload; reopen the last project
+     *  - PhotoSaver (B3): render first, then share all slides to Photos on a second tap
+     *  - AppShell (B1, B2, B8): home-screen notice, service worker, clipboard paste, last combo
+     * ----------------------------------------------------------- */
+    const HistoryStore = (() => {
+      const KEEP = 30;
+      let db = null, opening = null, timer = 0;
+      function open() {
+        if (db) return Promise.resolve(db);
+        if (opening) return opening;
+        opening = new Promise(resolve => {
+          try {
+            const req = indexedDB.open('CardKitHistoryDB', 1);
+            req.onupgradeneeded = () => req.result.createObjectStore('history', { keyPath: 'projectId' });
+            req.onsuccess = () => { db = req.result; resolve(db); };
+            req.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        });
+        return opening;
+      }
+      async function write() {
+        timer = 0;
+        const id = AppState.projectId;
+        if (!id || AppState.view !== 'editor') return;
+        const d = await open();
+        if (!d) return;
+        const rec = { projectId: id, stack: AppState.historyStack.slice(-KEEP), redo: AppState.redoStack.slice(-KEEP), at: Date.now() };
+        try {
+          const tx = d.transaction('history', 'readwrite');
+          tx.objectStore('history').put(rec);
+          // Keep the ten most recent projects only.
+          const all = tx.objectStore('history').getAll();
+          all.onsuccess = () => {
+            const old = (all.result || []).sort((a, b) => b.at - a.at).slice(10);
+            old.forEach(r => tx.objectStore('history').delete(r.projectId));
+          };
+        } catch {}
+      }
+      // Called after each successful save. Snapshots are a few KB each (photos are asset ids).
+      function save() { clearTimeout(timer); timer = setTimeout(write, 1200); }
+      function flush() { if (timer) { clearTimeout(timer); write(); } }
+      async function restore(projectId) {
+        const d = await open();
+        if (!d) return false;
+        const rec = await new Promise(resolve => {
+          try {
+            const req = d.transaction('history', 'readonly').objectStore('history').get(projectId);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch { resolve(null); }
+        });
+        if (!rec || AppState.projectId !== projectId) return false;
+        AppState.historyStack = rec.stack || [];
+        AppState.redoStack = rec.redo || [];
+        UIController.updateUndoRedoButtons();
+        return AppState.historyStack.length > 0;
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+      window.addEventListener('pagehide', flush);
+      return { save, flush, restore };
+    })();
+
+    // B6: where to come back to when the phone reloads the app (after Photos, KakaoTalk, ...).
+    const ResumeState = (() => {
+      const KEY = 'ck_resume';
+      function read() { try { return JSON.parse(SafeLS.get(KEY) || 'null'); } catch { return null; } }
+      function mark() {
+        if (AppState.view !== 'editor' || !AppState.projectId) return;
+        SafeLS.set(KEY, JSON.stringify({ id: AppState.projectId, slide: AppState.currentSlideIndex, at: Date.now() }));
+      }
+      function clear() { try { localStorage.removeItem(KEY); } catch {} }
+      function pending() { const r = read(); return !!(r && r.id && Date.now() - (r.at || 0) < 7 * 864e5); }
+      async function resume() {
+        const r = read();
+        if (!pending()) { clear(); return false; }
+        const proj = await IDBStore.getProject(r.id);
+        if (!proj || !proj.slides?.length) { clear(); return false; }
+        await UIController.openProject(proj, { slide: r.slide });
+        return true;
+      }
+      return { mark, clear, pending, resume };
+    })();
+
+    /* B3: phones save to Photos through the share sheet. iOS only allows the share sheet
+       right after a tap, so tap 1 renders the PNGs (with progress) and tap 2 opens the sheet. */
+    const PhotoSaver = (() => {
+      const byId = id => document.getElementById(id);
+      let cache = null, busy = false;
+      const LABEL = { all: '전체 장 사진에 저장', one: '이 장만 사진에 저장' };
+      function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+      function signature(mode) {
+        const slides = mode === 'all' ? AppState.slides : [AppState.getCurrentSlide()];
+        return hash(JSON.stringify({ slides, ratio: AppState.aspectRatio, scale: AppState.exportScale, profile: AppState.brandProfile, mode, at: mode === 'one' ? AppState.currentSlideIndex : -1 }));
+      }
+      function button(mode) { return byId(mode === 'all' ? 'photoSaveAllBtn' : 'photoSaveOneBtn'); }
+      function paint() {
+        for (const mode of ['all', 'one']) {
+          const b = button(mode);
+          if (!b) continue;
+          const ready = cache && cache.mode === mode && cache.key === signature(mode);
+          const label = b.querySelector('b') || b;
+          if (!ready) { label.textContent = LABEL[mode]; b.classList.remove('is-ready'); continue; }
+          const n = cache.files.length, chunk = cache.chunks.length > 1 ? cache.chunks[cache.next] : null;
+          label.textContent = chunk ? `공유 시트 열기 (${chunk.from}~${chunk.to} / ${n}장)` : `공유 시트 열기 (${n}장)`;
+          b.classList.add('is-ready');
+        }
+        const note = byId('photoSaveAllNote');
+        if (note) note.textContent = cache?.mode === 'all' && cache.key === signature('all')
+          ? '한 번 더 누르면 공유 시트가 열려요. ‘이미지 저장’을 고르세요.'
+          : '사진첩에 01부터 순서대로 들어가요';
+      }
+      function progress(done, total) {
+        const box = byId('exportProgressBox'), txt = byId('exportProgressText'), pct = byId('exportProgressPct'), bar = byId('exportProgressBar');
+        box.classList.remove('hidden');
+        const p = Math.round(done / total * 100);
+        txt.textContent = done < total ? `사진 만드는 중 (${done}/${total})` : '준비 완료';
+        pct.textContent = p + '%';
+        bar.style.width = p + '%';
+      }
+      async function render(mode) {
+        if (!ExportEngine.ensureExportLibs(false)) return;
+        busy = true;
+        const b = button(mode);
+        b.disabled = true;
+        const slides = mode === 'all' ? AppState.slides : [AppState.getCurrentSlide()];
+        const first = mode === 'all' ? 0 : AppState.currentSlideIndex;
+        const key = signature(mode);
+        const files = [];
+        try {
+          progress(0, slides.length);
+          for (let i = 0; i < slides.length; i++) {
+            const blob = await ExportEngine.renderSlideToBlob(slides[i], AppState.exportScale);
+            if (!blob) throw new Error('render');
+            // 01.png, 02.png ... so Photos keeps the carousel order.
+            files.push(new File([blob], String(first + i + 1).padStart(2, '0') + '.png', { type: 'image/png' }));
+            progress(i + 1, slides.length);
+            await new Promise(r => setTimeout(r, 10));
+          }
+          const chunks = [];
+          const whole = !navigator.canShare || navigator.canShare({ files });
+          const size = whole ? files.length : 10;
+          for (let i = 0; i < files.length; i += size) chunks.push({ files: files.slice(i, i + size), from: first + i + 1, to: first + Math.min(i + size, files.length) });
+          cache = { mode, key, files, chunks, next: 0 };
+          showToast(files.length > 1 ? `${files.length}장 준비됐어요. 한 번 더 눌러 저장하세요.` : '준비됐어요. 한 번 더 눌러 저장하세요.', 'success');
+        } catch (err) {
+          console.error(err);
+          cache = null;
+          showToast('사진을 만들지 못했어요. 다시 시도해 주세요.', 'error');
+        } finally {
+          busy = false;
+          b.disabled = false;
+          setTimeout(() => byId('exportProgressBox').classList.add('hidden'), 1200);
+          paint();
+        }
+      }
+      async function share() {
+        const chunk = cache.chunks[cache.next];
+        if (!navigator.share || (navigator.canShare && !navigator.canShare({ files: chunk.files }))) {
+          // No share sheet here (some Android browsers, desktop): save the files instead.
+          for (const f of chunk.files) ExportEngine.downloadBlob(f, f.name);
+          showToast('공유 시트가 없는 브라우저라 PNG 파일로 저장했어요.', 'success');
+          return;
+        }
+        try {
+          await navigator.share({ files: chunk.files });
+          if (cache.chunks.length > 1) {
+            cache.next = (cache.next + 1) % cache.chunks.length;
+            showToast(cache.next ? '다음 묶음도 이어서 눌러 주세요.' : '모든 장을 넘겼어요.', 'success');
+          }
+        } catch (err) {
+          if (err?.name === 'AbortError') return;
+          if (err?.name === 'NotAllowedError') { showToast('공유 시트를 열 수 없었어요. 한 번 더 눌러 주세요.'); return; }
+          console.error(err);
+          showToast('공유 중 문제가 생겼어요.', 'error');
+        } finally { paint(); }
+      }
+      function tap(mode) {
+        if (busy) return;
+        if (cache && cache.mode === mode && cache.key === signature(mode)) return share();
+        render(mode);
+      }
+      function init() {
+        byId('photoSaveAllBtn')?.addEventListener('click', () => tap('all'));
+        byId('photoSaveOneBtn')?.addEventListener('click', () => tap('one'));
+      }
+      return { init, paint };
+    })();
+
+    const AppShell = (() => {
+      const byId = id => document.getElementById(id);
+      // B1: the home-screen app and Safari keep separate storage on iPhone. Say so once.
+      async function standaloneNote() {
+        if (!isStandalone() || DeviceSync.active || SafeLS.get('ck_standalone_note') === '1') return;
+        const projects = await IDBStore.listProjects();
+        if (projects.length) return;
+        SafeLS.set('ck_standalone_note', '1');
+        const note = document.createElement('section');
+        note.className = 'ck-home-note';
+        note.setAttribute('role', 'note');
+        note.innerHTML = '<p><b>Safari에서 만든 작업이 안 보이나요?</b><span>홈 화면 앱은 Safari와 저장 공간이 따로예요. Safari에서 JSON 백업을 받아 여기서 불러오거나, 기기 연동으로 가져올 수 있어요.</span></p>' +
+          '<div><button type="button" data-note="json">JSON 불러오기</button><button type="button" data-note="link">기기 연동</button><button type="button" data-note="close" aria-label="안내 닫기">닫기</button></div>';
+        note.addEventListener('click', e => {
+          const k = e.target.closest('[data-note]')?.dataset.note;
+          if (!k) return;
+          if (k === 'json') byId('importJsonHomeBtn')?.click();
+          if (k === 'link') byId('linkMenu')?.click();
+          note.remove();
+        });
+        const main = document.querySelector('#homeView main');
+        main?.insertBefore(note, byId('recentProjectsSection') || main.firstChild);
+      }
+      // B2: offline start and faster loads where the host allows extra files (GitHub Pages).
+      function serviceWorker() {
+        if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+        navigator.serviceWorker.register('sw.js').then(reg => {
+          reg.addEventListener('updatefound', () => {
+            const next = reg.installing;
+            next?.addEventListener('statechange', () => {
+              if (next.state === 'installed' && navigator.serviceWorker.controller) {
+                showToast('새 버전이 있어요', 'info', { label: '새로고침', duration: 10000, onClick: () => location.reload() });
+              }
+            });
+          });
+        }).catch(() => {});
+      }
+      // B8: fewer taps to start from a script.
+      function writer() {
+        const field = byId('quickStartTextarea'), choose = byId('quickStartComboSelect'), paste = byId('quickStartPasteBtn');
+        const last = SafeLS.get('ck_last_combo');
+        if (last && [...choose.options].some(o => o.value === last)) choose.value = last;
+        choose.addEventListener('change', () => SafeLS.set('ck_last_combo', choose.value));
+        if (paste && navigator.clipboard?.readText) {
+          paste.hidden = false;
+          paste.onclick = async () => {
+            try {
+              // Only ever read inside this tap.
+              const text = (await navigator.clipboard.readText()).trim();
+              if (!text) { showToast('복사한 글이 없어요.'); return; }
+              field.value = field.value.trim() ? field.value.trimEnd() + '\n---\n' + text : text;
+              field.dispatchEvent(new Event('input', { bubbles: true }));
+              showToast('복사한 글을 붙여 넣었어요.', 'success');
+            } catch { showToast('붙여넣기를 허용하지 않아서 글을 가져오지 못했어요.', 'error'); }
+          };
+        }
+      }
+      function init() {
+        writer();
+        serviceWorker();
+        standaloneNote();
+        navigator.storage?.persist?.().catch(() => {});
+      }
+      return { init };
+    })();
+
     async function boot() {
       try {
         const intro = document.getElementById('cardkitIntro');
         if (intro) {
-          if (FXEngine.reduced.matches) {
+          // B2: the 1.45 s intro plays on the first launch only, and never with 움직임 줄이기.
+          // B6: nor when the app comes straight back into a project.
+          if (FXEngine.reduced.matches || SafeLS.get('ck_intro_seen') === '1' || ResumeState.pending()) {
             intro.remove();
+            FXEngine.launch();
           } else {
+            SafeLS.set('ck_intro_seen', '1');
             intro.classList.add('is-running');
             // Keep the completed mark readable, then overlap the home entrance.
             window.setTimeout(() => {
@@ -11875,7 +12382,11 @@
         TextBoxPresets.init();
         DesktopFX.init();
         MotionPref.bindToggle();
+        PhotoSaver.init();
+        AppShell.init();
         DeviceSync.start();
+        // B6: a reloaded app goes straight back to the project and slide it was on.
+        try { await ResumeState.resume(); } catch (e) { ResumeState.clear(); }
       } catch (err) {
         console.error('Boot error:', err);
         const box = document.getElementById('globalErrorBanner');
