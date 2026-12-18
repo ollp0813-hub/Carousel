@@ -908,7 +908,75 @@
     .ck-photo-controls #ckStartCrop,.ck-photo-controls label:only-child{background:white;color:#141414;border-color:white}
     #ckTray #inspectorBody #inspRemoveBgImg{font-size:12px;color:#ff9994;min-height:32px;padding:0 4px}
     .ck-photo-controls svg,#ckProofBtn svg{width:18px;height:18px;flex:none}
-    #mobileEditorToolbar #ckPhotoShortcut {order:-3}
+    #mobileEditorToolbar #ckPhotoShortcut,#mobileEditorToolbar #ckPasteShortcut,#mobileEditorToolbar #ckMultiShortcut,#mobileEditorToolbar #ckRecentShortcut {order:-3}
+    #thumbStrip > div{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+    #thumbStrip.ck-thumbs-sorting > div{transition:transform .16s ease}
+    #thumbStrip > div.ck-thumb-dragging{transition:none!important;z-index:20;opacity:1!important;scale:1.08;box-shadow:0 10px 24px #000a;cursor:grabbing}
+    @media(max-width:768px){#canvasScrollArea{touch-action:pan-y pinch-zoom}}
+    #ckHelpDialog{width:min(94vw,520px);margin:auto;padding:0;border-radius:22px;background:#1c1c20;border:1px solid #ffffff1a;color:#fafafa;box-shadow:0 30px 90px #000a}
+    #ckHelpDialog::backdrop{background:#050507ad;backdrop-filter:blur(6px)}
+    #ckHelpDialog[open]{animation:ckOpen .2s var(--ck-ease)}
+    .ck-keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin-top:12px;font-size:13px;align-items:baseline}
+    .ck-keys dt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:700;color:#fff;background:#2a2a30;border:1px solid #ffffff1a;border-radius:7px;padding:3px 7px;white-space:nowrap;justify-self:start}
+    .ck-keys dd{color:#c4c4cc;line-height:1.45}
+    .ck-page-auto{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:#1f1f23;border:1px solid #ffffff14;cursor:pointer}
+    .ck-page-auto input{width:16px;height:16px;margin-top:2px;accent-color:#fff;flex:none}
+    .ck-page-auto span{display:flex;flex-direction:column;gap:2px}
+    .ck-page-auto b{font-size:12px;font-weight:750;color:#fff}
+    .ck-page-auto small{font-size:10.5px;color:#a1a1aa;line-height:1.4}
+    .ck-photo-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .ck-photo-quick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;min-height:56px;border-radius:14px;background:#1f1f23;border:1px solid #ffffff12;color:white;text-align:left}
+    .ck-photo-quick button:hover{background:#2a2a30;border-color:#ffffff2a}
+    .ck-photo-quick b{font-size:12px;font-weight:750;line-height:1.3}
+    .ck-photo-quick small{font-size:10px;color:#a1a1aa;line-height:1.35}
+    .ck-photo-row{display:flex;gap:6px}
+    .ck-photo-row .ck-paste-btn{flex:1}
+    #ckRecentDialog{width:min(94vw,520px);margin:auto;padding:0;border-radius:22px;background:#1c1c20;border:1px solid #ffffff1a;color:#fafafa;box-shadow:0 30px 90px #000a;max-height:86dvh}
+    #ckRecentDialog::backdrop{background:#050507ad;backdrop-filter:blur(6px)}
+    #ckRecentDialog[open]{animation:ckOpen .2s var(--ck-ease)}
+    .ck-recent-head{display:flex;align-items:center;justify-content:space-between}
+    .ck-recent-head h2{font-size:17px;font-weight:780;letter-spacing:-.03em}
+    .ck-recent-head button{width:40px;height:40px;border-radius:50%;color:#c4c4cc;margin-right:-8px}
+    .ck-recent-head button:hover{background:#ffffff10}
+    .ck-recent-note{font-size:12px;color:#a1a1aa;margin:2px 0 12px}
+    .ck-recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:62dvh;overflow-y:auto;overscroll-behavior:contain}
+    .ck-recent-grid button{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#0e0e10;border:1px solid #ffffff10}
+    .ck-recent-grid button:hover,.ck-recent-grid button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+    .ck-recent-grid img{width:100%;height:100%;object-fit:cover;display:block}
+    @media(max-width:768px){#ckRecentDialog{width:100%;max-width:100%;margin:auto auto 0;border-radius:22px 22px 0 0}.ck-recent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    /* The tiny per-thumbnail buttons stay in the DOM as the single source of slide actions
+       (the mobile ••• menu reads them); they are shown as #slideActions instead. */
+    #thumbStrip > div > div.absolute{display:none}
+    .slide-actions{display:flex;gap:4px;padding-right:8px;margin-right:2px;border-right:1px solid #ffffff14}
+    .slide-actions[hidden]{display:none}
+    .slide-actions button{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;color:#d4d4d8;background:#1f1f23;border:1px solid #ffffff12;transition:background-color .15s,color .15s}
+    .slide-actions button:hover:not(:disabled){background:#2a2a30;color:#fff}
+    .slide-actions button.is-danger:hover:not(:disabled){color:#ff8f86}
+    .slide-actions button:disabled{opacity:.3;cursor:default}
+    .slide-actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:768px){.slide-actions{display:none!important}}
+    .ck-toast-action{display:flex;align-items:center;gap:12px;padding-right:6px!important;pointer-events:auto}
+    .ck-toast-action button{min-height:32px;padding:0 12px;border-radius:99px;background:#ffffff1f;font-weight:800;color:inherit}
+    .ck-toast-action button:hover{background:#ffffff33}
+    .ck-paste-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;border-radius:12px;border:1px dashed #55555c;background:transparent;color:#e4e4e7;font-size:12px;font-weight:700;cursor:pointer}
+    .ck-paste-btn:hover{border-color:#a1a1aa;color:white}
+    .ck-paste-btn svg{width:16px;height:16px;flex:none}
+    .ck-paste-hint{font-size:11px;color:#8b8b94;line-height:1.5}
+    #canvasScrollArea.ck-drop{outline:2px dashed #ffffff70;outline-offset:-10px;background:#ffffff06}
+    #ckPasteDialog{width:min(92vw,380px);margin:auto;padding:0;border-radius:22px;background:#1c1c20;border:1px solid #ffffff1a;color:#fafafa;box-shadow:0 30px 90px #000a}
+    #ckPasteDialog::backdrop{background:#050507ad;backdrop-filter:blur(6px)}
+    #ckPasteDialog[open]{animation:ckOpen .2s var(--ck-ease)}
+    .ck-paste-box{padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+    .ck-paste-box img{display:block;width:100%;max-height:30dvh;object-fit:contain;border-radius:12px;background:#0e0e10}
+    .ck-paste-box h2{margin:14px 2px 10px;font-size:16px;font-weight:780;letter-spacing:-.03em}
+    .ck-paste-options{display:grid;gap:8px}
+    .ck-paste-options button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:11px 14px;min-height:52px;border-radius:14px;background:#26262b;border:1px solid #ffffff12;color:white}
+    .ck-paste-options button[hidden]{display:none}
+    .ck-paste-options button:hover,.ck-paste-options button:focus-visible{background:#303036;border-color:#ffffff33}
+    .ck-paste-options b{font-size:14px;font-weight:720}
+    .ck-paste-options small{font-size:12px;color:#a1a1aa}
+    .ck-paste-cancel{display:block;width:100%;margin-top:10px;min-height:44px;border-radius:14px;color:#c4c4cc;font-size:14px;font-weight:650}
+    @media(max-width:768px){#ckPasteDialog{width:100%;max-width:100%;margin:auto auto 0;border-radius:22px 22px 0 0}}
     #liveCanvas .ck-bg-prompt {cursor:pointer;pointer-events:auto;touch-action:manipulation;border-radius:22px;padding:12px 22px;min-width:165px;min-height:152px}
     @media(max-width:768px),(pointer:coarse){
       .ck-focus[open]{width:100%;height:100vh;height:100dvh;border:none;border-radius:0}
@@ -1011,6 +1079,24 @@
     #recentProjectsSection h2{font-size:19px;font-weight:760;letter-spacing:-.035em;margin-bottom:13px}
     #recentProjectsRow{scroll-snap-type:x proximity;padding-bottom:2px}
     #recentProjectsRow{min-height:78px}
+    .recent-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+    #recentProjectsSection .recent-head h2{margin-bottom:0}
+    .recent-nav{display:flex;gap:6px}
+    .recent-nav[hidden]{display:none}
+    .recent-nav button{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#1f1f23;border:1px solid #ffffff14;color:#e4e4e7;transition:background-color .16s,opacity .16s}
+    .recent-nav button:hover:not(:disabled){background:#2a2a30}
+    .recent-nav button:disabled{opacity:.3;cursor:default}
+    #homeView .recent-nav button svg{width:17px;height:17px}
+    .recent-rail{position:relative}
+    .recent-rail::before,.recent-rail::after{content:"";position:absolute;top:0;bottom:2px;width:34px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+    .recent-rail::before{left:0;background:linear-gradient(90deg,#0b0b0d,transparent)}
+    .recent-rail::after{right:0;background:linear-gradient(-90deg,#0b0b0d,transparent)}
+    .recent-rail.can-left::before,.recent-rail.can-right::after{opacity:1}
+    #recentProjectsRow.is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+    #recentProjectsRow.is-dragging *{pointer-events:none}
+    /* Mouse: no snapping, so wheel and drag stop exactly where the user leaves them. */
+    @media(hover:hover) and (pointer:fine){#recentProjectsRow{cursor:grab;scroll-snap-type:none}}
+    @media(hover:none){.recent-nav{display:none!important}}
     .studio-recent{scroll-snap-align:start;flex:none;position:relative;display:flex;gap:10px;align-items:center;width:min(246px,77vw);padding:9px 3px 9px 9px;border-radius:15px;background:#1b1b1f;border:1px solid #ffffff0d}
     .studio-recent:hover{border-color:#ffffff2b}
     .studio-small{flex:none;display:grid;place-items:center;width:56px;height:56px;overflow:hidden;border-radius:7px;letter-spacing:normal}
@@ -1040,7 +1126,9 @@
     .studio-card{min-width:0;position:relative}
     .studio-stack{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;background:#202024;transition:transform .36s var(--ck-ease),box-shadow .3s}
     .studio-stack:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff13;pointer-events:none}
-    .studio-pages{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;aspect-ratio:var(--aspect);position:relative}
+    .studio-pages{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;aspect-ratio:var(--aspect);position:relative;touch-action:pan-y pinch-zoom}
+    /* Touch swipes are driven by JS (direction lock), so snapping pauses while a finger moves the pages. */
+    .studio-pages.is-swiping{scroll-snap-type:none}
     .studio-page{flex:none;width:100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
     .studio-page .mini-slide-outer{letter-spacing:normal;width:100%!important;height:100%!important;position:absolute;inset:0;border-radius:0;pointer-events:none}
     .studio-page .mini-slide-scaler{position:absolute!important;transform-origin:0 0;transform:scale(var(--studio-scale,.16))!important}
@@ -1315,8 +1403,16 @@
       </section>
       <button id="linkBar" hidden><span id="linkBarText" role="status"></span><b>연동 관리  ›</b></button>
       <section id="recentProjectsSection" class="hidden">
-        <h2>이어서 만들기</h2>
-        <div id="recentProjectsRow" class="flex gap-3 overflow-x-auto no-scrollbar"></div>
+        <div class="recent-head">
+          <h2>이어서 만들기</h2>
+          <div id="recentNav" class="recent-nav" hidden>
+            <button id="recentPrev" type="button" aria-label="이전 프로젝트 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button id="recentNext" type="button" aria-label="다음 프로젝트 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="recent-rail">
+          <div id="recentProjectsRow" class="flex gap-3 overflow-x-auto no-scrollbar"></div>
+        </div>
       </section>
       <section class="studio-library" aria-label="템플릿 라이브러리">
         <div class="studio-shelf">
@@ -1396,6 +1492,9 @@
         </button>
         <button id="redoBtn" title="다시 실행 (Ctrl+Y)" class="p-2 rounded-xl hover:bg-elevated text-zinc-300 disabled:opacity-30 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+        </button>
+        <button id="shortcutHelpBtn" type="button" title="단축키 (?)" aria-label="단축키 보기" class="hidden lg:inline-flex p-2 rounded-xl hover:bg-elevated text-zinc-300 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
         </button>
         <button id="openSeriesBtn" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-elevated hover:bg-card border border-line text-[11px] font-bold text-zinc-200 transition">
           <span id="seriesBadgeLabel">Vol.01</span>
@@ -1494,6 +1593,12 @@
 
           <!-- [탭 3] 요소 추가 & 슬라이드 레이아웃 교체 -->
           <div id="ltab-add" class="ltab-pane hidden space-y-4">
+            <h3 class="text-xs font-extrabold text-white">사진 빠르게 넣기</h3>
+            <div class="ck-photo-quick">
+              <button type="button" data-photo-quick="multi"><b>여러 장 한 번에</b><small>장마다 차례로 넣어요</small></button>
+              <button type="button" data-photo-quick="recent"><b>최근 사진</b><small>넣었던 사진 다시 쓰기</small></button>
+              <button type="button" data-photo-quick="paste"><b>붙여넣기</b><small>Ctrl+V(⌘V)도 돼요</small></button>
+            </div>
             <h3 class="text-xs font-extrabold text-white">현재 장에 요소 추가</h3>
             <div class="grid grid-cols-2 gap-2">
               <button data-add-el="text" class="add-el-btn p-3 rounded-2xl bg-elevated hover:bg-card border border-line text-left transition">
@@ -1634,6 +1739,12 @@
         <div id="mobileThumbDock" class="shrink-0 bg-panel border-t border-line px-3 py-2.5 flex items-center justify-between gap-3 z-20 safe-pb">
           <div id="thumbStrip" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
           <div class="shrink-0 flex items-center gap-1.5 pl-2 border-l border-line">
+            <div id="slideActions" class="slide-actions" role="group" aria-label="현재 슬라이드 관리">
+              <button type="button" data-slide-act="‹" title="앞으로 이동" aria-label="현재 장을 앞으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" data-slide-act="›" title="뒤로 이동" aria-label="현재 장을 뒤로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              <button type="button" data-slide-act="❐" title="장 복제" aria-label="현재 장 복제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 5V4H4v11h1"/></svg></button>
+              <button type="button" data-slide-act="×" title="장 삭제" aria-label="현재 장 삭제" class="is-danger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+            </div>
             <button id="addSlideQuickBtn" title="슬라이드 추가" class="w-10 h-12 rounded-lg border-2 border-dashed border-zinc-600 hover:border-white flex items-center justify-center text-zinc-300 hover:text-white transition">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
             </button>
@@ -1669,6 +1780,18 @@
           <button id="ckPhotoShortcut" class="mob-tool-btn" type="button" aria-label="배경 사진">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 6"/></svg>
             <span>배경 사진</span>
+          </button>
+          <button id="ckPasteShortcut" class="mob-tool-btn" type="button" aria-label="복사한 이미지 붙여넣기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6v15.5h12V5.5h-3M9 12h6M9 16h4"/></svg>
+            <span>붙여넣기</span>
+          </button>
+          <button id="ckMultiShortcut" class="mob-tool-btn" type="button" aria-label="사진 여러 장 한 번에 넣기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7h14v13H7zM3 17V3h14M7 16l4-4 3 3 2-2 5 5"/></svg>
+            <span>여러 장</span>
+          </button>
+          <button id="ckRecentShortcut" class="mob-tool-btn" type="button" aria-label="최근 사진">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0-9-9M3 12V7M3 12h5M12 7v5l3 2"/></svg>
+            <span>최근 사진</span>
           </button>
           <button data-mobdrawer="right" class="mob-drawer-btn mob-tool-btn" type="button" aria-label="속성 편집">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
@@ -2111,6 +2234,46 @@
     const escapeHtml = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const stripHtml = (s = '') => String(s).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
 
+    /* 쪽 번호 자동: a page number on a slide ("1", "01", "1/4", "01 / 07") follows the slide's place.
+       el.pageAuto = { pad, sep } keeps the look; false = the user turned it off or wrote their own text.
+       el.pageShown = what was written last, so a hand edit is noticed and respected. */
+    const PageNumbers = {
+      ROLES: ['page', 'page_pill', 'footer'],
+      parse(text) {
+        const m = /^(\d{1,3})(?:(\s*\/\s*)(\d{1,3}))?$/.exec(String(text).trim());
+        return m ? { pad: m[1].length > 1 && m[1][0] === '0', sep: m[2] ?? null } : null;
+      },
+      format(f, n, total) {
+        const num = v => f.pad ? String(v).padStart(2, '0') : String(v);
+        return f.sep == null ? num(n) : num(n) + f.sep + num(total);
+      },
+      // Can this element be a page number? (for the inspector switch)
+      fits(el) {
+        return !!el && (el.type === 'text' || el.type === 'badge') && !!this.parse(stripHtml(el.content || ''));
+      },
+      sync(slides = AppState.slides) {
+        const total = slides.length;
+        slides.forEach((slide, i) => {
+          for (const el of slide.elements || []) {
+            if ((el.type !== 'text' && el.type !== 'badge') || el.pageAuto === false) continue;
+            const text = stripHtml(el.content || '').trim();
+            const f = this.parse(text);
+            if (!el.pageAuto) {
+              if (!f || !this.ROLES.includes(el.role)) continue;
+              el.pageAuto = f;
+            } else if (el.pageShown != null && text !== el.pageShown) {
+              // Changed by hand: keep it unless it is just the right number in another style.
+              if (!f || text !== this.format(f, i + 1, total)) { el.pageAuto = false; continue; }
+              el.pageAuto = f;
+            }
+            const out = this.format(el.pageAuto, i + 1, total);
+            if (text !== out) el.content = out;
+            el.pageShown = out;
+          }
+        });
+      },
+    };
+
     /** 구겨진 종이 질감 & 모눈/체크/메모장 Procedural DataURL 캐시 생성 (외부 의존 제로, Export 100% 호환) */
     let CACHED_PAPER_DATAURL = null;
     const TEXTURE_CACHE = new Map();
@@ -2436,7 +2599,8 @@
     }
 
     /** 토스트 메시지 */
-    function showToast(msg, type = 'info') {
+    /** action: { label, onClick, duration } adds one button (e.g. 되돌리기) and keeps the toast up longer. */
+    function showToast(msg, type = 'info', action = null) {
       const container = document.getElementById('toastContainer');
       if (!container) return;
       const el = document.createElement('div');
@@ -2447,12 +2611,24 @@
         : 'bg-zinc-900 text-white border border-zinc-600';
       el.className = `${tone} px-4 py-2 rounded-full text-xs font-bold shadow-2xl transition-all duration-200`;
       el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
+      let timer = 0;
+      const dismiss = () => {
+        clearTimeout(timer);
         el.style.opacity = '0';
         el.style.transform = 'translateY(8px)';
         setTimeout(() => el.remove(), 220);
-      }, 2200);
+      };
+      if (action) {
+        el.classList.add('ck-toast-action');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = action.label;
+        btn.onclick = () => { dismiss(); action.onClick(); };
+        el.appendChild(btn);
+      }
+      container.appendChild(el);
+      timer = setTimeout(dismiss, action?.duration || 2200);
+      return dismiss;
     }
 
     /** 안전한 LocalStorage 래퍼 (샌드박스 iframe SecurityError 폴백) */
@@ -4771,23 +4947,7 @@
             else if (act === 'logo') document.getElementById('inspLogoFile')?.click();
             else if (act === 'props') UIController.openMobileDrawer('right');
             else if (act === 'upload') {
-              const inp = document.createElement('input');
-              inp.type = 'file';
-              inp.accept = 'image/*';
-              inp.onchange = async () => {
-                const file = inp.files?.[0];
-                if (!file) return;
-                const dataUrl = await ExportEngine.readFileAsOptimizedDataUrl(file, 2160);
-                AppState.pushHistory();
-                el.imageAssetId = await IDBStore.saveAsset(dataUrl);
-                el.imgTransform = { scale: 1, panX: 0, panY: 0 };
-                this.renderLiveCanvas();
-                UIController.renderInspector();
-                UIController.renderThumbStrip();
-                scheduleAutoSave();
-                showToast('사진이 적용되었습니다.', 'success');
-              };
-              inp.click();
+              ImageInbox.pickFile({ el, choice: 'frame' });
             } else if (act === 'dup') {
               const slide = AppState.getCurrentSlide();
               if (!slide) return;
@@ -5290,22 +5450,7 @@
           if (el.imageAssetId) {
             this.enterCropMode(elId);
           } else {
-            const inp = document.createElement('input');
-            inp.type = 'file';
-            inp.accept = 'image/*';
-            inp.onchange = async () => {
-              const file = inp.files?.[0];
-              if (!file) return;
-              const dataUrl = await ExportEngine.readFileAsOptimizedDataUrl(file, 2160);
-              AppState.pushHistory();
-              el.imageAssetId = await IDBStore.saveAsset(dataUrl);
-              el.imgTransform = { scale: 1, panX: 0, panY: 0 };
-              CanvasRenderer.renderLiveCanvas();
-              UIController.renderInspector();
-              UIController.renderThumbStrip();
-              scheduleAutoSave();
-            };
-            inp.click();
+            ImageInbox.pickFile({ el, choice: 'frame' });
           }
         }
       },
@@ -5389,7 +5534,7 @@
         const el = AppState.getSelectedElement();
         if (!el) return;
 
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'd') {
           e.preventDefault();
           const slide = AppState.getCurrentSlide();
           AppState.pushHistory();
@@ -5407,10 +5552,18 @@
         }
 
         const step = e.shiftKey ? 10 : 1;
-        if (e.key === 'ArrowLeft') { e.preventDefault(); el.x -= step; }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); el.x += step; }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); el.y -= step; }
-        else if (e.key === 'ArrowDown') { e.preventDefault(); el.y += step; }
+        const arrow = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+        if (arrow) {
+          e.preventDefault();
+          // One undo step per burst of nudges, not one per key press.
+          const now = performance.now();
+          if (this.nudge?.id !== el.id || now - this.nudge.at > 800) AppState.pushHistory();
+          this.nudge = { id: el.id, at: now };
+          el.x += arrow[0] * step;
+          el.y += arrow[1] * step;
+          clearTimeout(this.nudgeThumbs);
+          this.nudgeThumbs = setTimeout(() => UIController.renderThumbStrip(), 500);
+        }
         else if (e.key === 'Delete' || e.key === 'Backspace') {
           e.preventDefault();
           const slide = AppState.getCurrentSlide();
@@ -5797,7 +5950,8 @@
           const ctx = canvas.getContext('2d',{alpha:true});
           ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img,0,0,canvas.width,canvas.height);
-          const jpeg = !logo && /^image\/jpe?g$/i.test(file.type);
+          // Copied images always arrive as PNG. Store opaque photos as JPEG so one paste is not 5–10MB.
+          const jpeg = !logo && (/^image\/jpe?g$/i.test(file.type) || !this.hasTransparency(img));
           const data = canvas.toDataURL(jpeg ? 'image/jpeg' : 'image/png',0.92);
           if (data === 'data:,') throw new Error('이미지를 변환할 수 없습니다.');
           return data;
@@ -5813,6 +5967,18 @@
         } finally {
           URL.revokeObjectURL(objectUrl);
         }
+      },
+
+      hasTransparency(img) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = c.height = 48;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, 48, 48);
+          const d = ctx.getImageData(0, 0, 48, 48).data;
+          for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true;
+          return false;
+        } catch { return true; }
       },
 
       ensureExportLibs(needZip = false) {
@@ -6161,6 +6327,49 @@
         }
       },{rootMargin:'320px 0px'}) : null;
 
+      /* Touch swipe with a direction lock. The pages only accept vertical panning natively
+         (touch-action:pan-y), so a vertical drag always scrolls the page. A clearly horizontal
+         drag is followed by hand and then settles on one page. */
+      function swipe(pages,count,warm) {
+        let s=null, blockClick=false;
+        pages.addEventListener('pointerdown',e=>{
+          if(e.pointerType==='mouse'||!e.isPrimary)return;
+          s={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,left:pages.scrollLeft,t:e.timeStamp,dragging:false};
+        },{passive:true});
+        pages.addEventListener('pointermove',e=>{
+          if(!s||e.pointerId!==s.id)return;
+          const dx=e.clientX-s.x, dy=e.clientY-s.y;
+          if(!s.dragging) {
+            if(Math.abs(dy)>8&&Math.abs(dy)>=Math.abs(dx)){s=null;return}
+            if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.4)return;
+            s.dragging=true;warm();pages.classList.add('is-swiping');
+            s.x=e.clientX;s.left=pages.scrollLeft;s.t=e.timeStamp;
+          }
+          s.lastX=e.clientX;
+          pages.scrollLeft=s.left-(e.clientX-s.x);
+        },{passive:true});
+        const end=e=>{
+          if(!s||e.pointerId!==s.id)return;
+          const st=s;s=null;
+          if(!st.dragging)return;
+          blockClick=true;setTimeout(()=>{blockClick=false},400);
+          const w=pages.clientWidth||1, dx=st.lastX-st.x, v=dx/Math.max(16,e.timeStamp-st.t);
+          const from=Math.round(st.left/w);
+          let to=from;
+          if(dx<-w*.18||v<-.4)to=from+1;
+          else if(dx>w*.18||v>.4)to=from-1;
+          to=Math.max(0,Math.min(count-1,to));
+          pages.scrollTo({left:to*w,behavior:motion()});
+          let done=false;
+          const settle=()=>{if(done)return;done=true;pages.classList.remove('is-swiping')};
+          pages.addEventListener('scrollend',settle,{once:true});
+          setTimeout(settle,520);
+        };
+        pages.addEventListener('pointerup',end);
+        pages.addEventListener('pointercancel',end);
+        pages.addEventListener('click',e=>{if(blockClick){e.preventDefault();e.stopPropagation()}},true);
+      }
+
       function itemsFor(tab) {
         if(tab==='combos') {
           const filter=AppState.homeComboFilter;
@@ -6250,11 +6459,12 @@
           };
         }
         pages.paint=()=>paint(0);
-        // Warm just the selected set when a swipe begins.
+        // Warm just the selected set when a swipe actually begins (not on every touch while scrolling).
         if (slides.length>1) {
-          const warm=()=>slots.forEach((_,i)=>paint(i));
-          pages.addEventListener('pointerdown',warm,{once:true,passive:true});
-          stack.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')warm()},{once:true,passive:true});
+          let warmed=false;
+          const warm=()=>{if(warmed)return;warmed=true;slots.forEach((_,i)=>paint(i))};
+          stack.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')warm()},{passive:true});
+          swipe(pages,slides.length,warm);
         }
         resize.observe(pages);
         if(visible) visible.observe(pages);
@@ -6302,6 +6512,81 @@
       return {render,bind,placeMarker};
     })();
 
+
+    /* '이어서 만들기' rail for mouse users: arrow buttons, vertical wheel → horizontal, and drag to scroll.
+       Touch keeps its native swipe. */
+    const RecentRail = (() => {
+      const row=document.getElementById('recentProjectsRow');
+      const rail=row.parentElement, nav=document.getElementById('recentNav');
+      const prev=document.getElementById('recentPrev'), next=document.getElementById('recentNext');
+      const motion=()=>FXEngine.reduced.matches?'instant':'smooth';
+      const maxLeft=()=>row.scrollWidth-row.clientWidth;
+      let frame=0, wheelTimer=0, drag=null, blockClick=false;
+      function update() {
+        cancelAnimationFrame(frame);
+        frame=requestAnimationFrame(()=>{
+          const max=maxLeft(), left=row.scrollLeft;
+          nav.hidden=max<=2;
+          prev.disabled=left<=2;
+          next.disabled=left>=max-2;
+          rail.classList.toggle('can-left',left>2);
+          rail.classList.toggle('can-right',left<max-2);
+        });
+      }
+      function page(dir) {
+        const card=row.querySelector('.studio-recent');
+        const step=card?card.getBoundingClientRect().width+12:240;
+        const n=Math.max(1,Math.floor(row.clientWidth/step));
+        row.scrollBy({left:dir*n*step,behavior:motion()});
+      }
+      prev.onclick=()=>page(-1);
+      next.onclick=()=>page(1);
+      row.addEventListener('scroll',update,{passive:true});
+      // A plain mouse wheel only scrolls vertically; move the rail first, then let the page continue at either end.
+      row.addEventListener('wheel',e=>{
+        if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+        const max=maxLeft();
+        if(max<=2)return;
+        const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?row.clientWidth:1);
+        if((d<0&&row.scrollLeft<=0)||(d>0&&row.scrollLeft>=max-1))return;
+        e.preventDefault();
+        row.classList.add('is-dragging');
+        row.scrollLeft+=d;
+        clearTimeout(wheelTimer);
+        wheelTimer=setTimeout(()=>row.classList.remove('is-dragging'),160);
+      },{passive:false});
+      row.addEventListener('pointerdown',e=>{
+        if(e.pointerType!=='mouse'||e.button!==0)return;
+        drag={id:e.pointerId,x:e.clientX,left:row.scrollLeft,moved:false};
+      });
+      row.addEventListener('pointermove',e=>{
+        if(!drag||e.pointerId!==drag.id)return;
+        const dx=e.clientX-drag.x;
+        if(!drag.moved) {
+          if(Math.abs(dx)<6)return;
+          drag.moved=true;
+          try{row.setPointerCapture(drag.id)}catch{}
+          row.classList.add('is-dragging');
+        }
+        row.scrollLeft=drag.left-dx;
+      });
+      const stop=e=>{
+        if(!drag||e.pointerId!==drag.id)return;
+        if(drag.moved){
+          blockClick=true;
+          setTimeout(()=>{blockClick=false},0);
+          row.classList.remove('is-dragging');
+        }
+        drag=null;
+      };
+      row.addEventListener('pointerup',stop);
+      row.addEventListener('pointercancel',stop);
+      row.addEventListener('click',e=>{if(blockClick){e.preventDefault();e.stopPropagation();blockClick=false}},true);
+      row.addEventListener('dragstart',e=>e.preventDefault());
+      if(window.ResizeObserver)new ResizeObserver(update).observe(row);
+      new MutationObserver(update).observe(row,{childList:true});
+      return {update};
+    })();
 
     const UIController = {
       tempProfileAvatar: '',
@@ -6392,6 +6677,7 @@
       },
 
       refreshEditor() {
+        PageNumbers.sync();
         document.getElementById('editorTitleInput').value = AppState.projectTitle;
         document.getElementById('seriesBadgeLabel').textContent = `Vol.${String(AppState.volumeNumber).padStart(2, '0')}`;
         this.updateRatioButtons();
@@ -6475,9 +6761,10 @@
         const token = this.recentToken = Symbol();
         row.replaceChildren();
         if(pendingSave)await pendingSave;
-        const projects = await IDBStore.listProjects();
+        const projects = (await IDBStore.listProjects()).filter(p=>!this.pendingDeletes?.has(p.id));
         if (token!==this.recentToken) return;
         section.classList.toggle('hidden',projects.length===0);
+        const thumbs=[];
         for(const proj of projects.slice(0,12)) {
           const ratio = proj.aspectRatio || '4:5';
           const card=document.createElement('div');
@@ -6500,21 +6787,33 @@
           del.className='studio-delete';
           del.setAttribute('aria-label',proj.title+' 삭제');
           del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-14 0 1 14h10l1-14M9 7V4h6v3m-5 4v6m4-6v6"/></svg>';
-          del.onclick=async()=>{
-            if (!confirm('‘'+proj.title+'’ 프로젝트를 삭제할까요? '+DeviceSync.deleteMessage())) return;
-            await IDBStore.deleteProject(proj.id);
-            this.renderRecentProjects();
-            showToast('프로젝트가 삭제되었습니다.');
+          // Hide at once and delete for real only after the 되돌리기 window has passed.
+          del.onclick=()=>{
+            const pending=this.pendingDeletes||(this.pendingDeletes=new Map());
+            card.remove();
+            section.classList.toggle('hidden',!row.children.length);
+            const timer=setTimeout(async()=>{
+              pending.delete(proj.id);
+              await IDBStore.deleteProject(proj.id);
+            },6000);
+            pending.set(proj.id,timer);
+            const note=DeviceSync.deleteMessage();
+            showToast('‘'+proj.title+'’ 삭제됨'+(note?' · '+note:''),'info',{label:'되돌리기',duration:6000,onClick:()=>{
+              clearTimeout(pending.get(proj.id));
+              pending.delete(proj.id);
+              this.renderRecentProjects();
+            }});
           };
           card.append(thumb,open,del);
           row.appendChild(card);
-          if(proj.slides[0]) {
-            await IDBStore.preloadAssetsForSlides(proj.slides.slice(0,1));
+          // Load every thumbnail at once instead of one after another.
+          if(proj.slides[0]) thumbs.push(IDBStore.preloadAssetsForSlides(proj.slides.slice(0,1)).then(()=>{
             if(token!==this.recentToken)return;
             const slide=AdaptiveLayout.restore(deepClone(proj.slides[0]),ratio);
             thumb.append(CanvasRenderer.createMiniSlideEl(slide,Math.round(56*RATIO_DIMS[ratio].w/1080),ratio));
-          }
+          }).catch(()=>{}));
         }
+        await Promise.all(thumbs);
       },
 
 
@@ -6578,13 +6877,26 @@
         const strip = document.getElementById('thumbStrip');
         if (!strip) return;
         strip.innerHTML = '';
+        // Reuse the preview of every slide that did not change: rebuilding all of them on each edit is slow on phones.
+        const cache = this.thumbCache || (this.thumbCache = new Map());
+        const next = new Map();
+        const brand = JSON.stringify(AppState.brandProfile || {});
+        let brandSig = 0;
+        for (let i = 0; i < brand.length; i++) brandSig = (brandSig * 31 + brand.charCodeAt(i)) | 0;
+        const assetsReady = (slide) => [slide.bgImageId, ...slide.elements.map((e) => e.imageAssetId)]
+          .filter(Boolean).map((id) => IDBStore.assetCache.has(id) ? 1 : 0).join('');
         AppState.slides.forEach((slide, idx) => {
           const wrap = document.createElement('div');
           wrap.className = `shrink-0 relative group cursor-pointer rounded-lg p-0.5 transition ${idx === AppState.currentSlideIndex ? 'ring-2 ring-white bg-elevated' : 'opacity-70 hover:opacity-100'}`;
           const thumbWidth = MobileDock.enabled()
             ? Math.min(54, Math.round(64 * AppState.getDims().w / AppState.getDims().h))
             : window.innerWidth < 1024 ? 54 : 46;
-          const mini = CanvasRenderer.createMiniSlideEl(slide, thumbWidth, AppState.aspectRatio);
+          const marks = [AppState.selectedElementId, AppState.editingElementId, AppState.croppingElementId]
+            .map((id) => id && slide.elements.some((e) => e.id === id) ? id : '').join(',');
+          const key = [thumbWidth, AppState.aspectRatio, brandSig, marks, assetsReady(slide), JSON.stringify(slide)].join('|');
+          let mini = cache.get(key);
+          if (!mini || next.has(key)) mini = CanvasRenderer.createMiniSlideEl(slide, thumbWidth, AppState.aspectRatio);
+          next.set(key, mini);
           wrap.appendChild(mini);
 
           const numBadge = document.createElement('span');
@@ -6670,8 +6982,24 @@
           };
           strip.appendChild(wrap);
         });
+        this.thumbCache = next;
+        this.syncSlideActions();
         this.updateSlideCounter();
         MobileDock.thumbs();
+      },
+
+      // Desktop slide actions mirror the current thumbnail's hidden buttons.
+      syncSlideActions() {
+        const bar = document.getElementById('slideActions');
+        if (!bar) return;
+        const current = document.getElementById('thumbStrip').children[AppState.currentSlideIndex];
+        const buttons = [...(current?.querySelectorAll(':scope > div.absolute button') || [])];
+        bar.hidden = AppState.slides.length <= 1;
+        bar.querySelectorAll('[data-slide-act]').forEach((b) => {
+          const source = buttons.find((x) => x.textContent === b.dataset.slideAct);
+          b.disabled = !source;
+          b.onclick = () => source?.click();
+        });
       },
 
       /* ---------- 우측 인스펙터 렌더링 ---------- */
@@ -6735,6 +7063,12 @@
                 </label>
                 ${slide.bgImageId ? `<button type="button" id="ckStartCrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>자르기</button>` : ''}
               </div>
+              <button type="button" id="inspBgPaste" class="ck-paste-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6v15.5h12V5.5h-3M9 12h6M9 16h4"/></svg>복사한 이미지를 배경으로 붙여넣기</button>
+              <div class="ck-photo-row">
+                <button type="button" id="inspBgRecent" class="ck-paste-btn" style="border-style:solid">최근 사진</button>
+                <button type="button" id="inspBgMulti" class="ck-paste-btn" style="border-style:solid">여러 장 배경으로</button>
+              </div>
+              <p class="ck-paste-hint hidden lg:block">핀터레스트 등에서 ‘이미지 복사’ 후 Ctrl+V(⌘V)를 누르거나, 이미지를 캔버스로 끌어다 놓아도 돼요.</p>
               ${slide.bgImageId ? `
                 <div class="space-y-2 pt-2">
                   <div><div class="flex justify-between text-[10px] text-zinc-400 mb-1"><span>확대(Zoom)</span><span>${(slide.bgTransform?.scale || 1).toFixed(2)}x</span></div><input id="inspBgZoom" type="range" min="1" max="5" step="0.05" value="${slide.bgTransform?.scale || 1}" class="studio-slider" /></div>
@@ -6806,6 +7140,12 @@
           });
           const startCrop = body.querySelector('#ckStartCrop');
           if (startCrop) startCrop.onclick=PhotoEditor.open;
+          const bgPaste = body.querySelector('#inspBgPaste');
+          if (bgPaste) bgPaste.onclick = () => { this.closeMobileDrawers(); ImageInbox.fromClipboard({ choice: 'bg' }); };
+          const bgRecent = body.querySelector('#inspBgRecent');
+          if (bgRecent) bgRecent.onclick = () => { this.closeMobileDrawers(); ImageInbox.openRecent({ choice: 'bg' }); };
+          const bgMulti = body.querySelector('#inspBgMulti');
+          if (bgMulti) bgMulti.onclick = () => { this.closeMobileDrawers(); ImageInbox.pickFile({ choice: 'bg' }, true); };
           const bgInp = body.querySelector('#inspBgImgInput');
           bgInp.onchange = async () => {
             const file=bgInp.files?.[0];
@@ -6888,6 +7228,11 @@
           html += `
             <div class="space-y-3">
               <button id="inspEditTextBtn" class="w-full py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-extrabold transition">텍스트 직접 편집 (부분 강조 지원)</button>
+              ${el.pageAuto || PageNumbers.fits(el) ? `
+                <label class="ck-page-auto">
+                  <input id="inspPageAuto" type="checkbox" ${el.pageAuto ? 'checked' : ''} />
+                  <span><b>쪽 번호 자동</b><small>${el.pageAuto ? '장을 추가·삭제·이동하면 번호가 저절로 바뀌어요' : '켜면 이 숫자가 장 순서를 따라가요'}</small></span>
+                </label>` : ''}
               <div>
                 <label class="text-[10px] font-bold text-zinc-400 block mb-1">폰트 (눈누 무료 한글 폰트 포함)</label>
                 <select id="inspFont" class="w-full bg-base border border-line rounded-xl px-3 py-2 text-xs text-white">
@@ -6943,7 +7288,10 @@
                 ${el.imageAssetId ? '사진 교체하기' : '사진 업로드'}
                 <input id="inspElImgInput" type="file" accept="image/*" class="hidden" />
               </label>
+              <button type="button" id="inspImgPaste" class="ck-paste-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6v15.5h12V5.5h-3M9 12h6M9 16h4"/></svg>복사한 이미지 붙여넣기</button>
+              <button type="button" id="inspImgRecent" class="ck-paste-btn" style="border-style:solid">최근 사진에서 고르기</button>
               ${el.imageAssetId ? `
+                <button type="button" id="inspImgToBg" class="ck-paste-btn" style="border-style:solid">이 사진을 배경으로 설정</button>
                 <button type="button" id="inspImageAsLogo" class="ck-logo-button w-full">로고로 사용</button>
                 <button id="inspEnterCropBtn" class="w-full py-2 rounded-xl bg-yellow-400 text-black text-xs font-extrabold">크롭 / 위치 이동 모드</button>
                 <div><div class="flex justify-between text-[10px] text-zinc-400 mb-1"><span>줌 (Zoom)</span><span>${(el.imgTransform?.scale || 1).toFixed(2)}x</span></div><input id="inspImgZoom" type="range" min="1" max="3.5" step="0.05" value="${el.imgTransform?.scale || 1}" class="studio-slider" /></div>
@@ -7073,6 +7421,18 @@
           this.closeMobileDrawers();
           InteractionEngine.enterTextEdit(el.id);
         });
+        bind('#inspPageAuto', 'change', (e) => {
+          AppState.pushHistory();
+          if (e.target.checked) {
+            el.pageAuto = PageNumbers.parse(stripHtml(el.content || '')) || { pad: false, sep: null };
+            delete el.pageShown;
+          } else {
+            el.pageAuto = false;
+          }
+          this.refreshEditor();
+          scheduleAutoSave();
+          showToast(e.target.checked ? '쪽 번호가 장 순서를 따라가요.' : '쪽 번호 자동을 껐어요. 지금 숫자가 그대로 남아요.');
+        });
         bind('#inspFont', 'change', (e) => { AppState.pushHistory(); el.style.fontFamily = e.target.value; CanvasRenderer.renderLiveCanvas(); this.renderThumbStrip(); scheduleAutoSave(); });
         bind('#inspFontSize', 'input', (e) => { el.style.fontSize = Math.max(10, Number(e.target.value) || 32); CanvasRenderer.renderLiveCanvas(); scheduleAutoSave(); });
         bind('#inspWeight', 'change', (e) => { AppState.pushHistory(); el.style.fontWeight = Number(e.target.value); CanvasRenderer.renderLiveCanvas(); scheduleAutoSave(); });
@@ -7173,19 +7533,14 @@
         });
 
         // 이미지 프레임 전용
-        bind('#inspElImgInput', 'change', async (e) => {
+        bind('#inspElImgInput', 'change', (e) => {
           const file = e.target.files?.[0];
-          if (!file) return;
-          const dataUrl = await ExportEngine.readFileAsOptimizedDataUrl(file, 2160);
-          AppState.pushHistory();
-          el.imageAssetId = await IDBStore.saveAsset(dataUrl);
-          el.imgTransform = { scale: 1, panX: 0, panY: 0 };
-          CanvasRenderer.renderLiveCanvas();
-          this.renderThumbStrip();
-          this.renderInspector();
-          scheduleAutoSave();
-          showToast('사진이 적용되었습니다.', 'success');
+          e.target.value = '';
+          if (file) ImageInbox.place(file, { el, choice: 'frame' });
         });
+        bind('#inspImgPaste', 'click', () => { this.closeMobileDrawers(); ImageInbox.fromClipboard({ el, choice: 'frame' }); });
+        bind('#inspImgToBg', 'click', () => { this.closeMobileDrawers(); ImageInbox.toBackground(el); });
+        bind('#inspImgRecent', 'click', () => { this.closeMobileDrawers(); ImageInbox.openRecent({ el, choice: 'frame' }); });
         bind('#inspEnterCropBtn', 'click', () => {
           this.closeMobileDrawers();
           InteractionEngine.enterCropMode(el.id);
@@ -8032,6 +8387,11 @@
         shade:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M12 2v20M16 5v14M20 8v8',
         left:'M20 12H4M11 5l-7 7 7 7',right:'M4 12h16M13 5l7 7-7 7',
         logo:'M12 2l9 5v10l-9 5-9-5V7l9-5zM8 14l4-7 4 7-4 3-4-3z',
+        paste:'M9 4h6v3H9zM9 5.5H6v15.5h12V5.5h-3M9 12h6M9 16h4',
+        toBg:'M3 4h18v16H3zM8 9h8v6H8z',
+        recent:'M12 21a9 9 0 1 0-9-9M3 12V7M3 12h5M12 7v5l3 2',
+        pageNo:'M4 4h16v16H4zM9 9.5l2-1.5v8M14 16h3',
+        multi:'M7 7h14v13H7zM3 17V3h14M7 16l4-4 3 3 2-2 5 5',
         more:'M4 12h.1M12 12h.1M20 12h.1'
       };
       const icon = id => id === 'size' ? '가' : id === 'font' ? 'Aa' :
@@ -8152,11 +8512,16 @@
         const click = id => () => byId(id)?.click();
         if (!el) {
           if (AppState.getCurrentSlide()?.bgImageId) add('bgCrop','자르기','crop',PhotoEditor.open);
-          add('picture','배경 사진','photo'); add('bg','배경색','color');
+          add('picture','배경 사진','photo');
+          add('pasteBg','붙여넣기','paste',() => ImageInbox.fromClipboard({choice:'bg'}));
+          add('recentBg','최근 사진','recent',() => ImageInbox.openRecent({choice:'bg'}));
+          add('multiBg','여러 장','multi',() => ImageInbox.pickFile({choice:'bg'},true));
+          add('bg','배경색','color');
           add('texture','질감'); add('shade','오버레이'); add('ratio','화면 비율');
         } else {
           if (isText(el)) {
             add('edit','글 고치기','edit',click('inspEditTextBtn'));
+            if (el.pageAuto || PageNumbers.fits(el)) add('pageNo',el.pageAuto?'번호 자동 끄기':'번호 자동','pageNo',click('inspPageAuto'));
             add('color','글자색'); add('size','글자 크기'); add('space','자간·행간');
             add('font','글꼴·굵기'); add('align','정렬'); add('box','상자 꾸밈'); add('fx','글자 효과');
           } else if (el.type === 'logo') {
@@ -8166,7 +8531,10 @@
             add('detail',el.imageAssetId?'로고 설정':'문구 편집',el.imageAssetId?'filter':'edit');
           } else if (el.type === 'image') {
             add('photo',el.imageAssetId?'사진 교체':'사진 첨부','photo',click('inspElImgInput'));
+            add('paste','붙여넣기','paste',() => ImageInbox.fromClipboard({el,choice:'frame'}));
+            add('recent','최근 사진','recent',() => ImageInbox.openRecent({el,choice:'frame'}));
             if (el.imageAssetId) {
+              add('toBg','배경으로','toBg',() => ImageInbox.toBackground(el));
               add('asLogo','로고로 사용','logo',click('inspImageAsLogo'));
               add('crop','자르기','crop',click('inspEnterCropBtn')); add('zoom','확대');
               add('filter','사진 필터');
@@ -8708,6 +9076,651 @@
         btn.querySelector('path').setAttribute('d',hasImage?'M6 2v16h16M2 6h16v16':'M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 6M15 9a1 1 0 1 0 2 0 1 1 0 1 0-2 0');
       }
       return {init,open,pick,sync,active:()=>dialog.open||proof.open};
+    })();
+
+    /* Put copied images straight into the card: Ctrl+V / ⌘V, the 붙여넣기 buttons
+       (navigator.clipboard.read, needed on phones) and drag & drop onto the canvas. */
+    const ImageInbox = (() => {
+      const get = id => document.getElementById(id);
+      const IMG_URL = /^data:image\/|^https?:\/\/\S+\.(jpe?g|png|webp|gif|avif)(\?\S*)?$/i;
+      let busy = false, dialog = null, tray = null;
+      const isField = n => !!n && /^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName);
+      function blocked() {
+        return AppState.view !== 'editor' || PhotoEditor.active() ||
+          !get('modalBackdrop')?.classList.contains('hidden') || !!dialog?.open || !!tray?.open;
+      }
+      const imagesIn = dt => {
+        const out = [];
+        for (const it of dt?.items || []) if (it.kind === 'file' && it.type.startsWith('image/')) { const f = it.getAsFile(); if (f) out.push(f); }
+        if (!out.length) out.push(...[...(dt?.files || [])].filter(f => f.type.startsWith('image/')));
+        return out;
+      };
+      function urlFrom(dt) {
+        const html = dt.getData('text/html');
+        if (html) {
+          const src = new DOMParser().parseFromString(html, 'text/html').querySelector('img[src]')?.getAttribute('src');
+          if (src && /^(https?:|data:image\/)/i.test(src)) return src;
+        }
+        const text = (dt.getData('text/uri-list') || dt.getData('text/plain') || '').trim().split(/\s+/)[0];
+        return IMG_URL.test(text) ? text : '';
+      }
+      const emptyFrames = slide => slide.elements.filter(e => e.type === 'image' && !e.imageAssetId);
+      // A slide's next empty photo spot: a photo frame, or the background a template asks a photo for.
+      const openSlot = slide => emptyFrames(slide)[0] || (!slide.bgImageId && slide.bgPlaceholder ? 'bg' : null);
+      const undoHint = () => matchMedia('(pointer:coarse)').matches ? '되돌리려면 위쪽 ↶ 버튼을 누르세요.' : '되돌리기는 Ctrl+Z(⌘Z)';
+      const resetFrame = { scale: 1, panX: 0, panY: 0 };
+      function setBackground(slide, id) {
+        slide.bgImageId = id;
+        slide.bgTransform = { ...resetFrame };
+        delete slide.layoutPan;
+      }
+      function fillFrame(el, id) {
+        el.imageAssetId = id;
+        el.imgTransform = { ...resetFrame };
+      }
+
+      // A source is a Blob (paste, drop, file) or { assetId } (a photo already saved, from 최근 사진).
+      async function load(src) {
+        const url = src.assetId ? await IDBStore.getAsset(src.assetId) : await ExportEngine.readFileAsOptimizedDataUrl(src, 2160);
+        if (!url) throw new Error('missing');
+        const img = new Image();
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+        return { url, id: src.assetId || null, w: img.naturalWidth || 1, h: img.naturalHeight || 1 };
+      }
+
+      // A small bottom sheet (phone) / dialog (PC) with a few choices. Resolves the chosen key or null.
+      function ask({ title, preview = '', options }) {
+        if (!dialog) {
+          dialog = document.createElement('dialog');
+          dialog.id = 'ckPasteDialog';
+          dialog.setAttribute('aria-labelledby', 'ckPasteTitle');
+          dialog.innerHTML = '<div class="ck-paste-box"><img alt="넣을 이미지 미리보기"><h2 id="ckPasteTitle"></h2>' +
+            '<div class="ck-paste-options"></div><button type="button" data-choice="" class="ck-paste-cancel">취소</button></div>';
+          document.body.append(dialog);
+        }
+        const img = dialog.querySelector('img');
+        img.hidden = !preview;
+        if (preview) img.src = preview; else img.removeAttribute('src');
+        dialog.querySelector('h2').textContent = title;
+        const box = dialog.querySelector('.ck-paste-options');
+        box.replaceChildren(...options.filter(o => !o.hidden).map(o => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.choice = o.choice;
+          b.innerHTML = '<b></b><small></small>';
+          b.firstChild.textContent = o.title;
+          b.lastChild.textContent = o.desc || '';
+          return b;
+        }));
+        return new Promise(resolve => {
+          const done = choice => {
+            dialog.onclick = dialog.oncancel = dialog.onclose = null;
+            if (dialog.open) dialog.close();
+            resolve(choice);
+          };
+          dialog.onclick = e => {
+            const b = e.target.closest('[data-choice]');
+            if (b) done(b.dataset.choice || null);
+            else if (e.target === dialog) done(null);
+          };
+          dialog.oncancel = e => { e.preventDefault(); done(null); };
+          dialog.onclose = () => done(null);
+          dialog.showModal();
+          (box.querySelector('[data-choice="' + (options.find(o => o.focus && !o.hidden)?.choice || options[0].choice) + '"]') || box.firstChild)?.focus();
+        });
+      }
+
+      // Ask where the picture goes when nothing decides it (no selected photo frame).
+      async function choose(slide, src) {
+        const frames = emptyFrames(slide);
+        const preview = src.assetId ? await IDBStore.getAsset(src.assetId) : URL.createObjectURL(src);
+        try {
+          return await ask({ title: '이 이미지를 어디에 넣을까요?', preview, options: [
+            { choice: 'bg', title: '배경으로 설정', desc: '슬라이드 전체를 채워요' },
+            { choice: 'frame', title: '빈 사진 칸에 넣기', hidden: !frames.length, focus: true,
+              desc: frames.length > 1 ? '빈 칸 ' + frames.length + '개 중 첫 번째' : '템플릿의 사진 자리에 맞춰요' },
+            { choice: 'new', title: '새 사진으로 추가', desc: '가운데에 새 사진을 놓아요' },
+          ] });
+        } finally {
+          if (!src.assetId) URL.revokeObjectURL(preview);
+        }
+      }
+
+      async function place(src, hint = {}) {
+        if (!src || busy || blocked()) return;
+        const slide = AppState.getCurrentSlide();
+        if (!slide) return;
+        InteractionEngine.exitEditAndCrop();
+        let target = hint.el || AppState.getSelectedElement();
+        if (target?.type !== 'image') target = null;
+        const choice = hint.choice || (target ? 'frame' : await choose(slide, src));
+        if (!choice) return;
+        busy = true;
+        try {
+          const pic = await load(src);
+          const id = pic.id || await IDBStore.saveAsset(pic.url);
+          if (!AppState.slides.includes(slide)) return;
+          // The frame this picture was meant for was deleted while it loaded.
+          if (hint.el && !slide.elements.includes(hint.el)) return;
+          if (choice === 'frame' && !target) target = emptyFrames(slide)[0] || null;
+          if (target && !slide.elements.includes(target)) target = null;
+          AppState.pushHistory();
+          let msg;
+          if (choice === 'bg') {
+            setBackground(slide, id);
+            AppState.selectedElementId = null;
+            msg = '배경으로 넣었어요.';
+          } else if (choice === 'frame' && target) {
+            fillFrame(target, id);
+            AppState.selectedElementId = target.id;
+            msg = '사진 칸에 넣었어요.';
+          } else {
+            const d = AppState.getDims(), k = Math.min(d.w * .72 / pic.w, d.h * .6 / pic.h);
+            const w = Math.round(pic.w * k), h = Math.round(pic.h * k);
+            const el = makeEl('image', { x: Math.round((d.w - w) / 2), y: Math.round((d.h - h) / 2), width: w, height: h,
+              imageAssetId: id, placeholder: '사진', style: { borderRadius: 0 } });
+            slide.elements.push(el);
+            AppState.selectedElementId = el.id;
+            msg = '새 사진으로 추가했어요.';
+          }
+          AppState.currentSlideIndex = AppState.slides.indexOf(slide);
+          UIController.refreshEditor();
+          scheduleAutoSave();
+          showToast(msg + ' ' + undoHint(), 'success');
+        } catch {
+          showToast('이미지를 읽지 못했어요. 다른 이미지로 다시 시도해 주세요.', 'error');
+        } finally {
+          busy = false;
+        }
+      }
+
+      /* Several photos at once: one per slide from the current slide on.
+         'frame' fills empty photo spots in order (slides without one are skipped);
+         'bg' gives each slide a background. Missing slides are added before the closing slide. */
+      async function distribute(files, hint = {}) {
+        files = [...files].filter(f => f.type?.startsWith('image/')).slice(0, 20);
+        if (!files.length || busy || blocked()) return;
+        if (files.length === 1) return place(files[0], hint);
+        const start = AppState.currentSlideIndex;
+        const hasFrames = AppState.slides.slice(start).some(s => openSlot(s) && !s.templateRef?.startsWith('outros.'));
+        const mode = hint.choice || await ask({ title: '사진 ' + files.length + '장을 어떻게 넣을까요?', options: [
+          { choice: 'frame', title: '빈 사진 자리 차례로 채우기', hidden: !hasFrames, focus: true,
+            desc: (start + 1) + '장부터 비어 있는 사진 칸·배경 사진 자리에 순서대로 넣어요' },
+          { choice: 'bg', title: '장마다 배경으로', desc: (start + 1) + '장부터 한 장에 한 장씩 배경으로 넣어요' },
+        ] });
+        if (!mode) return;
+        busy = true;
+        showToast('사진 ' + files.length + '장을 넣고 있어요…');
+        try {
+          const ids = [];
+          let failed = 0;
+          for (const f of files) {
+            try { const pic = await load(f); ids.push(await IDBStore.saveAsset(pic.url)); }
+            catch { failed++; }
+          }
+          if (!ids.length) throw new Error('none');
+          AppState.pushHistory();
+          const slides = AppState.slides;
+          const isBody = s => !!s.templateRef?.startsWith('bodies.');
+          // Closing slides stay last and keep their own layout: photos go before them.
+          let end = slides.length;
+          while (end > start + 1 && slides[end - 1].templateRef?.startsWith('outros.')) end--;
+          // New slides copy the latest body slide that has a place for a photo.
+          const pool = slides.slice(0, end).reverse();
+          const model = (mode === 'frame' && (pool.find(s => isBody(s) && s.elements.some(e => e.type === 'image')) ||
+            pool.find(s => isBody(s) && s.bgPlaceholder))) || pool.find(isBody);
+          let i = start, added = 0;
+          for (const id of ids) {
+            if (mode === 'frame') while (i < end && !openSlot(slides[i])) i++;
+            if (i >= end) {
+              const next = instantiateTemplate(model?.templateRef || 'bodies.body_essay_19', null, AppState.aspectRatio);
+              if (!next) break;
+              slides.splice(end, 0, next);
+              i = end++;
+              added++;
+            }
+            const slot = mode === 'frame' ? openSlot(slides[i]) : 'bg';
+            if (slot && slot !== 'bg') fillFrame(slot, id); else setBackground(slides[i], id);
+            if (mode === 'bg') i++;
+          }
+          AppState.currentSlideIndex = start;
+          AppState.selectedElementId = null;
+          UIController.refreshEditor();
+          scheduleAutoSave();
+          showToast('사진 ' + ids.length + '장을 넣었어요' + (added ? ' · 새 장 ' + added + '개 추가' : '') +
+            (failed ? ' · ' + failed + '장은 읽지 못했어요' : '') + '. ' + undoHint(), failed ? 'info' : 'success');
+        } catch {
+          showToast('사진을 읽지 못했어요. 다른 이미지로 다시 시도해 주세요.', 'error');
+        } finally {
+          busy = false;
+        }
+      }
+
+      async function fromUrl(url, hint) {
+        try {
+          const res = await fetch(url, { mode: 'cors', credentials: 'omit' });
+          const blob = res.ok ? await res.blob() : null;
+          if (!blob?.type.startsWith('image/')) throw new Error('not image');
+          await place(blob, hint);
+        } catch {
+          showToast('이 사이트는 이미지 주소로 가져올 수 없어요. 이미지를 오른쪽 클릭(길게 눌러) ‘이미지 복사’한 뒤 붙여넣어 주세요.', 'error');
+        }
+      }
+
+      // Button path. Must start inside the tap itself: iOS shows its own '붙여넣기' bubble.
+      async function fromClipboard(hint = {}) {
+        if (blocked()) return;
+        if (!navigator.clipboard?.read) {
+          showToast('이 브라우저는 버튼 붙여넣기를 지원하지 않아요. Ctrl+V(⌘V)로 붙여넣어 주세요.', 'error');
+          return;
+        }
+        let items;
+        try { items = await navigator.clipboard.read(); }
+        catch (err) {
+          showToast(err?.name === 'NotAllowedError' ? '클립보드 접근이 허용되지 않았어요. 브라우저에서 붙여넣기를 허용해 주세요.' : '클립보드를 읽지 못했어요.', 'error');
+          return;
+        }
+        for (const item of items) {
+          const type = item.types.find(t => t.startsWith('image/'));
+          if (type) return place(await item.getType(type), hint);
+        }
+        for (const item of items) {
+          if (!item.types.includes('text/plain')) continue;
+          const text = (await (await item.getType('text/plain')).text()).trim();
+          if (IMG_URL.test(text)) return fromUrl(text, hint);
+        }
+        showToast('복사한 이미지가 없어요. 이미지를 길게 눌러(오른쪽 클릭) ‘복사’한 뒤 다시 눌러 주세요.');
+      }
+
+      // One file picker for every '사진 첨부/교체' entry point. With multiple, several photos are spread over the slides.
+      function pickFile(hint = {}, multiple = false) {
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = 'image/*';
+        inp.multiple = multiple;
+        inp.onchange = () => {
+          const files = [...(inp.files || [])];
+          if (files.length > 1) distribute(files, hint.choice === 'bg' ? { choice: 'bg' } : {});
+          else if (files[0]) place(files[0], hint);
+        };
+        inp.click();
+      }
+
+      /* 최근 사진: photos already used in this and other projects, newest project first.
+         Reusing an asset needs no new upload or storage. */
+      async function recentIds(limit = 60) {
+        const seen = new Set(), out = [];
+        const take = slides => {
+          for (const s of slides || []) {
+            for (const id of [s.bgImageId, ...s.elements.filter(e => e.type === 'image').map(e => e.imageAssetId)]) {
+              if (id && !seen.has(id)) { seen.add(id); out.push(id); }
+            }
+          }
+        };
+        take(AppState.slides);
+        const projects = (await IDBStore.listProjects()).filter(p => p.id !== AppState.projectId)
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        for (const p of projects) { if (out.length >= limit) break; take(p.slides); }
+        return out.slice(0, limit);
+      }
+      async function openRecent(hint = {}) {
+        if (blocked()) return;
+        if (!tray) {
+          tray = document.createElement('dialog');
+          tray.id = 'ckRecentDialog';
+          tray.setAttribute('aria-labelledby', 'ckRecentTitle');
+          tray.innerHTML = '<div class="ck-paste-box"><div class="ck-recent-head"><h2 id="ckRecentTitle">최근 사진</h2>' +
+            '<button type="button" data-close aria-label="닫기">✕</button></div><p class="ck-recent-note"></p><div class="ck-recent-grid"></div></div>';
+          document.body.append(tray);
+          tray.oncancel = e => { e.preventDefault(); tray.close(); };
+          tray.addEventListener('click', e => { if (e.target === tray || e.target.closest('[data-close]')) tray.close(); });
+        }
+        const grid = tray.querySelector('.ck-recent-grid'), note = tray.querySelector('.ck-recent-note');
+        grid.replaceChildren();
+        note.textContent = '불러오는 중…';
+        tray.showModal();
+        const ids = await recentIds();
+        note.textContent = ids.length ? (hint.choice ? '사진을 누르면 바로 넣어요.' : '사진을 고른 뒤 넣을 곳을 정해요.') : '아직 넣은 사진이 없어요. 사진을 붙여넣거나 첨부하면 여기에 모여요.';
+        // The same picture saved more than once (pasted twice, re-encoded) appears once:
+        // compare an 8×8 colour fingerprint of each photo.
+        const shown = new Set(), probe = document.createElement('canvas');
+        probe.width = probe.height = 8;
+        const pc = probe.getContext('2d', { willReadFrequently: true });
+        let count = 0;
+        for (const id of ids) {
+          const url = await IDBStore.getAsset(id);
+          if (!url || !tray.open) continue;
+          const img = new Image();
+          img.alt = ''; img.src = url;
+          try { await img.decode(); } catch { continue; }
+          pc.clearRect(0, 0, 8, 8);
+          pc.drawImage(img, 0, 0, 8, 8);
+          const key = (img.naturalWidth / img.naturalHeight).toFixed(2) + ':' +
+            Array.from(pc.getImageData(0, 0, 8, 8).data, v => v >> 5).join('');
+          if (shown.has(key)) continue;
+          shown.add(key);
+          if (!tray.open || ++count > 30) break;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', '이 사진 넣기');
+          b.append(img);
+          b.onclick = () => { tray.close(); place({ assetId: id }, hint); };
+          grid.append(b);
+        }
+      }
+
+      // Turn a photo already on the card into the slide background.
+      function toBackground(el) {
+        const slide = AppState.getCurrentSlide();
+        if (!slide || !el?.imageAssetId || !slide.elements.includes(el)) return;
+        InteractionEngine.exitEditAndCrop();
+        AppState.pushHistory();
+        setBackground(slide, el.imageAssetId);
+        if (el.imgFilter) slide.bgFilter = { ...el.imgFilter };
+        slide.elements = slide.elements.filter(x => x !== el);
+        AppState.selectedElementId = null;
+        UIController.refreshEditor();
+        scheduleAutoSave();
+        showToast('사진을 배경으로 옮겼어요. ' + undoHint(), 'success');
+      }
+
+      function init() {
+        document.addEventListener('paste', e => {
+          if (AppState.view !== 'editor' || isField(document.activeElement) || e.defaultPrevented) return;
+          const dt = e.clipboardData;
+          if (!dt) return;
+          const files = imagesIn(dt);
+          if (files.length) { e.preventDefault(); files.length > 1 ? distribute(files) : place(files[0]); return; }
+          if (document.activeElement?.isContentEditable) return; // plain text paste into a text box
+          const url = urlFrom(dt);
+          if (url) { e.preventDefault(); if (!blocked()) fromUrl(url); }
+        });
+        const area = get('canvasScrollArea');
+        const carriesImage = dt => [...(dt?.types || [])].some(t => t === 'Files' || t === 'text/uri-list' || t === 'text/html');
+        area.addEventListener('dragover', e => {
+          if (AppState.view !== 'editor' || !carriesImage(e.dataTransfer)) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy';
+          area.classList.add('ck-drop');
+        });
+        area.addEventListener('dragleave', e => { if (!area.contains(e.relatedTarget)) area.classList.remove('ck-drop'); });
+        area.addEventListener('drop', e => {
+          area.classList.remove('ck-drop');
+          const dt = e.dataTransfer, files = imagesIn(dt), url = files.length ? '' : dt && urlFrom(dt);
+          if (!files.length && !url) return;
+          e.preventDefault();
+          if (files.length > 1) return distribute(files);
+          const node = document.elementFromPoint(e.clientX, e.clientY)?.closest('#liveCanvas .canvas-el');
+          const el = node && AppState.getCurrentSlide()?.elements.find(x => x.id === node.dataset.elId && x.type === 'image');
+          const hint = el ? { el, choice: 'frame' } : {};
+          if (files[0]) place(files[0], hint); else fromUrl(url, hint);
+        });
+        // A file dropped beside the canvas must not open in place of the editor.
+        window.addEventListener('dragover', e => { if (AppState.view === 'editor' && [...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+        window.addEventListener('drop', e => { if (AppState.view === 'editor' && [...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
+        get('ckPasteShortcut')?.addEventListener('click', () => fromClipboard());
+        get('ckMultiShortcut')?.addEventListener('click', () => pickFile({}, true));
+        get('ckRecentShortcut')?.addEventListener('click', () => openRecent());
+        document.querySelectorAll('[data-photo-quick]').forEach(b => b.addEventListener('click', () => {
+          UIController.closeMobileDrawers();
+          ({ multi: () => pickFile({}, true), recent: () => openRecent(), paste: () => fromClipboard() })[b.dataset.photoQuick]();
+        }));
+      }
+      return { init, place, distribute, pickFile, fromClipboard, openRecent, toBackground };
+    })();
+
+    /* Faster editing: keyboard shortcuts, element copy & paste between slides,
+       drag thumbnails to reorder, and swipe the canvas on phones to change slides. */
+    const EditorBoost = (() => {
+      const get = id => document.getElementById(id);
+      const MARK = 'CARDKIT_ELEMENT:';
+      const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+      const mod = mac ? '⌘' : 'Ctrl';
+      let help = null;
+      const typing = () => {
+        const n = document.activeElement;
+        return !!n && (/^(INPUT|TEXTAREA|SELECT)$/.test(n.tagName) || n.isContentEditable);
+      };
+      const blocked = () => AppState.view !== 'editor' || PhotoEditor.active() ||
+        !get('modalBackdrop')?.classList.contains('hidden') || !!document.querySelector('dialog[open]');
+
+      function goTo(index) {
+        const i = clamp(index, 0, AppState.slides.length - 1);
+        if (i === AppState.currentSlideIndex) return;
+        InteractionEngine.exitEditAndCrop();
+        FXEngine.enter(get('canvasViewportBox'));
+        AppState.currentSlideIndex = i;
+        AppState.selectedElementId = null;
+        UIController.refreshEditor();
+        get('thumbStrip').children[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      // The current thumbnail's own (hidden) action buttons are the single source of slide actions.
+      const slideAction = mark => [...(get('thumbStrip').children[AppState.currentSlideIndex]
+        ?.querySelectorAll(':scope > div.absolute button') || [])].find(b => b.textContent === mark);
+
+      function showHelp() {
+        if (!help) {
+          help = document.createElement('dialog');
+          help.id = 'ckHelpDialog';
+          help.setAttribute('aria-labelledby', 'ckHelpTitle');
+          const rows = [
+            [mod + '+V', '복사한 이미지 붙여넣기 (여러 장이면 장마다)'],
+            [mod + '+C / ' + mod + '+X', '선택한 요소 복사 / 잘라내기 → 다른 장에서 ' + mod + '+V'],
+            [mod + '+D', '선택한 요소 복제'],
+            [mod + '+Shift+D', '현재 장 복제'],
+            ['← → · PageUp PageDown', '이전 / 다음 장 (요소를 선택하지 않았을 때)'],
+            ['Home / End', '첫 장 / 마지막 장'],
+            ['방향키 (Shift)', '선택한 요소 1px (10px) 이동'],
+            ['Delete', '선택한 요소 삭제'],
+            [mod + '+Z / ' + mod + '+Y', '실행 취소 / 다시 실행'],
+            ['Esc', '선택 해제'],
+            ['이미지 끌어다 놓기', '사진 칸 위면 그 칸에, 아니면 넣을 곳 선택'],
+            ['썸네일 끌기', '장 순서 바꾸기 (폰: 길게 누른 뒤 끌기)'],
+          ];
+          help.innerHTML = '<div class="ck-paste-box"><div class="ck-recent-head"><h2 id="ckHelpTitle">단축키</h2>' +
+            '<button type="button" data-close aria-label="닫기">✕</button></div><dl class="ck-keys"></dl></div>';
+          const list = help.querySelector('dl');
+          for (const [key, what] of rows) {
+            const dt = document.createElement('dt'), dd = document.createElement('dd');
+            dt.textContent = key; dd.textContent = what;
+            list.append(dt, dd);
+          }
+          help.oncancel = e => { e.preventDefault(); help.close(); };
+          help.addEventListener('click', e => { if (e.target === help || e.target.closest('[data-close]')) help.close(); });
+          document.body.append(help);
+        }
+        if (!help.open) help.showModal();
+      }
+
+      function onKey(e) {
+        if (blocked() || typing() || e.defaultPrevented || e.altKey) return;
+        const cmd = e.ctrlKey || e.metaKey;
+        if (cmd && e.shiftKey && e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          slideAction('❐')?.click();
+          return;
+        }
+        if (e.key === '?' && !cmd) { e.preventDefault(); showHelp(); return; }
+        if (cmd || AppState.getSelectedElement()) return;
+        const i = AppState.currentSlideIndex;
+        const to = { ArrowLeft: i - 1, PageUp: i - 1, ArrowRight: i + 1, PageDown: i + 1, Home: 0, End: AppState.slides.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        goTo(to);
+      }
+
+      // Copy / cut a selected element as text, so it can be pasted on any slide (or another tab).
+      function onCopy(e, cut) {
+        if (blocked() || typing()) return;
+        const el = AppState.getSelectedElement();
+        if (!el || !e.clipboardData) return;
+        e.preventDefault();
+        e.clipboardData.setData('text/plain', MARK + JSON.stringify(el));
+        if (cut) {
+          const slide = AppState.getCurrentSlide();
+          AppState.pushHistory();
+          slide.elements = slide.elements.filter(x => x.id !== el.id);
+          AppState.selectedElementId = null;
+          UIController.refreshEditor();
+          scheduleAutoSave();
+        }
+        showToast(cut ? '잘라냈어요. 넣을 장에서 ' + mod + '+V' : '복사했어요. 넣을 장에서 ' + mod + '+V');
+      }
+      function onPaste(e) {
+        if (blocked() || typing()) return;
+        const text = e.clipboardData?.getData('text/plain') || '';
+        if (!text.startsWith(MARK)) return;
+        let el;
+        try { el = JSON.parse(text.slice(MARK.length)); } catch { return; }
+        if (!el || typeof el !== 'object' || !el.type) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const slide = AppState.getCurrentSlide();
+        if (!slide) return;
+        InteractionEngine.exitEditAndCrop();
+        AppState.pushHistory();
+        el.id = uid('el');
+        delete el.touchPinned;
+        // Offset only when it would land exactly on top of an existing element.
+        while (slide.elements.some(x => x.type === el.type && x.x === el.x && x.y === el.y)) { el.x += 28; el.y += 28; }
+        const d = AppState.getDims();
+        el.x = clamp(el.x, -el.width + 40, d.w - 40);
+        el.y = clamp(el.y, -el.height + 40, d.h - 40);
+        slide.elements.push(el);
+        AppState.selectedElementId = el.id;
+        UIController.refreshEditor();
+        scheduleAutoSave();
+        showToast('붙여넣었어요.', 'success');
+      }
+
+      /* Drag a thumbnail to a new place. Mouse: drag right away. Touch: hold ~0.4s, then drag. */
+      function thumbDrag() {
+        const strip = get('thumbStrip');
+        let d = null, blockClick = false;
+        const kids = () => [...strip.children];
+        const contentX = x => x - strip.getBoundingClientRect().left + strip.scrollLeft;
+        function begin() {
+          const items = kids();
+          d.active = true;
+          d.slots = items.map(n => { const r = n.getBoundingClientRect(); return contentX(r.left + r.width / 2); });
+          d.step = items.length > 1 ? Math.abs(d.slots[1] - d.slots[0]) : d.wrap.offsetWidth + 8;
+          d.wrap.classList.add('ck-thumb-dragging');
+          strip.classList.add('ck-thumbs-sorting');
+          navigator.vibrate?.(12);
+        }
+        function target(x, g = d) {
+          const cx = contentX(x);
+          let to = 0;
+          g.slots.forEach((c, j) => { if (j !== g.from && cx > c) to++; });
+          return clamp(to, 0, g.slots.length - 1);
+        }
+        function paint(x) {
+          d.wrap.style.transform = 'translateX(' + (contentX(x) - d.startX) + 'px)';
+          const to = target(x);
+          kids().forEach((n, j) => {
+            if (j === d.from) return;
+            const shift = d.from < to && j > d.from && j <= to ? -d.step : d.from > to && j >= to && j < d.from ? d.step : 0;
+            n.style.transform = shift ? 'translateX(' + shift + 'px)' : '';
+          });
+          const r = strip.getBoundingClientRect();
+          if (x < r.left + 28) strip.scrollLeft -= 10; else if (x > r.right - 28) strip.scrollLeft += 10;
+        }
+        function reset() {
+          kids().forEach(n => { n.style.transform = ''; n.classList.remove('ck-thumb-dragging'); });
+          strip.classList.remove('ck-thumbs-sorting');
+        }
+        strip.addEventListener('pointerdown', e => {
+          const wrap = e.target.closest('#thumbStrip > div');
+          if (!wrap || e.button > 0 || AppState.slides.length < 2 || blocked()) return;
+          d = { id: e.pointerId, wrap, from: kids().indexOf(wrap), x: e.clientX, y: e.clientY, startX: contentX(e.clientX), touch: e.pointerType !== 'mouse', active: false };
+          if (d.touch) d.timer = setTimeout(() => { if (d && !d.active) { begin(); try { strip.setPointerCapture(d.id); } catch {} } }, 380);
+        });
+        strip.addEventListener('pointermove', e => {
+          if (!d || e.pointerId !== d.id) return;
+          if (!d.active) {
+            const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+            if (d.touch) { if (moved > 8) { clearTimeout(d.timer); d = null; } return; }
+            if (Math.abs(e.clientX - d.x) < 6) return;
+            begin();
+            try { strip.setPointerCapture(d.id); } catch {}
+          }
+          paint(e.clientX);
+        });
+        const finish = e => {
+          if (!d || e.pointerId !== d.id) return;
+          const drag = d; d = null;
+          clearTimeout(drag.timer);
+          if (!drag.active) return;
+          const to = e.type === 'pointercancel' ? drag.from : target(e.clientX, drag);
+          reset();
+          blockClick = true;
+          setTimeout(() => { blockClick = false; }, 0);
+          if (to === drag.from) return;
+          AppState.pushHistory();
+          const [moved] = AppState.slides.splice(drag.from, 1);
+          AppState.slides.splice(to, 0, moved);
+          AppState.currentSlideIndex = to;
+          AppState.selectedElementId = null;
+          UIController.refreshEditor();
+          scheduleAutoSave();
+          showToast((drag.from + 1) + '장을 ' + (to + 1) + '번째로 옮겼어요.');
+        };
+        strip.addEventListener('pointerup', finish);
+        strip.addEventListener('pointercancel', finish);
+        strip.addEventListener('click', e => { if (blockClick) { e.stopPropagation(); e.preventDefault(); blockClick = false; } }, true);
+        // While a touch drag is on, the finger must not scroll the strip.
+        strip.addEventListener('touchmove', e => { if (d?.active) e.preventDefault(); }, { passive: false });
+        strip.addEventListener('contextmenu', e => { if (d) e.preventDefault(); });
+      }
+
+      /* Phones: a horizontal swipe on the empty area around (or behind) the card changes slides.
+         Swipes that start on an element are left to moving that element. */
+      function canvasSwipe() {
+        const area = get('canvasScrollArea'), box = get('canvasViewportBox');
+        let s = null, blockClick = false;
+        area.addEventListener('pointerdown', e => {
+          if (e.pointerType === 'mouse' || !e.isPrimary || blocked() || AppState.slides.length < 2) return;
+          if (AppState.editingElementId || AppState.croppingElementId) return;
+          if (e.target.closest('.canvas-el, .resize-handle, button, #ckSelectionActions, #canvasQuickBar')) return;
+          s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, live: false };
+        }, { passive: true });
+        area.addEventListener('pointermove', e => {
+          if (!s || e.pointerId !== s.id) return;
+          const dx = e.clientX - s.x, dy = e.clientY - s.y;
+          if (!s.live) {
+            if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { s = null; return; }
+            if (Math.abs(dx) < 12) return;
+            s.live = true;
+          }
+          box.style.transition = 'none';
+          box.style.transform = 'translateX(' + dx * .35 + 'px)';
+        }, { passive: true });
+        const end = e => {
+          if (!s || e.pointerId !== s.id) return;
+          const st = s; s = null;
+          box.style.transition = 'transform .2s ease';
+          box.style.transform = '';
+          if (!st.live || e.type === 'pointercancel') return;
+          const dx = e.clientX - st.x, dy = e.clientY - st.y;
+          blockClick = true;
+          setTimeout(() => { blockClick = false; }, 350);
+          if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(AppState.currentSlideIndex + (dx < 0 ? 1 : -1));
+        };
+        area.addEventListener('pointerup', end);
+        area.addEventListener('pointercancel', end);
+        area.addEventListener('click', e => { if (blockClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+      }
+
+      function init() {
+        window.addEventListener('keydown', onKey);
+        document.addEventListener('copy', e => onCopy(e, false));
+        document.addEventListener('cut', e => onCopy(e, true));
+        document.addEventListener('paste', onPaste, true);
+        get('shortcutHelpBtn')?.addEventListener('click', showHelp);
+        thumbDrag();
+        canvasSwipe();
+      }
+      return { init, goTo, showHelp };
     })();
 
     const SETUP_SQL = "-- CardKit • 개인 프로젝트 / 사진 동기화\n-- 새 Supabase 프로젝트의 SQL Editor에서 전체 실행하세요.\n-- 이 스크립트는 사용자 계정과 비밀번호를 만들지 않습니다.\nbegin;\n\ncreate table if not exists public.cardkit_documents_v1 (\n  user_id uuid not null references auth.users(id) on delete cascade,\n  doc_id text not null check (doc_id ~ '^[a-zA-Z0-9_-]{1,150}$'),\n  revision uuid not null,\n  removed boolean not null default false,\n  packet jsonb,\n  primary key (user_id, doc_id),\n  constraint cardkit_document_body check (\n    (removed and packet is null) or\n    (not removed and packet is not null and jsonb_typeof(packet) = 'object')\n  )\n);\nalter table public.cardkit_documents_v1 enable row level security;\nrevoke all on public.cardkit_documents_v1 from public, anon, authenticated;\ngrant select, insert, update on public.cardkit_documents_v1 to authenticated;\n\ndrop policy if exists \"ck_v1_read_own\" on public.cardkit_documents_v1;\ncreate policy \"ck_v1_read_own\" on public.cardkit_documents_v1\n  for select to authenticated using (user_id = (select auth.uid()));\ndrop policy if exists \"ck_v1_add_own\" on public.cardkit_documents_v1;\ncreate policy \"ck_v1_add_own\" on public.cardkit_documents_v1\n  for insert to authenticated with check (user_id = (select auth.uid()));\ndrop policy if exists \"ck_v1_edit_own\" on public.cardkit_documents_v1;\ncreate policy \"ck_v1_edit_own\" on public.cardkit_documents_v1\n  for update to authenticated using (user_id = (select auth.uid()))\n  with check (user_id = (select auth.uid()));\n\n-- Images are immutable. A photo reused by several slides has only one path.\ninsert into storage.buckets (id, name, public)\n  values ('cardkit-media-v1', 'cardkit-media-v1', false)\n  on conflict (id) do nothing;\ndo $$\nbegin\n  if exists (select 1 from storage.buckets where id='cardkit-media-v1' and public)\n    then raise exception 'CardKit requires a private bucket (cardkit-media-v1).';\n  end if;\nend; $$;\ndrop policy if exists \"ck_v1_read_media\" on storage.objects;\ncreate policy \"ck_v1_read_media\" on storage.objects for select to authenticated\n  using (bucket_id = 'cardkit-media-v1'\n         and (storage.foldername(name))[1] = (select auth.uid()::text));\ndrop policy if exists \"ck_v1_add_media\" on storage.objects;\ncreate policy \"ck_v1_add_media\" on storage.objects for insert to authenticated\n  with check (bucket_id = 'cardkit-media-v1'\n              and (storage.foldername(name))[1] = (select auth.uid()::text)\n              and name ~ '^[0-9a-f-]{36}/[0-9a-f]{64}[.]bin$');\n\nnotify pgrst, 'reload schema';\ncommit;\n";
@@ -9460,6 +10473,8 @@
         UIController.init();
         MobileDock.init();
         PhotoEditor.init();
+        ImageInbox.init();
+        EditorBoost.init();
         DeviceSync.start();
       } catch (err) {
         console.error('Boot error:', err);
