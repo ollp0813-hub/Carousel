@@ -753,7 +753,7 @@
         justify-content:space-evenly; flex-wrap:nowrap; border-radius:0; box-shadow:none;
         border:0; border-top:1px solid var(--ck-line); margin:0; gap:2px;
         padding:6px 6px calc(6px + var(--ck-safe)); z-index:20;
-        background:var(--ck-bg); color:white; overflow-x:auto; touch-action:pan-x;
+        background:var(--ck-bg); color:white; overflow-x:auto; overflow-y:hidden; touch-action:pan-x;
       }
       #editorView #richTextBar button,#editorView #cropModeBanner button {min-height:42px;min-width:38px;flex:none}
       #editorView #cropModeBanner > span {display:none}
@@ -909,6 +909,9 @@
     #ckTray #inspectorBody #inspRemoveBgImg{font-size:12px;color:#ff9994;min-height:32px;padding:0 4px}
     .ck-photo-controls svg,#ckProofBtn svg{width:18px;height:18px;flex:none}
     #mobileEditorToolbar #ckPhotoShortcut,#mobileEditorToolbar #ckPasteShortcut,#mobileEditorToolbar #ckMultiShortcut,#mobileEditorToolbar #ckRecentShortcut {order:-3}
+    /* iPhone Safari: a box that scrolls sideways also becomes a vertical scroll box (overflow-y turns to auto),
+       and a vertical drag that starts on it bounces the box instead of scrolling the page. Sideways only. */
+    #recentProjectsRow,#thumbStrip,#canvasQuickBar,#richTextBar{overflow-y:hidden}
     #thumbStrip > div{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
     #thumbStrip.ck-thumbs-sorting > div{transition:transform .16s ease}
     #thumbStrip > div.ck-thumb-dragging{transition:none!important;z-index:20;opacity:1!important;scale:1.08;box-shadow:0 10px 24px #000a;cursor:grabbing}
@@ -1110,7 +1113,7 @@
     .studio-delete:hover{color:#ff937b;background:#ffffff09}
     .studio-library{margin-top:30px}
     .studio-shelf{position:sticky;z-index:8;top:calc(75px + env(safe-area-inset-top));padding-block:8px;margin-top:-8px;background:#0b0b0d;gap:16px;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
-    .studio-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;border-radius:40px}
+    .studio-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;overscroll-behavior-x:contain;border-radius:40px}
     #studioTabs{position:relative;isolation:isolate;background:#1c1c1f;padding:4px;border-radius:40px;width:max-content}
     #studioTabs::before{content:"";position:absolute;top:4px;bottom:4px;left:0;background:#fbfaf8;transform:translateX(var(--pos,4px));width:var(--twid,0);border-radius:99px;z-index:-1}
     #studioTabs.measured::before{transition:transform .34s var(--ck-spring),width .27s var(--ck-ease)}
@@ -1126,7 +1129,7 @@
     .studio-card{min-width:0;position:relative}
     .studio-stack{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;background:#202024;transition:transform .36s var(--ck-ease),box-shadow .3s}
     .studio-stack:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff13;pointer-events:none}
-    .studio-pages{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;aspect-ratio:var(--aspect);position:relative;touch-action:pan-y pinch-zoom}
+    .studio-pages{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;aspect-ratio:var(--aspect);position:relative;touch-action:pan-y pinch-zoom}
     /* Touch swipes are driven by JS (direction lock), so snapping pauses while a finger moves the pages. */
     .studio-pages.is-swiping{scroll-snap-type:none}
     .studio-page{flex:none;width:100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
