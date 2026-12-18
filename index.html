@@ -1642,7 +1642,7 @@
             <button id="openProfileCardBtn" class="ink-action"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-8 16-8 16 0"/></svg>내 로고 및 프로필</button>
             <button id="importJsonHomeBtn" class="ink-action"><svg viewBox="0 0 24 24"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M12 15V3m-5 5 5-5 5 5"/></svg>JSON 불러오기</button>
             <button id="motionToggle" class="ink-action" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c2.5-5 5.5-5 8 0s5.5 5 8 0M4 18c2.5-5 5.5-5 8 0s5.5 5 8 0"/></svg>움직임 효과<small id="motionState" style="margin-left:auto;font-size:12px;color:#a1a1aa">켜짐</small></button>
-            <p class="ck-build">버전 12.18-5</p>
+            <p class="ck-build">버전 12.18-6</p>
           </div>
           <input id="importJsonFileInput" type="file" accept=".json,application/json" hidden>
         </div>
@@ -5574,7 +5574,13 @@
         const live = document.getElementById('liveCanvas');
         const slide = AppState.getCurrentSlide();
         if (!live || !slide) return;
+        const typing = AppState.editingElementId && document.activeElement?.closest?.('#liveCanvas .is-editing .el-text-inner');
+        const caret = typing ? TextClean.caretOffset(document.activeElement) : null;
         this.buildSlideDOM(live, slide, { interactive: true, forExport: false });
+        if (typing) {
+          const inner = live.querySelector('.is-editing .el-text-inner');
+          if (inner) { inner.focus({ preventScroll: true }); TextClean.placeCaret(inner, caret); }
+        }
         this.hugToText(live, slide);
         this.fitCanvasToViewport();
         this.syncQuickActionBar();
@@ -5588,6 +5594,9 @@
           this.hugFonts = true;
           document.fonts.addEventListener('loadingdone', () => {
             const s = AppState.getCurrentSlide();
+            // Typing Korean pulls in new font pieces; never redraw under the caret.
+            // Leaving the text redraws anyway, which measures the stickers again.
+            if (AppState.editingElementId || TextSheet.active) return;
             if (AppState.view === 'editor' && s?.elements.some(e => e.hug)) this.renderLiveCanvas();
           });
         }
@@ -5780,6 +5789,15 @@
         window.addEventListener('pointerup', (e) => this.onPointerUp(e));
         window.addEventListener('pointercancel', (e) => this.onPointerUp(e));
         live.addEventListener('dblclick', (e) => this.onDoubleClick(e));
+        // One listener for whatever text node is being edited, so a redraw never detaches saving.
+        live.addEventListener('input', (e) => {
+          const inner = e.target.closest?.('.el-text-inner');
+          const el = AppState.getCurrentSlide()?.elements.find((x) => x.id === AppState.editingElementId);
+          if (!inner || !el || inner.closest('.canvas-el')?.dataset.elId !== el.id) return;
+          el.content = TextClean.normalize(inner.innerHTML, TextClean.baseOf(el));
+          UIController.updateOverflowBadge();
+          scheduleAutoSave();
+        });
         live.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
         window.addEventListener('keydown', (e) => this.onKeyDown(e));
         window.addEventListener('resize', () => {
@@ -6166,11 +6184,7 @@
           const sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(range);
-          inner.addEventListener('input', () => {
-            el.content = inner.innerHTML;
-            UIController.updateOverflowBadge();
-            scheduleAutoSave();
-          });
+          inner.dataset.editBound = '1';
         }
       },
 
@@ -6235,7 +6249,7 @@
           const el = slide?.elements.find((x) => x.id === AppState.editingElementId);
           const inner = document.querySelector(`#liveCanvas [data-el-id="${AppState.editingElementId}"] .el-text-inner`);
           if (el && inner) {
-            el.content = inner.innerHTML;
+            el.content = TextClean.normalize(inner.innerHTML, TextClean.baseOf(el));
           }
           AppState.editingElementId = null;
           document.getElementById('richTextBar').classList.add('hidden');
@@ -6393,7 +6407,7 @@
           }
         }
 
-        elData.content = inner.innerHTML;
+        elData.content = TextClean.normalize(inner.innerHTML, TextClean.baseOf(elData));
         UIController.renderThumbStrip();
         scheduleAutoSave();
       },
@@ -6413,7 +6427,7 @@
             } else {
               inner.innerHTML += ` ${escapeHtml(text)}`;
             }
-            elData.content = inner.innerHTML;
+            elData.content = TextClean.normalize(inner.innerHTML, TextClean.baseOf(elData));
             scheduleAutoSave();
             showToast('커서 위치에 문구를 삽입했습니다.', 'success');
             return;
@@ -11218,6 +11232,93 @@
      *  - TextSheet: full-screen text editor for phones (replaces in-canvas typing there)
      *  - DesktopFX: calm mouse effects (spotlight, deck tilt, magnet, click spark, shine)
      * ----------------------------------------------------------- */
+    /* Browsers slip their own styles into edited text: merging two lines wraps the moved words in
+       <span style="font-size:24px;color:…;letter-spacing:…">. This strips those copies and keeps
+       only formatting someone chose (template keywords, 굵게, 색, 형광펜, 밑줄, 글꼴). */
+    const TextClean = (() => {
+      const rgbCache = new Map();
+      function rgb(c) {
+        if (!c) return '';
+        if (rgbCache.has(c)) return rgbCache.get(c);
+        const probe = document.createElement('i');
+        probe.style.color = c;
+        document.body.appendChild(probe);
+        const v = getComputedStyle(probe).color;
+        probe.remove();
+        rgbCache.set(c, v);
+        return v;
+      }
+      const family = f => String(f || '').replace(/["']/g, '').split(',')[0].trim().toLowerCase();
+      const DROP = ['letter-spacing', 'text-align', 'white-space', 'text-indent', 'word-spacing', 'text-transform',
+        'font-variant-ligatures', 'font-variant-caps', 'font-variant-numeric', 'font-variant-east-asian', 'orphans', 'widows',
+        '-webkit-text-stroke-width', 'text-decoration-style', 'text-decoration-color', 'display', 'float'];
+      function baseOf(el, extra = {}) {
+        const st = el?.style || {};
+        return {
+          colors: [st.color || '#FFFFFF', ...(extra.colors || [])],
+          fonts: [st.fontFamily || 'Pretendard', 'Pretendard', ...(extra.fonts || [])],
+          weight: st.fontWeight || 500,
+        };
+      }
+      function normalize(html, base = {}) {
+        if (typeof html !== 'string' || !html.includes('<')) return html;
+        const t = document.createElement('template');
+        t.innerHTML = html;
+        const colors = (base.colors || []).map(rgb), fonts = (base.fonts || []).map(family);
+        t.content.querySelectorAll('[style]').forEach(n => {
+          const s = n.style;
+          if (/px$/.test(s.fontSize)) s.removeProperty('font-size');
+          if (/px$/.test(s.lineHeight)) s.removeProperty('line-height');
+          if (/^(transparent|rgba\(0, 0, 0, 0\))$/.test(s.backgroundColor)) s.removeProperty('background-color');
+          if (s.color && colors.includes(rgb(s.color))) s.removeProperty('color');
+          if (s.fontFamily && fonts.includes(family(s.fontFamily))) s.removeProperty('font-family');
+          if (n.tagName === 'SPAN' && s.fontWeight && String(s.fontWeight) === String(base.weight)) s.removeProperty('font-weight');
+          if (s.fontStyle === 'normal') s.removeProperty('font-style');
+          if (s.textDecorationLine === 'none' || s.textDecoration === 'none') { s.removeProperty('text-decoration'); s.removeProperty('text-decoration-line'); }
+          DROP.forEach(p => s.removeProperty(p));
+          if (!(n.getAttribute('style') || '').trim()) n.removeAttribute('style');
+        });
+        t.content.querySelectorAll('font').forEach(n => {
+          const c = n.getAttribute('color');
+          if (c && !colors.includes(rgb(c))) {
+            const sp = document.createElement('span');
+            sp.style.color = c;
+            sp.append(...n.childNodes);
+            n.replaceWith(sp);
+          } else n.replaceWith(...n.childNodes);
+        });
+        t.content.querySelectorAll('span:not([style]):not([class])').forEach(n => n.replaceWith(...n.childNodes));
+        return t.innerHTML;
+      }
+      // Caret position as a character count, so a redraw can put it back.
+      function caretOffset(root) {
+        const sel = getSelection();
+        if (!sel.rangeCount || !root.contains(sel.getRangeAt(0).endContainer)) return null;
+        const r = document.createRange();
+        r.selectNodeContents(root);
+        r.setEnd(sel.getRangeAt(0).endContainer, sel.getRangeAt(0).endOffset);
+        return r.toString().length;
+      }
+      function placeCaret(root, offset) {
+        const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node, left = offset ?? Infinity, last = null;
+        while ((node = walk.nextNode())) {
+          last = node;
+          if (left <= node.length) break;
+          left -= node.length;
+        }
+        const r = document.createRange();
+        if (node) r.setStart(node, Math.max(0, left));
+        else if (last) r.setStart(last, last.length);
+        else { r.selectNodeContents(root); r.collapse(false); }
+        r.collapse(true);
+        const sel = getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      }
+      return { normalize, baseOf, caretOffset, placeCaret };
+    })();
+
     const RotateKnob = (() => {
       const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/></svg><b></b>';
       function allowed(el) {
@@ -11607,7 +11708,13 @@
         const styleChanged = Object.keys(draft).some(k => draft[k] !== el.style?.[k]);
         if (commit && (textChanged || styleChanged)) {
           AppState.pushHistory();
-          if (textChanged) el.content = DeviceSync.rich(html).replace(/(<br\s*\/?>)+$/i, '');
+          if (textChanged) {
+            const base = TextClean.baseOf({ style: { ...el.style, ...draft } }, {
+              colors: [getComputedStyle(editor).color],
+              fonts: [editor.style.fontFamily, el.style?.fontFamily],
+            });
+            el.content = TextClean.normalize(DeviceSync.rich(html), base).replace(/(<br\s*\/?>)+$/i, '');
+          }
           el.style = { ...el.style, ...draft };
         }
         state = null; saved = null;
